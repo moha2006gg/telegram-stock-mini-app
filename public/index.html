@@ -6,369 +6,366 @@
 <title>UV Printing</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2214%22%20fill%3D%22%230f110d%22/%3E%3Cpath%20d%3D%22M24%209.5S13.5%2021.9%2013.5%2029.3a10.5%2010.5%200%200%200%2021%200C34.5%2021.9%2024%209.5%2024%209.5z%22%20fill%3D%22%23c8f04f%22/%3E%3Cpath%20d%3D%22M17.8%2034.6%2030.2%2022.4%22%20stroke%3D%22%230f110d%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2230.2%22%20cy%3D%2222.4%22%20r%3D%222.3%22%20fill%3D%22%230f110d%22/%3E%3Cpath%20d%3D%22M37.5%207.5l1.3%202.9%202.9%201.3-2.9%201.3-1.3%202.9-1.3-2.9-2.9-1.3%202.9-1.3z%22%20fill%3D%22%23c8f04f%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#c8f04f">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
   :root {
-    --bg-top: #dce7ff;
-    --bg-bottom: #f3f6fd;
-    --glow-1: rgba(56, 189, 248, 0.28);
-    --glow-2: rgba(99, 102, 241, 0.22);
+    --bg: #ffffff;
+    --bg-top: #eef9d2;
+    --glow: rgba(205, 243, 92, 0.55);
+    --glow-2: rgba(205, 243, 92, 0.18);
+    --surface: #f4f5f0;
+    --surface-2: #e9ebe4;
     --card: #ffffff;
-    --card-soft: rgba(255, 255, 255, 0.7);
-    --nav-bg: rgba(255, 255, 255, 0.82);
-    --ink: #0c1633;
-    --muted: #67728f;
-    --line: rgba(12, 22, 51, 0.08);
-    --accent: #2563eb;
-    --accent-soft: #e3ecff;
-    --grad: linear-gradient(135deg, #1d3fae 0%, #2563eb 48%, #38bdf8 100%);
-    --grad-btn: linear-gradient(135deg, #2563eb 0%, #3b82f6 55%, #0ea5e9 100%);
-    --grad-dark: linear-gradient(145deg, #0c1633 0%, #13286b 100%);
-    --on-grad: #ffffff;
-    --credit-ink: #7dd3fc;
-    --green: #16a34a;
-    --red: #e0484d;
-    --red-soft: #fde8ea;
-    --green-soft: #dcf5e5;
-    --shadow: 0 8px 28px rgba(30, 58, 138, 0.10);
-    --shadow-blue: 0 14px 34px rgba(37, 99, 235, 0.35);
+    --line: #ecede7;
+    --ink: #0f110d;
+    --muted: #80857b;
+    --lime: #c8f04f;
+    --lime-2: #a9dc2c;
+    --lime-soft: #f0fad4;
+    --lime-ink: #0f110d;
+    --green: #2e9b47;
+    --green-soft: #e3f5e6;
+    --red: #e5484d;
+    --red-soft: #fdeaea;
+    --btn: #0f110d;
+    --on-btn: #ffffff;
+    --switch-on: #0f110d;
+    --dark-card: #0f110d;
+    --shadow: 0 1px 2px rgba(15, 17, 13, 0.04), 0 10px 30px rgba(15, 17, 13, 0.06);
     --radius: 22px;
-    --glow-btn: rgba(37, 99, 235, 0.3);
-    --hero-glow: rgba(125, 211, 252, 0.45);
-    --hero-shadow: 0 2px 14px rgba(8, 20, 70, .25);
-    --glass-bg: rgba(255, 255, 255, 0.14);
-    --glass-bg-active: rgba(255, 255, 255, 0.26);
-    --glass-border: rgba(255, 255, 255, 0.22);
-    --sum-pos: #bbf7d0;
-    --sum-neg: #fecdd3;
-    --sum-line: rgba(255, 255, 255, 0.25);
   }
   :root[data-theme="dark"] {
-    --bg-top: #0b1533;
-    --bg-bottom: #060b1c;
-    --glow-1: rgba(56, 189, 248, 0.16);
-    --glow-2: rgba(99, 102, 241, 0.20);
-    --card: #101b3a;
-    --card-soft: rgba(22, 36, 76, 0.72);
-    --nav-bg: rgba(16, 27, 58, 0.85);
-    --ink: #e8eeff;
-    --muted: #8d99bd;
-    --line: rgba(255, 255, 255, 0.07);
-    --accent: #60a5fa;
-    --accent-soft: rgba(96, 165, 250, 0.16);
-    --grad-dark: linear-gradient(145deg, #050a1a 0%, #142a6e 100%);
-    --green: #34d399;
-    --red: #f87171;
-    --red-soft: rgba(248, 113, 113, 0.15);
-    --green-soft: rgba(52, 211, 153, 0.15);
-    --shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
-    --shadow-blue: 0 14px 34px rgba(37, 99, 235, 0.3);
+    --bg: #0b0c09;
+    --bg-top: #141a0b;
+    --glow: rgba(200, 240, 79, 0.16);
+    --glow-2: rgba(200, 240, 79, 0.06);
+    --surface: #181a15;
+    --surface-2: #24271f;
+    --card: #121410;
+    --line: #23261e;
+    --ink: #f1f4ec;
+    --muted: #8e9388;
+    --lime-soft: rgba(200, 240, 79, 0.12);
+    --green: #62d27d;
+    --green-soft: rgba(98, 210, 125, 0.14);
+    --red: #ff6b6b;
+    --red-soft: rgba(255, 107, 107, 0.14);
+    --btn: #f1f4ec;
+    --on-btn: #0b0c09;
+    --switch-on: #c8f04f;
+    --dark-card: #1b1f15;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
   }
-
-  /* Yellow palette: same layout, lime/yellow gradients with dark text on them. */
-  :root[data-accent="lime"] {
-    --bg-top: #e2f3e6;
-    --bg-bottom: #f5f9f2;
-    --glow-1: rgba(238, 243, 106, 0.55);
-    --glow-2: rgba(52, 211, 153, 0.20);
-    --ink: #0f1713;
-    --muted: #6d7c74;
-    --line: rgba(15, 23, 19, 0.08);
-    --accent: #4d7c0f;
-    --accent-soft: #eef7c8;
-    --grad: linear-gradient(135deg, #fbfb9a 0%, #eef36a 42%, #b8e86a 100%);
-    --grad-btn: linear-gradient(135deg, #f4f77a 0%, #e2ef5c 50%, #b5e46a 100%);
-    --grad-dark: linear-gradient(145deg, #0f1713 0%, #26361f 100%);
-    --on-grad: #10170f;
-    --credit-ink: #eef36a;
-    --shadow: 0 8px 28px rgba(31, 80, 55, 0.10);
-    --shadow-blue: 0 14px 34px rgba(170, 180, 30, 0.35);
-    --glow-btn: rgba(160, 175, 20, 0.35);
-    --hero-glow: rgba(255, 255, 255, 0.55);
-    --hero-shadow: none;
-    --glass-bg: rgba(255, 255, 255, 0.5);
-    --glass-bg-active: rgba(255, 255, 255, 0.75);
-    --glass-border: rgba(255, 255, 255, 0.6);
-    --sum-pos: #166534;
-    --sum-neg: #b91c1c;
-    --sum-line: rgba(0, 0, 0, 0.12);
-  }
-  :root[data-theme="dark"][data-accent="lime"] {
-    --bg-top: #0e1b15;
-    --bg-bottom: #0a100d;
-    --glow-1: rgba(238, 243, 106, 0.12);
-    --glow-2: rgba(52, 211, 153, 0.12);
-    --card: #17221c;
-    --card-soft: rgba(30, 44, 36, 0.72);
-    --nav-bg: rgba(23, 34, 28, 0.85);
-    --ink: #eef5f0;
-    --muted: #8fa198;
-    --line: rgba(255, 255, 255, 0.07);
-    --accent: #e2ef5c;
-    --accent-soft: rgba(238, 243, 106, 0.14);
-    --grad-dark: linear-gradient(145deg, #050806 0%, #1d2c20 100%);
-    --shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
-    --shadow-blue: 0 14px 34px rgba(170, 180, 30, 0.22);
-    --glow-btn: rgba(170, 180, 30, 0.25);
-  }
-  .swatch { width: 18px; height: 18px; border-radius: 50%; background: var(--grad); box-shadow: 0 0 0 2px var(--card), 0 2px 8px var(--glow-btn); }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   [hidden] { display: none !important; }
-  html { background: var(--bg-bottom); }
+  html { background: var(--bg); }
   body {
-    margin: 0; min-height: 100vh; color: var(--ink);
-    background:
-      radial-gradient(520px 340px at 105% -6%, var(--glow-1), transparent 70%),
-      radial-gradient(480px 360px at -12% 4%, var(--glow-2), transparent 70%),
-      linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 60%);
-    background-attachment: fixed;
-    font: 500 15px/1.4 Manrope, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    padding: 14px 16px calc(110px + env(safe-area-inset-bottom));
+    margin: 0; min-height: 100vh; color: var(--ink); background-color: var(--bg);
+    background-image:
+      radial-gradient(70% 300px at 85% -60px, var(--glow), transparent 75%),
+      radial-gradient(60% 260px at 0% -40px, var(--glow-2), transparent 75%);
+    background-repeat: no-repeat;
+    font: 500 15px/1.4 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    letter-spacing: -0.005em;
+    padding: 14px 16px calc(112px + env(safe-area-inset-bottom));
   }
   button, input { font: inherit; color: inherit; }
   button { cursor: pointer; }
   .num { font-variant-numeric: tabular-nums; }
 
+  /* ── splash ── */
+  #splash {
+    position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    background: radial-gradient(120% 80% at 50% 0%, #dcf87e 0%, var(--lime) 55%, var(--lime-2) 100%); color: var(--lime-ink);
+    transition: opacity .35s ease, visibility 0s .35s;
+  }
+  #splash.hide { opacity: 0; visibility: hidden; }
+  #splash .logo { width: 84px; height: 84px; border-radius: 26px; box-shadow: 0 18px 40px rgba(15, 17, 13, .25); }
+  #splash .brand { font-size: 28px; font-weight: 800; letter-spacing: -.03em; }
+  #splash .tag { position: absolute; bottom: calc(40px + env(safe-area-inset-bottom)); font-size: 13px; font-weight: 600; opacity: .7; }
+
   /* ── header ── */
-  .head { display: flex; align-items: center; gap: 10px; margin: 2px 2px 16px; }
+  .logo { width: 40px; height: 40px; border-radius: 13px; flex: none; display: block; }
+  :root[data-theme="dark"] .head .logo { box-shadow: 0 0 0 1px rgba(200, 240, 79, .35); }
+  .head { display: flex; align-items: center; gap: 10px; margin: 2px 2px 18px; }
   .head .who { flex: 1; min-width: 0; }
   .head .hello { font-size: 13px; color: var(--muted); }
   .head .name { font-weight: 700; font-size: 16px; }
   .round {
-    width: 40px; height: 40px; border-radius: 50%; border: 0; display: grid; place-items: center;
-    background: var(--card-soft); box-shadow: var(--shadow); color: var(--ink);
-    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    width: 40px; height: 40px; border-radius: 50%; border: 0; display: grid; place-items: center; flex: none;
+    background: var(--surface); color: var(--ink);
   }
   .round svg { width: 20px; height: 20px; }
-  .title-bar { display: flex; align-items: center; gap: 10px; margin: 2px 2px 16px; }
-  .title-bar h1 { flex: 1; text-align: center; font-size: 17px; margin: 0; font-weight: 700; }
-  .title-bar .spacer { width: 40px; }
+  .title-bar { display: flex; align-items: center; gap: 10px; margin: 2px 2px 18px; }
+  .title-bar h1 { flex: 1; text-align: center; font-size: 17px; margin: 0; font-weight: 700; letter-spacing: -.01em; }
+  .title-bar .spacer { width: 40px; flex: none; }
 
-  /* ── hero ── */
-  .hero {
-    position: relative; overflow: hidden; isolation: isolate;
-    background: var(--grad); color: var(--on-grad); border-radius: 28px; padding: 20px 18px 14px;
-    box-shadow: var(--shadow-blue); text-align: center;
+  /* ── home balance ── */
+  .balance { margin: 4px 4px 0; }
+  .balance .cap { font-size: 14px; color: var(--muted); font-weight: 600; }
+  .balance .big { font-size: 42px; font-weight: 800; letter-spacing: -.04em; line-height: 1.1; margin-top: 2px; }
+  .balance .big small { font-size: 18px; font-weight: 700; color: var(--muted); letter-spacing: 0; }
+  .chip-note {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 6px 12px; border-radius: 999px;
+    background: var(--lime-soft); font-size: 13px; font-weight: 700;
   }
-  .hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; z-index: -1; pointer-events: none; }
-  .hero::before { width: 220px; height: 220px; right: -70px; top: -90px; background: radial-gradient(circle, rgba(255,255,255,.28), transparent 65%); }
-  .hero::after { width: 260px; height: 160px; left: -80px; bottom: -70px; background: radial-gradient(circle, var(--hero-glow), transparent 65%); }
-  .hero .cap { font-size: 12px; font-weight: 700; letter-spacing: .08em; opacity: .8; }
-  .hero .big { font-size: 40px; font-weight: 800; letter-spacing: -.02em; margin: 2px 0 2px; text-shadow: var(--hero-shadow); }
-  .hero .sub { font-size: 13px; font-weight: 600; opacity: .85; }
-  .hero .actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 18px; }
-  .hero .actions button {
-    border: 1px solid var(--glass-border); background: var(--glass-bg); border-radius: 16px; padding: 10px 2px 8px;
-    display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: var(--on-grad);
-    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-  }
-  .hero .actions button:active { background: var(--glass-bg-active); }
-  .hero .actions svg { width: 20px; height: 20px; }
+  .chip-note::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--lime-2); }
 
-  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
-  .tile { background: var(--card); border-radius: 18px; padding: 12px; box-shadow: var(--shadow); min-width: 0; border: 1px solid var(--line); }
-  .tile.dark { border-color: transparent; }
+  .quick { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 20px 0 4px; }
+  .quick button { border: 0; background: none; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; color: var(--ink); }
+  .quick .qi { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); }
+  .quick .qi.lime { background: var(--lime); color: var(--lime-ink); }
+  .quick .qi svg { width: 22px; height: 22px; }
+
+  .ring-card { display: flex; align-items: center; gap: 18px; margin-top: 18px; }
+  .ring { position: relative; width: 112px; height: 112px; flex: none; }
+  .ring svg { width: 112px; height: 112px; transform: rotate(-90deg); }
+  .ring .mid { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .ring .mid b { font-size: 24px; font-weight: 800; letter-spacing: -.03em; }
+  .ring .mid span { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  .ring-side { flex: 1; min-width: 0; }
+  .ring-side .k { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+  .ring-side .v { font-size: 22px; font-weight: 800; letter-spacing: -.03em; margin: 1px 0 8px; white-space: nowrap; }
+  .mini-row { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); font-weight: 600; padding: 2px 0; }
+  .mini-row b { font-weight: 700; white-space: nowrap; }
+  .pill-link { margin-top: 10px; border: 0; background: var(--surface); border-radius: 999px; padding: 7px 12px; font-size: 12.5px; font-weight: 700; }
+
+  .bars { display: flex; align-items: flex-end; gap: 8px; height: 150px; padding-top: 22px; }
+  .bar { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; border: 0; background: none; padding: 0; }
+  .bar .track { flex: 1; min-height: 0; width: 100%; display: flex; align-items: flex-end; }
+  .bar i { display: block; width: 100%; border-radius: 10px; background: var(--surface-2); position: relative; min-height: 6px; }
+  .bar.top i { background: linear-gradient(180deg, #dcf87e, var(--lime)); }
+  .bar i em { position: absolute; left: 50%; top: -24px; transform: translateX(-50%); font-style: normal; font-size: 11px; font-weight: 800; background: var(--btn); color: var(--on-btn); padding: 2px 6px; border-radius: 999px; white-space: nowrap; }
+  .bar span { font-size: 11.5px; color: var(--muted); font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .donut-card { display: flex; align-items: center; gap: 16px; }
+  .donut { position: relative; width: 116px; height: 116px; flex: none; }
+  .donut svg { width: 116px; height: 116px; transform: rotate(-90deg); }
+  .donut .mid { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .donut .mid b { font-size: 15px; font-weight: 800; }
+  .donut .mid span { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .legend { flex: 1; min-width: 0; display: grid; gap: 7px; }
+  .legend div { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; }
+  .legend i { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+  .legend span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .legend b { font-weight: 700; color: var(--muted); }
+
+  /* ── tiles (client page) ── */
+  .tile { background: var(--surface); border-radius: 18px; padding: 12px; min-width: 0; }
   .tile .k { font-size: 12px; color: var(--muted); font-weight: 600; }
   .tile .v { font-weight: 800; font-size: 15px; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tile.dark { background: var(--grad-dark); color: #e8eeff; box-shadow: 0 10px 26px rgba(12, 22, 51, .28); }
-  .tile.dark .k { color: inherit; opacity: .7; }
-  .tile.dark .v { color: var(--credit-ink); }
-  .tile.tap { border: 0; text-align: left; }
+  .tile.dark { background: var(--dark-card); color: #f1f4ec; }
+  .tile.dark .k { color: inherit; opacity: .65; }
+  .tile.dark .v { color: var(--lime); }
 
   /* ── sections & lists ── */
-  .sec { display: flex; justify-content: space-between; align-items: baseline; margin: 22px 4px 10px; }
-  .sec h2 { font-size: 16px; margin: 0; font-weight: 800; }
-  .link { border: 0; background: none; color: var(--accent); font-size: 13px; font-weight: 700; padding: 0; }
-  .list { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; border: 1px solid var(--line); }
-  .item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--line); width: 100%; background: none; border-left: 0; border-right: 0; border-top: 0; text-align: left; }
+  .sec { display: flex; justify-content: space-between; align-items: baseline; margin: 26px 4px 10px; }
+  .sec h2 { font-size: 17px; margin: 0; font-weight: 700; letter-spacing: -.015em; }
+  .link { border: 0; background: none; color: var(--muted); font-size: 13px; font-weight: 600; padding: 0; }
+  button.link { color: var(--ink); text-decoration: underline; text-decoration-color: var(--lime-2); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+  .list { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+  .item { display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-bottom: 1px solid var(--line); width: 100%; background: none; border-left: 0; border-right: 0; border-top: 0; text-align: left; }
   .item:last-child { border-bottom: 0; }
   .item .body { flex: 1; min-width: 0; }
-  .item .t { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .item .s { font-size: 12.5px; color: var(--muted); display: flex; gap: 6px; align-items: center; margin-top: 1px; }
-  .item .amt { font-weight: 800; white-space: nowrap; }
+  .item .t { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .item .s { font-size: 12.5px; color: var(--muted); display: flex; gap: 6px; align-items: center; margin-top: 2px; }
+  .item .amt { font-weight: 700; white-space: nowrap; }
   .pos { color: var(--green); } .neg { color: var(--red); }
   .avatar {
     width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center;
-    font-weight: 800; font-size: 14px; color: #13204a; text-transform: uppercase;
+    font-weight: 700; font-size: 14px; color: #1b2014; text-transform: uppercase;
   }
-  .avatar.lg { width: 64px; height: 64px; font-size: 22px; }
-  .pill { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; border: 0; }
+  .avatar.lg { width: 68px; height: 68px; font-size: 22px; }
+  .pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 0; }
   .pill.unpaid { background: var(--red-soft); color: var(--red); }
   .pill.paid { background: var(--green-soft); color: var(--green); }
   .pill.big { font-size: 12.5px; padding: 6px 12px; }
-  .empty { padding: 16px; color: var(--muted); font-size: 14px; text-align: center; }
+  .empty { padding: 18px; color: var(--muted); font-size: 14px; text-align: center; }
 
   /* ── search & chips ── */
-  .search {
-    display: flex; align-items: center; gap: 8px; background: var(--card); border-radius: 16px;
-    padding: 0 14px; box-shadow: var(--shadow);
-  }
+  .search { display: flex; align-items: center; gap: 8px; background: var(--surface); border-radius: 16px; padding: 0 14px; }
   .search svg { width: 18px; height: 18px; color: var(--muted); flex: none; }
   .search input { flex: 1; border: 0; background: none; outline: none; padding: 13px 0; min-width: 0; }
   .chips { display: flex; gap: 8px; overflow-x: auto; margin: 12px -16px 0; padding: 0 16px 2px; scrollbar-width: none; }
   .chips::-webkit-scrollbar { display: none; }
-  .chip {
-    flex: none; border: 1px solid var(--line); background: var(--card); border-radius: 999px;
-    padding: 8px 14px; font-size: 13.5px; font-weight: 700;
-  }
+  .chip { flex: none; border: 1.5px solid transparent; background: var(--surface); border-radius: 999px; padding: 8px 14px; font-size: 13.5px; font-weight: 600; }
   .chip small { color: var(--muted); font-weight: 600; margin-left: 4px; }
-  .chip.on { background: var(--grad-btn); color: var(--on-grad); border-color: transparent; box-shadow: 0 6px 16px var(--glow-btn); }
-  .chip.on small { color: inherit; opacity: .7; }
+  .chip.on { background: var(--card); border-color: var(--ink); }
   .wrap-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .wrap-chips .chip.on { background: var(--lime); border-color: var(--lime); color: var(--lime-ink); }
+  .wrap-chips .chip.on small { color: inherit; opacity: .65; }
 
   /* ── forms ── */
-  .card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; border: 1px solid var(--line); }
-  label.f { display: block; font-size: 12.5px; color: var(--muted); font-weight: 700; margin: 14px 2px 6px; }
-  label.f:first-child { margin-top: 0; }
+  label.f { display: block; font-size: 13px; color: var(--muted); font-weight: 600; margin: 16px 2px 7px; }
+  .card > label.f:first-child, .sheet .grab + label.f { margin-top: 0; }
+  .hint { font-size: 12px; color: var(--muted); margin: 6px 2px 0; }
   .field { position: relative; }
-  .input {
-    width: 100%; border: 1px solid var(--line); background: var(--bg-bottom); border-radius: 14px;
-    padding: 12px 14px; outline: none;
-  }
-  .input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+  .input { width: 100%; border: 1.5px solid var(--line); background: var(--card); border-radius: 14px; padding: 12px 14px; outline: none; }
+  .input:focus { border-color: var(--ink); }
+  .input[readonly] { background: var(--surface); }
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .stepper { display: flex; align-items: center; background: var(--bg-bottom); border: 1px solid var(--line); border-radius: 14px; }
-  .stepper button { border: 0; background: none; width: 46px; height: 44px; font-size: 20px; font-weight: 700; }
-  .stepper input { flex: 1; border: 0; background: none; text-align: center; outline: none; font-weight: 800; min-width: 0; }
-  .switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; font-weight: 700; }
-  .switch input { appearance: none; width: 46px; height: 28px; border-radius: 999px; background: var(--line); position: relative; flex: none; transition: .15s; }
+  .stepper { display: flex; align-items: center; background: var(--surface); border-radius: 14px; }
+  .stepper button { border: 0; background: none; width: 46px; height: 46px; font-size: 20px; font-weight: 700; }
+  .stepper input { flex: 1; border: 0; background: none; text-align: center; outline: none; font-weight: 700; min-width: 0; }
+  .switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; font-weight: 600; }
+  .switch input { appearance: none; width: 46px; height: 28px; border-radius: 999px; background: var(--surface-2); position: relative; flex: none; transition: .15s; margin: 0; }
   .switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: .15s; }
-  .switch input:checked { background: var(--grad-btn); }
+  .switch input:checked { background: var(--switch-on); }
   .switch input:checked::after { left: 21px; }
-  .sum { position: relative; overflow: hidden; background: var(--grad); color: var(--on-grad); border-radius: 18px; padding: 14px 16px; margin-top: 16px; box-shadow: var(--shadow-blue); }
-  .sum .pos { color: var(--sum-pos); } .sum .neg { color: var(--sum-neg); }
-  .sum .l { display: flex; justify-content: space-between; font-weight: 600; font-size: 14px; padding: 2px 0; }
-  .sum .l.total { font-size: 20px; font-weight: 800; border-top: 1px solid var(--sum-line); margin-top: 6px; padding-top: 8px; }
-  .cta {
-    display: block; width: 100%; margin-top: 16px; border: 0; border-radius: 999px; padding: 16px;
-    font-weight: 800; background: var(--grad-btn); color: var(--on-grad); box-shadow: 0 10px 24px var(--glow-btn);
-  }
+  .sum { background: var(--dark-card); color: #f1f4ec; border-radius: 20px; padding: 14px 16px; margin-top: 18px; }
+  .sum .l { display: flex; justify-content: space-between; gap: 10px; font-weight: 500; font-size: 14px; padding: 3px 0; color: rgba(241, 244, 236, .75); }
+  .sum .l span:last-child { color: #f1f4ec; font-weight: 600; text-align: right; }
+  .sum .l.total { font-size: 20px; font-weight: 800; border-top: 1px solid rgba(255, 255, 255, .12); margin-top: 8px; padding-top: 10px; color: #f1f4ec; }
+  .sum .l.total span:last-child { color: var(--lime); font-weight: 800; }
+  .sum .pos { color: var(--lime) !important; } .sum .neg { color: #ff8a8a !important; }
+  .sum .note { font-size: 12.5px; color: rgba(241, 244, 236, .6); margin-top: 6px; }
+  .stack { display: flex; height: 10px; border-radius: 999px; overflow: hidden; margin: 14px 0 10px; background: rgba(255, 255, 255, .1); gap: 2px; }
+  .stack i { display: block; height: 100%; }
+  .sum .legend { grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+  .sum .legend div { font-size: 12.5px; color: rgba(241, 244, 236, .85); }
+  .sum .legend b { color: rgba(241, 244, 236, .55); }
+  .cta { display: block; width: 100%; margin-top: 18px; border: 0; border-radius: 999px; padding: 16px; font-weight: 700; background: var(--btn); color: var(--on-btn); }
   .cta:active { transform: scale(.985); }
-  .cta.ghost { background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
-  .cta:disabled { opacity: .5; }
+  .cta.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); margin-top: 10px; }
+  .cta:disabled { opacity: .45; }
 
-  .suggest {
-    position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 20; background: var(--card);
-    border-radius: 16px; box-shadow: 0 14px 40px rgba(0,0,0,.18); overflow: hidden; display: none;
-  }
+  .suggest { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 20; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 16px 40px rgba(0,0,0,.14); overflow: hidden; display: none; }
   .suggest.open { display: block; }
   .suggest button { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: none; padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); }
   .suggest button:last-child { border-bottom: 0; }
   .suggest .avatar { width: 30px; height: 30px; font-size: 12px; }
   .suggest .meta { margin-left: auto; font-size: 12px; color: var(--muted); }
 
-  /* ── keypad ── */
-  .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: var(--card-soft); border-radius: 999px; padding: 4px; box-shadow: var(--shadow); }
-  .seg button { border: 0; background: none; border-radius: 999px; padding: 10px 4px; font-weight: 700; font-size: 14px; }
-  .seg button.on { background: var(--grad-btn); color: var(--on-grad); box-shadow: 0 6px 16px var(--glow-btn); }
-  .amount { text-align: center; margin: 22px 0 4px; }
-  .amount .v { font-size: 44px; font-weight: 800; letter-spacing: -.02em; }
+  /* ── segmented & keypad ── */
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: var(--surface); border-radius: 999px; padding: 4px; }
+  .seg button { border: 0; background: none; border-radius: 999px; padding: 9px 4px; font-weight: 600; font-size: 14px; color: var(--muted); }
+  .seg button.on { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 4px 12px rgba(0,0,0,.06); }
+  .seg.seg2 { grid-template-columns: 1fr 1fr; }
+  .amount { text-align: center; margin: 24px 0 4px; }
+  .amount .v { font-size: 46px; font-weight: 800; letter-spacing: -.04em; }
   .amount .h { font-size: 13px; color: var(--muted); font-weight: 600; min-height: 18px; }
-  .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
-  .keypad button { border: 0; background: var(--card); border-radius: 18px; padding: 14px 0; font-size: 22px; font-weight: 700; box-shadow: var(--shadow); }
+  .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 14px; }
+  .keypad button { border: 0; background: none; border-radius: 18px; padding: 14px 0; font-size: 24px; font-weight: 600; }
+  .keypad button:active { background: var(--surface); }
   .keypad svg { width: 22px; height: 22px; vertical-align: middle; }
 
   /* ── client detail ── */
-  .profile { text-align: center; margin-bottom: 14px; }
-  .profile .avatar { margin: 0 auto 8px; }
-  .profile h2 { margin: 0; font-size: 20px; font-weight: 800; }
+  .profile { text-align: center; margin-bottom: 16px; }
+  .profile .avatar { margin: 0 auto 10px; }
+  .profile h2 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
   .profile .s { color: var(--muted); font-size: 13px; font-weight: 600; }
   .stats3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .stats3 .tile { text-align: center; padding: 10px 6px; }
-  .stats3 .v { font-size: 13.5px; }
+  .stats3 .tile { text-align: center; padding: 11px 6px; }
+  .stats3 .v { font-size: 14px; }
 
-  .due { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; background: var(--red-soft); color: var(--red); border-radius: 14px; padding: 10px 14px; font-weight: 700; font-size: 14px; }
+  .due { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; background: var(--red-soft); color: var(--red); border-radius: 14px; padding: 10px 14px; font-weight: 600; font-size: 14px; }
   .due.clear { background: var(--green-soft); color: var(--green); }
   .due b { font-size: 17px; font-weight: 800; }
-  .checks { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-  .check { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-bottom: 1px solid var(--line); font-weight: 600; }
+  .checks { border: 1.5px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .check { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-bottom: 1px solid var(--line); font-weight: 500; }
   .check:last-child { border-bottom: 0; }
-  .check input { width: 20px; height: 20px; accent-color: var(--accent); flex: none; margin: 0; }
+  .check input { width: 20px; height: 20px; accent-color: var(--ink); flex: none; margin: 0; }
   .check span:first-of-type { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  pre.preview { margin: 0; white-space: pre-wrap; word-break: break-word; font: 600 13.5px/1.5 ui-monospace, Menlo, monospace; }
+  pre.preview { margin: 0; white-space: pre-wrap; word-break: break-word; font: 500 13.5px/1.55 ui-monospace, Menlo, monospace; }
 
   /* ── nav ── */
   .nav {
     position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom));
-    display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 999px;
-    background: var(--nav-bg); box-shadow: 0 12px 36px rgba(12, 22, 51, .18); z-index: 30;
-    border: 1px solid var(--line); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 999px; z-index: 30;
+    background: var(--card); border: 1px solid var(--line); box-shadow: 0 12px 36px rgba(15, 17, 13, .14);
   }
-  .nav button { border: 0; background: none; width: 52px; height: 48px; border-radius: 999px; display: grid; place-items: center; color: var(--muted); }
-  .nav button svg { width: 23px; height: 23px; }
-  .nav button.on { color: var(--accent); background: var(--accent-soft); }
-  .nav button.plus { background: var(--grad-btn); color: var(--on-grad); width: 56px; height: 56px; margin: -8px 4px; box-shadow: 0 10px 24px var(--glow-btn); }
+  .nav button { border: 0; background: none; width: 50px; height: 46px; border-radius: 999px; display: grid; place-items: center; color: var(--muted); }
+  .nav button svg { width: 22px; height: 22px; }
+  .nav button.on { color: var(--ink); background: var(--surface); }
+  .nav button.plus { background: var(--lime); color: var(--lime-ink); width: 54px; height: 54px; margin: -6px 4px; box-shadow: 0 8px 22px rgba(150, 200, 30, .45); }
 
-  .page { display: none; } .page.on { display: block; animation: in .18s ease-out; }
+  .page { display: none; } .page.on { display: block; animation: in .2s ease-out; }
   @keyframes in { from { opacity: 0; transform: translateY(6px); } }
 
-  .sheet-bg { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 40; opacity: 0; pointer-events: none; transition: .2s; }
+  .sheet-bg { position: fixed; inset: 0; background: rgba(10, 12, 8, .4); z-index: 40; opacity: 0; pointer-events: none; transition: .2s; }
   .sheet-bg.open { opacity: 1; pointer-events: auto; }
   .sheet {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 41; background: var(--bg-bottom);
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 41; background: var(--card);
     border-radius: 28px 28px 0 0; padding: 10px 16px calc(20px + env(safe-area-inset-bottom));
     transform: translateY(105%); visibility: hidden; transition: transform .25s ease, visibility 0s .25s;
+    max-height: 92vh; overflow-y: auto;
   }
   .sheet.open { transform: none; visibility: visible; transition: transform .25s ease; }
-  .sheet .grab { width: 40px; height: 5px; border-radius: 3px; background: var(--line); margin: 0 auto 14px; }
-  .sheet .opt { display: flex; align-items: center; gap: 14px; width: 100%; border: 0; background: var(--card); border-radius: 18px; padding: 14px; margin-bottom: 8px; text-align: left; font-weight: 700; box-shadow: var(--shadow); }
-  .sheet .opt .ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--grad-btn); color: var(--on-grad); box-shadow: 0 6px 14px var(--glow-btn); }
-  .sheet .opt .ic svg { width: 20px; height: 20px; }
+  .sheet .grab { width: 40px; height: 5px; border-radius: 3px; background: var(--surface-2); margin: 0 auto 14px; }
+  .sheet .opt { display: flex; align-items: center; gap: 14px; width: 100%; border: 0; background: none; border-radius: 16px; padding: 10px 6px; text-align: left; font-weight: 600; }
+  .sheet .opt:active { background: var(--surface); }
+  .sheet .opt .ic { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--surface); color: var(--ink); flex: none; }
+  .sheet .opt .ic.lime { background: var(--lime); color: var(--lime-ink); }
+  .sheet .opt .ic svg { width: 21px; height: 21px; }
+  .sheet .opt small { display: block; color: var(--muted); font-weight: 500; font-size: 12.5px; }
   .lab-row { display: flex; justify-content: space-between; align-items: baseline; }
-  .seg.seg2 { grid-template-columns: 1fr 1fr; }
-  #d-unit-wrap label.f { margin-top: 14px; }
-  .mat-info { margin-top: 10px; background: var(--bg-bottom); border: 1px dashed var(--line); border-radius: 12px; padding: 9px 12px; font-size: 13px; font-weight: 600; color: var(--muted); }
-  .sheet { max-height: 92vh; overflow-y: auto; }
+  .mat-info { margin-top: 10px; background: var(--lime-soft); border-radius: 12px; padding: 9px 12px; font-size: 13px; font-weight: 600; }
   .trow { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
   .trow:last-child { border-bottom: 0; }
   .trow .body { flex: 1; min-width: 0; }
-  .trow .t { font-weight: 800; }
+  .trow .t { font-weight: 700; }
   .trow .s { font-size: 12.5px; color: var(--muted); }
-  .trow input { width: 110px; text-align: right; font-weight: 800; }
-  .trow input.changed { border-color: var(--accent); background: var(--accent-soft); }
-  .ed-title { margin: 0 2px 4px; font-size: 18px; font-weight: 800; }
-  .ed-sub { margin: 0 2px; color: var(--muted); font-size: 13px; font-weight: 600; }
-  .amt.edit { border: 0; background: var(--bg-bottom); border-radius: 12px; padding: 6px 10px; display: flex; align-items: center; gap: 6px; }
+  .trow input { width: 110px; text-align: right; font-weight: 700; }
+  .trow input.changed { border-color: var(--lime-2); background: var(--lime-soft); }
+  .ed-title { margin: 0 2px 4px; font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
+  .ed-sub { margin: 0 2px; color: var(--muted); font-size: 13px; font-weight: 500; }
+  .amt.edit { border: 0; background: var(--surface); border-radius: 12px; padding: 6px 10px; display: flex; align-items: center; gap: 6px; }
   .amt.edit svg { width: 14px; height: 14px; color: var(--muted); }
-  .sheet .opt small { display: block; color: var(--muted); font-weight: 600; font-size: 12.5px; }
 
   .toast {
     position: fixed; left: 16px; right: 16px; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 50;
-    padding: 13px 16px; border-radius: 16px; color: #fff; font-weight: 700; text-align: center;
+    padding: 13px 16px; border-radius: 16px; font-weight: 600; text-align: center;
     transform: translateY(16px); opacity: 0; transition: .2s; pointer-events: none;
   }
   .toast.show { transform: none; opacity: 1; }
-  .toast.ok { background: var(--green); } .toast.err { background: var(--red); }
+  .toast.ok { background: #0f110d; color: #f1f4ec; } .toast.ok::before { content: "✓ "; color: var(--lime); font-weight: 800; }
+  .toast.err { background: var(--red); color: #fff; }
   .notice { text-align: center; color: var(--muted); padding: 60px 10px; font-weight: 600; }
 </style>
 </head>
 <body>
 
+<div id="splash"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#0f110d"/><path d="M24 9.5S13.5 21.9 13.5 29.3a10.5 10.5 0 0 0 21 0C34.5 21.9 24 9.5 24 9.5z" fill="#c8f04f"/><path d="M17.8 34.6 30.2 22.4" stroke="#0f110d" stroke-width="2.6" stroke-linecap="round"/><circle cx="30.2" cy="22.4" r="2.3" fill="#0f110d"/><path d="M37.5 7.5l1.3 2.9 2.9 1.3-2.9 1.3-1.3 2.9-1.3-2.9-2.9-1.3 2.9-1.3z" fill="#c8f04f"/></svg><div class="brand">UV Print</div><div class="tag">Impression UV · Découpe laser</div></div>
+
 <!-- ═══ Accueil ═══ -->
 <section class="page on" id="p-home">
   <div class="head">
-    <div class="avatar" id="me-avatar" style="background:var(--grad-btn);color:var(--on-grad)">UV</div>
-    <div class="who"><div class="hello">Bonjour,</div><div class="name" id="me-name">UV Printing</div></div>
-    <button class="round" id="accent" aria-label="Changer la couleur"><span class="swatch"></span></button>
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#0f110d"/><path d="M24 9.5S13.5 21.9 13.5 29.3a10.5 10.5 0 0 0 21 0C34.5 21.9 24 9.5 24 9.5z" fill="#c8f04f"/><path d="M17.8 34.6 30.2 22.4" stroke="#0f110d" stroke-width="2.6" stroke-linecap="round"/><circle cx="30.2" cy="22.4" r="2.3" fill="#0f110d"/><path d="M37.5 7.5l1.3 2.9 2.9 1.3-2.9 1.3-1.3 2.9-1.3-2.9-2.9-1.3 2.9-1.3z" fill="#c8f04f"/></svg>
+    <div class="who"><div class="hello">Bonjour,</div><div class="name" id="me-name">UV Print</div></div>
     <button class="round" id="theme" aria-label="Changer le thème"></button>
     <button class="round" id="refresh" aria-label="Actualiser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg></button>
   </div>
-  <div class="hero">
-    <div class="cap">SOLDE NET · DA</div>
-    <div class="big num" id="net">—</div>
-    <div class="sub num" id="net-sub">&nbsp;</div>
-    <div class="actions">
-      <button data-go="devis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Devis</button>
-      <button data-entry="profit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Encaisser</button>
-      <button data-entry="perte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>Dépense</button>
-      <button data-go="msg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg>Message</button>
+  <div class="balance">
+    <div class="cap">Solde net</div>
+    <div class="big num"><span id="net">—</span><small> DA</small></div>
+    <div class="chip-note num" id="net-sub">Chargement…</div>
+  </div>
+  <div class="quick">
+    <button data-go="devis"><span class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>Devis UV</button>
+    <button data-go="laser"><span class="qi lime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21 13 11"/><circle cx="15" cy="9" r="1.6"/><path d="M15 2.5v2.5M21.5 9H19M19.6 4.4l-1.8 1.8M19.6 13.6l-1.8-1.8"/></svg></span>Laser</button>
+    <button data-entry="profit"><span class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span>Encaisser</button>
+    <button data-entry="perte"><span class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span>Dépense</button>
+    <button data-go="msg"><span class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></span>Message</button>
+  </div>
+  <div class="card ring-card">
+    <div class="ring"><svg id="ring-svg" viewBox="0 0 120 120"></svg><div class="mid"><b class="num" id="ring-pct">—</b><span>encaissé</span></div></div>
+    <div class="ring-side">
+      <div class="k">Reste à encaisser</div>
+      <div class="v num"><span id="t-credit">—</span> DA</div>
+      <div class="mini-row"><span>Profits</span><b class="pos num" id="t-profits">—</b></div>
+      <div class="mini-row"><span>Dépenses</span><b class="neg num" id="t-losses">—</b></div>
+      <button class="pill-link" data-go="clients" data-filter="credit">Voir qui doit →</button>
     </div>
   </div>
-  <div class="tiles">
-    <div class="tile"><div class="k">Profits · DA</div><div class="v pos num" id="t-profits">—</div></div>
-    <div class="tile"><div class="k">Dépenses · DA</div><div class="v neg num" id="t-losses">—</div></div>
-    <button class="tile dark tap" data-go="clients" data-filter="credit"><div class="k">Crédit · DA</div><div class="v num" id="t-credit">—</div></button>
+  <div class="sec"><h2>Meilleurs clients</h2><button class="link" data-go="clients">Tous</button></div>
+  <div class="card"><div class="bars" id="bars"></div></div>
+  <div id="spend-wrap" hidden>
+    <div class="sec"><h2>Où va l'argent</h2><span class="link">Dépenses</span></div>
+    <div class="card donut-card"><div class="donut"><svg id="donut-svg" viewBox="0 0 120 120"></svg><div class="mid"><b class="num" id="donut-total"></b><span>dépensés</span></div></div><div class="legend" id="donut-legend"></div></div>
   </div>
   <div class="sec"><h2>Activité récente</h2><button class="link" data-go="activity">Voir tout</button></div>
   <div class="list" id="home-list"><div class="empty">Chargement…</div></div>
@@ -470,6 +467,60 @@
   <button class="cta" id="mat-add">Ajouter un matériau</button>
 </section>
 
+<!-- ═══ Découpe laser ═══ -->
+<section class="page" id="p-laser">
+  <div class="title-bar"><button class="round" data-back aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><h1>Découpe laser</h1><button class="round" data-go="laser-settings" aria-label="Tarifs laser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
+  <form class="card" id="f-laser" autocomplete="off">
+    <label class="f" for="l-client">Client</label>
+    <div class="field"><input class="input" id="l-client" placeholder="Rechercher ou nouveau client" required><div class="suggest"></div></div>
+    <label class="f" for="l-desc">Description (optionnel)</label>
+    <input class="input" id="l-desc" placeholder="ex : porte-clés, lettres, présentoir">
+    <div class="grid2">
+      <div><label class="f" for="l-width">Largeur pièce (cm)</label><input class="input num" id="l-width" inputmode="decimal" required></div>
+      <div><label class="f" for="l-height">Hauteur pièce (cm)</label><input class="input num" id="l-height" inputmode="decimal" required></div>
+    </div>
+    <label class="f" for="l-qty">Quantité</label>
+    <div class="stepper"><button type="button" data-lstep="-1">−</button><input id="l-qty" class="num" inputmode="numeric" value="1"><button type="button" data-lstep="1">+</button></div>
+    <div class="lab-row"><label class="f">Matériau</label><button type="button" class="link" data-go="materiaux">Gérer les plaques</button></div>
+    <div class="wrap-chips" id="l-mats"></div>
+    <div class="mat-info" id="l-mat-info" hidden></div>
+    <div id="l-manual-wrap" hidden><label class="f" for="l-material">Coût matériau par pièce (DA)</label><input class="input num" id="l-material" inputmode="decimal"></div>
+    <div class="lab-row"><label class="f" for="l-cut">Longueur de découpe / pièce (cm)</label><button type="button" class="link" id="l-perim">Contour</button></div>
+    <input class="input num" id="l-cut" inputmode="decimal" placeholder="ex : 40">
+    <div class="hint">Contour et découpes intérieures. « Contour » met le tour du rectangle.</div>
+    <div class="grid2">
+      <div><label class="f" for="l-pierce">Perçages / pièce</label><input class="input num" id="l-pierce" inputmode="numeric" value="1"></div>
+      <div><label class="f" for="l-engrave">Gravure / pièce (cm²)</label><input class="input num" id="l-engrave" inputmode="decimal" placeholder="0"></div>
+    </div>
+    <label class="f" for="l-unit">Prix par pièce convenu (optionnel)</label>
+    <input class="input num" id="l-unit" inputmode="decimal" placeholder="Vide = prix calculé">
+    <label class="switch"><span>Déjà payé</span><input type="checkbox" id="l-paid"></label>
+    <div class="sum">
+      <div class="l"><span>Matériau / pièce</span><span class="num" id="l-s-mat">—</span></div>
+      <div class="l"><span id="l-s-cut-k">Découpe / pièce</span><span class="num" id="l-s-cut">—</span></div>
+      <div class="l"><span>Gravure / pièce</span><span class="num" id="l-s-engr">—</span></div>
+      <div class="l"><span>Perçages / pièce</span><span class="num" id="l-s-pierce">—</span></div>
+      <div class="l"><span>Prix calculé / pièce</span><span class="num" id="l-s-per">—</span></div>
+      <div class="l"><span>Lancement</span><span class="num" id="l-s-setup">—</span></div>
+      <div class="l total"><span>Total</span><span class="num" id="l-s-total">—</span></div>
+      <div class="note" id="l-s-min" hidden></div>
+      <div class="l" id="l-s-billed-line" hidden><span>Facturé (prix par pièce)</span><span class="num" id="l-s-billed">—</span></div>
+      <div class="l" id="l-s-gap-line" hidden><span>Écart vs calcul</span><span class="num" id="l-s-gap">—</span></div>
+      <div class="stack" id="l-stack"></div>
+      <div class="legend" id="l-legend"></div>
+    </div>
+    <button class="cta" type="submit">Enregistrer le devis laser</button>
+  </form>
+</section>
+
+<!-- ═══ Tarifs laser ═══ -->
+<section class="page" id="p-laser-settings">
+  <div class="title-bar"><button class="round" data-back aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><h1>Tarifs laser</h1><span class="spacer"></span></div>
+  <div class="list" id="ls-list"></div>
+  <p class="ed-sub" style="margin:12px 6px 0">Servent aux prochains devis laser. Un devis déjà enregistré garde les tarifs de ce jour-là. Un matériau peut avoir son propre prix de découpe (Matériaux).</p>
+  <button class="cta" id="ls-save" disabled>Enregistrer</button>
+</section>
+
 <!-- ═══ Tarifs ═══ -->
 <section class="page" id="p-tarifs">
   <div class="title-bar"><button class="round" data-back aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><h1>Tarifs · DA / m²</h1><span class="spacer"></span></div>
@@ -544,7 +595,8 @@
 <div class="sheet-bg" id="sheet-bg"></div>
 <div class="sheet" id="sheet">
   <div class="grab"></div>
-  <button class="opt" data-go="devis"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span>Nouveau devis<small>Calcul automatique du prix</small></span></button>
+  <button class="opt" data-go="laser"><span class="ic lime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21 13 11"/><circle cx="15" cy="9" r="1.6"/><path d="M15 2.5v2.5M21.5 9H19M19.6 4.4l-1.8 1.8M19.6 13.6l-1.8-1.8"/></svg></span><span>Découpe laser<small>Matériau, découpe, gravure, perçages</small></span></button>
+  <button class="opt" data-go="devis"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span>Devis UV<small>Impression au m² ou à la pièce</small></span></button>
   <button class="opt" data-entry="profit"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span><span>Encaisser un profit<small>Vente hors devis, paiement reçu</small></span></button>
   <button class="opt" data-entry="perte"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span><span>Ajouter une dépense<small>Encre, vernis, matériau…</small></span></button>
   <button class="opt" data-entry="ajuster"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><span>Ajuster un paiement<small>Montant reçu différent du devis</small></span></button>
@@ -574,6 +626,8 @@
   </div>
   <label class="f" for="ms-price">Prix de la plaque (DA)</label>
   <input class="input num" id="ms-price" inputmode="decimal">
+  <label class="f" for="ms-cut">Prix découpe laser (DA/m, optionnel)</label>
+  <input class="input num" id="ms-cut" inputmode="decimal" placeholder="Vide = tarif laser général">
   <div class="ed-sub" id="ms-m2" style="margin-top:6px"></div>
   <button class="cta" id="ms-save">Enregistrer</button>
   <button class="cta ghost" id="ms-del">Supprimer</button>
@@ -607,18 +661,6 @@
     try { tg.setHeaderColor(bg); tg.setBackgroundColor(bg); } catch {}
   }
   applyTheme(getTheme());
-  // Colour palette (blue or yellow), also remembered on this device.
-  function applyAccent(accent) {
-    document.documentElement.dataset.accent = accent;
-    applyTheme(document.documentElement.dataset.theme);
-  }
-  try { applyAccent(localStorage.getItem('accent') === 'lime' ? 'lime' : 'blue'); } catch { applyAccent('blue'); }
-  $('accent').addEventListener('click', () => {
-    const next = document.documentElement.dataset.accent === 'lime' ? 'blue' : 'lime';
-    try { localStorage.setItem('accent', next); } catch {}
-    applyAccent(next);
-    tg && tg.HapticFeedback && tg.HapticFeedback.selectionChanged();
-  });
   $('theme').addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem('theme', next); } catch {}
@@ -643,7 +685,7 @@
   const isUnpaid = (o) => o.paid === 'Non';
   const orderAmount = (o) => num(o.profit) || 0;
 
-  const palette = ['#cfe2ff', '#d9dcff', '#c9f1ff', '#e6dcff', '#d3f5ec', '#ffdfe8', '#fff1c7'];
+  const palette = ['#e6f7bd', '#ffe3d3', '#dde8ff', '#ecdfff', '#fff1bf', '#d3f3e8', '#ffdbe7'];
   function avatar(name, cls = '') {
     const el = document.createElement('div');
     el.className = 'avatar ' + cls;
@@ -718,8 +760,12 @@
     } catch (err) {
       toast(err.message, false);
       $('home-list').replaceChildren(h('div', 'empty', err.message));
+    } finally {
+      hideSplash();
     }
   }
+  function hideSplash() { $('splash').classList.add('hide'); }
+  setTimeout(hideSplash, 8000);
 
   // ─── navigation ──────────────────────────────────────
   const tabs = ['home', 'clients', 'activity', 'msg'];
@@ -734,6 +780,8 @@
     if (page === 'clients') renderClients();
     if (page === 'tarifs') renderTarifs();
     if (page === 'materiaux') renderMaterials();
+    if (page === 'laser') { renderLaserMats(); laserCalc(); }
+    if (page === 'laser-settings') renderLaserSettings();
   }
   function go(page, { reset = false } = {}) {
     if (reset) stack = [page];
@@ -805,6 +853,7 @@
     const b = data.balance;
     $('net').textContent = money(b.net);
     $('net-sub').textContent = b.credit > 0 ? `dont ${da(b.credit)} à recevoir` : 'Aucun crédit en cours';
+    renderInsights();
     $('t-profits').textContent = money(b.profits);
     $('t-losses').textContent = money(b.losses);
     $('t-credit').textContent = money(b.credit);
@@ -821,6 +870,9 @@
     if (page === 'clients') renderClients();
     if (page === 'client' && currentClient) renderClient(currentClient);
     if (page === 'materiaux') renderMaterials();
+    renderLaserMats();
+    laserCalc();
+    if (page === 'laser-settings') renderLaserSettings();
   }
 
   function setChip(groupId, f) {
@@ -963,6 +1015,7 @@
 
   suggest($('d-client'), clientOptions);
   suggest($('m-client'), clientOptions);
+  suggest($('l-client'), clientOptions);
   let entryKind = 'profit';
   suggest($('e-name'), () => (entryKind === 'perte' ? lossOptions() : entryKind === 'ajuster' ? orderOptions() : clientOptions()));
 
@@ -1116,11 +1169,11 @@
     fill($('mat-list'), (data.materials || []).map((m) => {
       const row = h('button', 'item');
       const ic = h('div', 'avatar');
-      ic.style.background = 'var(--grad-btn)';
-      ic.style.color = 'var(--on-grad)';
+      ic.style.background = 'var(--lime)';
+      ic.style.color = 'var(--lime-ink)';
       ic.textContent = m.name.replace(/[^\p{L}\p{N}]/gu, '').slice(0, 2) || 'M';
       const body = h('div', 'body');
-      body.append(h('div', 't', m.name), h('div', 's', `${money(m.width)} × ${money(m.height)} cm · ${da(perM2(m))} / m²`));
+      body.append(h('div', 't', m.name), h('div', 's', `${money(m.width)} × ${money(m.height)} cm · ${da(perM2(m))} / m²` + (m.cutRate > 0 ? ` · laser ${money(m.cutRate)} DA/m` : '')));
       row.append(ic, body, h('div', 'amt num', da(m.price)));
       row.addEventListener('click', () => openMat(m));
       return row;
@@ -1137,6 +1190,7 @@
     $('ms-w').value = m ? String(m.width).replace('.', ',') : '';
     $('ms-h').value = m ? String(m.height).replace('.', ',') : '';
     $('ms-price').value = m ? String(m.price).replace('.', ',') : '';
+    $('ms-cut').value = m && m.cutRate > 0 ? String(m.cutRate).replace('.', ',') : '';
     $('ms-del').hidden = !m;
     matPreview();
     tick();
@@ -1149,6 +1203,7 @@
       row: editingMat ? editingMat.row : undefined,
       name: $('ms-name').value.trim(),
       width: $('ms-w').value, height: $('ms-h').value, price: $('ms-price').value,
+      cutRate: $('ms-cut').value.trim(),
     };
     if (!payload.name) return toast('Nom du matériau requis', false);
     if (!(num(payload.width) > 0 && num(payload.height) > 0 && num(payload.price) > 0)) return toast('Dimensions et prix de la plaque requis', false);
@@ -1218,6 +1273,271 @@
         await load();
       } catch (err) { toast(err.message, false); }
     }).then(renderTarifs);
+  });
+
+  // ─── accueil : anneau, meilleurs clients, dépenses ───────────
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  function arc(r, width, color, dash, offset, round) {
+    const c = document.createElementNS(SVGNS, 'circle');
+    c.setAttribute('cx', '60'); c.setAttribute('cy', '60'); c.setAttribute('r', String(r));
+    c.setAttribute('fill', 'none'); c.setAttribute('stroke-width', String(width));
+    c.style.stroke = color;
+    if (dash) { c.setAttribute('stroke-dasharray', dash); c.setAttribute('stroke-dashoffset', String(offset || 0)); }
+    if (round) c.setAttribute('stroke-linecap', 'round');
+    return c;
+  }
+  const compact = (n) => (n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace('.', ',').replace(',0', '') + 'k' : money(Math.round(n)));
+  const SPEND_COLORS = ['var(--lime)', 'var(--ink)', '#8fb6ff', '#ffb86b', 'var(--surface-2)'];
+
+  function renderInsights() {
+    const b = data.balance;
+    // Ring: share of everything ordered that has been paid.
+    const paidShare = b.profits > 0 ? Math.max(0, Math.min(1, (b.profits - b.credit) / b.profits)) : 0;
+    const C = 2 * Math.PI * 50;
+    $('ring-svg').replaceChildren(arc(50, 14, 'var(--surface-2)'), ...(paidShare > 0 ? [arc(50, 14, 'var(--lime)', `${paidShare * C} ${C}`, 0, true)] : []));
+    $('ring-pct').textContent = Math.round(paidShare * 100) + '%';
+
+    // Bars: clients by total ordered, biggest highlighted.
+    const top = [...clients].sort((x, y) => y.total - x.total).slice(0, 6);
+    const max = top.length ? top[0].total : 0;
+    $('bars').replaceChildren(...(top.length ? top.map((c, i) => {
+      const bar = h('button', 'bar' + (i === 0 ? ' top' : ''));
+      bar.type = 'button';
+      const track = h('div', 'track');
+      const fill = h('i');
+      fill.style.height = Math.max(5, max > 0 ? (c.total / max) * 100 : 0) + '%';
+      if (i === 0) fill.append(h('em', 'num', compact(c.total)));
+      track.append(fill);
+      bar.append(track, h('span', '', cap(c.name)));
+      bar.addEventListener('click', openClient(c.key));
+      return bar;
+    }) : [h('div', 'empty', 'Aucune commande')]));
+
+    // Donut: expenses grouped by the first word of their description.
+    const groups = new Map();
+    for (const l of data.losses) {
+      const amount = num(l.amount) || 0;
+      if (!(amount > 0)) continue;
+      const word = String(l.description || 'Autre').trim().split(/\s+/)[0] || 'Autre';
+      const key = word.toLowerCase();
+      const g = groups.get(key) || { label: word.charAt(0).toUpperCase() + word.slice(1).toLowerCase(), amount: 0 };
+      g.amount += amount;
+      groups.set(key, g);
+    }
+    let parts = [...groups.values()].sort((x, y) => y.amount - x.amount);
+    if (parts.length > 5) parts = [...parts.slice(0, 4), { label: 'Autres', amount: parts.slice(4).reduce((t, p) => t + p.amount, 0) }];
+    const total = parts.reduce((t, p) => t + p.amount, 0);
+    $('spend-wrap').hidden = !(total > 0);
+    if (!(total > 0)) return;
+    const C2 = 2 * Math.PI * 44;
+    let acc = 0;
+    const segs = parts.map((p, i) => {
+      const len = (p.amount / total) * C2;
+      const seg = arc(44, 16, SPEND_COLORS[i], `${Math.max(0, len - (parts.length > 1 ? 2 : 0))} ${C2}`, -acc);
+      acc += len;
+      return seg;
+    });
+    $('donut-svg').replaceChildren(arc(44, 16, 'var(--surface)'), ...segs);
+    $('donut-total').textContent = compact(total) + ' DA';
+    $('donut-legend').replaceChildren(...parts.map((p, i) => {
+      const row = h('div');
+      const dot = h('i');
+      dot.style.background = SPEND_COLORS[i];
+      row.append(dot, h('span', '', p.label), h('b', 'num', Math.round((p.amount / total) * 100) + '%'));
+      return row;
+    }));
+  }
+
+  // ─── découpe laser ──────────────────────────────────────────
+  let lMat = null; // a material row, 'client' (material supplied by the client) or 'manual'
+  const laserRates = () => Object.fromEntries((data.laser || []).map((i) => [i.key, num(i.value) || 0]));
+  const round2 = (n) => Math.round(n * 100) / 100;
+
+  // Same arithmetic as laserPrice() in api/sheets.js and the "Devis Laser" row formulas.
+  function laserPrice(job, s, material) {
+    const markup = 1 + (s.material_markup || 0) / 100;
+    let fit = null, sheetsNeeded = 0, materialPer = 0;
+    if (material) {
+      const gap = (s.spacing_mm || 0) / 10;
+      const one = (a, b) => Math.floor((material.width + gap) / (a + gap)) * Math.floor((material.height + gap) / (b + gap));
+      fit = Math.max(one(job.width, job.height), one(job.height, job.width));
+      if (!fit) return { error: `La pièce est plus grande que la plaque (${money(material.width)} × ${money(material.height)} cm)` };
+      materialPer = round2((material.price / fit) * markup);
+      sheetsNeeded = Math.ceil(job.qty / fit);
+    } else if (job.materialCost > 0) {
+      materialPer = round2(job.materialCost * markup);
+    }
+    const cutRate = material && material.cutRate > 0 ? material.cutRate : s.cut_rate;
+    const cutPer = (job.cutCm / 100) * cutRate;
+    const engravePer = job.engraveCm2 * s.engrave_rate;
+    const piercePer = job.pierces * s.pierce_rate;
+    const perPiece = materialPer + cutPer + engravePer + piercePer;
+    const subtotal = perPiece * job.qty + s.setup_fee;
+    return {
+      fit, sheetsNeeded, cutRate, materialPer, cutPer, engravePer, piercePer, perPiece,
+      setup: s.setup_fee, subtotal, total: Math.max(subtotal, s.min_job), minApplied: subtotal < s.min_job, min: s.min_job,
+    };
+  }
+
+  function renderLaserMats() {
+    const mats = data.materials || [];
+    if (lMat === null || (typeof lMat === 'number' && !mats.some((m) => m.row === lMat))) lMat = mats.length ? mats[0].row : 'client';
+    const opts = [
+      ...mats.map((m) => ({ key: m.row, label: m.name, meta: da(m.price) })),
+      { key: 'client', label: 'Fourni par le client' },
+      { key: 'manual', label: 'Saisie manuelle' },
+    ];
+    $('l-mats').replaceChildren(...opts.map((o) => {
+      const b = h('button', 'chip' + (o.key === lMat ? ' on' : ''));
+      b.type = 'button';
+      b.append(o.label);
+      if (o.meta) b.append(h('small', 'num', o.meta));
+      b.addEventListener('click', () => { lMat = o.key; tick(); renderLaserMats(); laserCalc(); });
+      return b;
+    }));
+    $('l-manual-wrap').hidden = lMat !== 'manual';
+  }
+
+  function laserJob() {
+    return {
+      width: num($('l-width').value), height: num($('l-height').value), qty: parseInt($('l-qty').value, 10),
+      cutCm: num($('l-cut').value) || 0, engraveCm2: num($('l-engrave').value) || 0, pierces: parseInt($('l-pierce').value, 10) || 0,
+      materialCost: lMat === 'manual' ? num($('l-material').value) || 0 : 0,
+    };
+  }
+
+  const LASER_PARTS = [
+    ['Matériau', '#c8f04f'], ['Découpe', '#ffffff'], ['Gravure', '#8fb6ff'], ['Perçages', '#ffb86b'], ['Lancement', '#80857b'],
+  ];
+  let lastLaser = null;
+  function laserCalc() {
+    const job = laserJob();
+    const material = typeof lMat === 'number' ? (data.materials || []).find((m) => m.row === lMat) : null;
+    const ids = ['l-s-mat', 'l-s-cut', 'l-s-engr', 'l-s-pierce', 'l-s-per', 'l-s-setup', 'l-s-total'];
+    ['l-s-min', 'l-s-billed-line', 'l-s-gap-line'].forEach((id) => vis(id, false));
+    $('l-s-cut-k').textContent = 'Découpe / pièce';
+    const clear = () => { dash(...ids); $('l-stack').replaceChildren(); $('l-legend').replaceChildren(); };
+    lastLaser = null;
+    if (!(job.width > 0 && job.height > 0 && job.qty > 0)) { vis('l-mat-info', false); return clear(); }
+    const p = laserPrice(job, laserRates(), material);
+    lastLaser = p;
+    vis('l-mat-info', Boolean(material));
+    if (p.error) { $('l-mat-info').textContent = p.error; return clear(); }
+    if (material) {
+      $('l-mat-info').textContent = `${p.fit} pièce${p.fit > 1 ? 's' : ''} par plaque · ${p.sheetsNeeded} plaque${p.sheetsNeeded > 1 ? 's' : ''} à utiliser (${da(p.sheetsNeeded * material.price)})`
+        + (material.cutRate > 0 ? ` · découpe à ${money(material.cutRate)} DA/m` : '');
+    }
+    $('l-s-mat').textContent = da(p.materialPer);
+    $('l-s-cut-k').textContent = `Découpe / pièce · ${money(job.cutCm / 100)} m × ${money(p.cutRate)}`;
+    $('l-s-cut').textContent = da(p.cutPer);
+    $('l-s-engr').textContent = da(p.engravePer);
+    $('l-s-pierce').textContent = da(p.piercePer);
+    $('l-s-per').textContent = da(p.perPiece);
+    $('l-s-setup').textContent = da(p.setup);
+    $('l-s-total').textContent = da(p.total);
+    if (p.minApplied) {
+      vis('l-s-min', true);
+      $('l-s-min').textContent = `Minimum de commande appliqué : le calcul donne ${da(p.subtotal)}, facturé ${da(p.min)}.`;
+    }
+    const unit = num($('l-unit').value);
+    if (unit > 0) {
+      const billed = unit * job.qty;
+      const gap = billed - p.total;
+      vis('l-s-billed-line', true); vis('l-s-gap-line', true);
+      $('l-s-billed').textContent = `${da(unit)} × ${job.qty} = ${da(billed)}`;
+      $('l-s-gap').textContent = (gap >= 0 ? '+' : '−') + da(Math.abs(gap));
+      $('l-s-gap').className = 'num ' + (gap >= 0 ? 'pos' : 'neg');
+    }
+    // Where the price goes, for the whole job.
+    const amounts = [p.materialPer * job.qty, p.cutPer * job.qty, p.engravePer * job.qty, p.piercePer * job.qty, p.setup];
+    const sum = amounts.reduce((t, x) => t + x, 0);
+    const shown = LASER_PARTS.map(([label, color], i) => ({ label, color, amount: amounts[i] })).filter((x) => x.amount > 0);
+    $('l-stack').replaceChildren(...shown.map((x) => { const seg = h('i'); seg.style.width = (x.amount / sum) * 100 + '%'; seg.style.background = x.color; return seg; }));
+    $('l-legend').replaceChildren(...shown.map((x) => {
+      const row = h('div');
+      const dot = h('i');
+      dot.style.background = x.color;
+      row.append(dot, h('span', '', x.label), h('b', 'num', Math.round((x.amount / sum) * 100) + '%'));
+      return row;
+    }));
+  }
+  ['l-width', 'l-height', 'l-qty', 'l-cut', 'l-pierce', 'l-engrave', 'l-material', 'l-unit'].forEach((id) => $(id).addEventListener('input', laserCalc));
+  $$('[data-lstep]').forEach((b) => b.addEventListener('click', () => {
+    $('l-qty').value = Math.max(1, (parseInt($('l-qty').value, 10) || 0) + Number(b.dataset.lstep));
+    tick(); laserCalc();
+  }));
+  $('l-perim').addEventListener('click', () => {
+    const w = num($('l-width').value), ht = num($('l-height').value);
+    if (!(w > 0 && ht > 0)) return toast('Entrez d’abord la largeur et la hauteur', false);
+    $('l-cut').value = String(round2(2 * (w + ht))).replace('.', ',');
+    tick(); laserCalc();
+  });
+
+  $('f-laser').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const job = laserJob();
+    if (!$('l-client').value.trim()) return toast('Client requis', false);
+    if (!(job.width > 0 && job.height > 0 && job.qty > 0)) return toast('Entrez les dimensions et la quantité', false);
+    if (!(job.cutCm > 0) && !(job.engraveCm2 > 0)) return toast('Entrez la longueur de découpe ou la gravure', false);
+    if (lastLaser && lastLaser.error) return toast(lastLaser.error, false);
+    const unit = $('l-unit').value.trim();
+    if (unit && !(num(unit) > 0)) return toast('Prix par pièce invalide', false);
+    const form = e.currentTarget;
+    busy(form.querySelector('.cta'), async () => {
+      try {
+        const q = await api('laser', {
+          client: $('l-client').value, description: $('l-desc').value,
+          width: $('l-width').value, height: $('l-height').value, qty: $('l-qty').value,
+          materialMode: typeof lMat === 'number' ? 'sheet' : lMat, materialRow: typeof lMat === 'number' ? lMat : '',
+          materialCost: $('l-material').value, cutCm: $('l-cut').value, pierces: $('l-pierce').value, engraveCm2: $('l-engrave').value,
+          unitPrice: unit, paid: $('l-paid').checked,
+        });
+        toast('Devis laser enregistré · ' + da(q.finalPrice ?? q.total));
+        form.reset();
+        laserCalc();
+        await load();
+        back();
+      } catch (err) { toast(err.message, false); }
+    });
+  });
+
+  // ─── tarifs laser ───────────────────────────────────────────
+  const lsInputs = () => $$('#ls-list input').map((input) => ({ input, item: (data.laser || []).find((x) => x.key === input.dataset.key) }));
+  function refreshLaserSave() {
+    const changed = lsInputs().filter(({ input, item }) => num(input.value) !== item.value);
+    lsInputs().forEach(({ input, item }) => input.classList.toggle('changed', num(input.value) !== item.value));
+    $('ls-save').disabled = !changed.length;
+    $('ls-save').textContent = changed.length ? `Enregistrer (${changed.length} modifié${changed.length > 1 ? 's' : ''})` : 'Enregistrer';
+  }
+  function renderLaserSettings() {
+    fill($('ls-list'), (data.laser || []).map((item) => {
+      const row = h('label', 'trow');
+      const body = h('div', 'body');
+      body.append(h('div', 't', item.label), h('div', 's', item.unit));
+      const input = h('input', 'input num');
+      input.inputMode = 'decimal';
+      input.dataset.key = item.key;
+      input.value = priceText(item.value);
+      input.addEventListener('input', refreshLaserSave);
+      row.append(body, input);
+      return row;
+    }), 'Chargement…');
+    refreshLaserSave();
+  }
+  $('ls-save').addEventListener('click', (e) => {
+    const values = {};
+    for (const { input, item } of lsInputs()) {
+      const v = num(input.value);
+      if (!(v >= 0)) return toast(`Valeur invalide : ${item.label}`, false);
+      if (v !== item.value) values[item.key] = v;
+    }
+    busy(e.currentTarget, async () => {
+      try {
+        const r = await api('laserReglages', { values });
+        toast(`${r.changed} tarif${r.changed > 1 ? 's' : ''} laser mis à jour`);
+        await load();
+      } catch (err) { toast(err.message, false); }
+    }).then(renderLaserSettings);
   });
 
   // ─── saisie (pavé numérique) ─────────────────────────
@@ -1401,7 +1721,7 @@
     return;
   }
   const first = tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.first_name;
-  if (first) { $('me-name').textContent = first; $('me-avatar').textContent = first.slice(0, 2); }
+  if (first) $('me-name').textContent = first;
   $('refresh').addEventListener('click', () => { tick(); load(); });
   setKind('profit');
   renderMsgForm();
