@@ -41,13 +41,14 @@ const str = (v) => String(v ?? '').trim();
 
 const actions = {
   async summary() {
-    const [balance, pl, tariffs, materials] = await Promise.all([
+    const [balance, pl, tariffs, materials, laser] = await Promise.all([
       sheets.getBalance(),
       sheets.getPLDetails(),
       sheets.getTariffs(),
       sheets.getMaterials(),
+      sheets.getLaserSettings(),
     ]);
-    return { balance, orders: pl.profitRows, losses: pl.lossRows, tariffs, materials };
+    return { balance, orders: pl.profitRows, losses: pl.lossRows, tariffs, materials, laser: laser.items };
   },
 
   async materiau(b) {
@@ -63,7 +64,9 @@ const actions = {
     if (!name) throw bad('Nom du matériau requis');
     if (!(width > 0) || !(height > 0)) throw bad('Dimensions de la plaque invalides');
     if (!(price > 0)) throw bad('Prix de la plaque invalide');
-    const r = await sheets.saveMaterial({ row: b.row, name, width, height, price });
+    const cutRate = str(b.cutRate) ? num(b.cutRate) : null;
+    if (cutRate !== null && !(cutRate >= 0)) throw bad('Prix de découpe invalide');
+    const r = await sheets.saveMaterial({ row: b.row, name, width, height, price, cutRate });
     if (!r) throw bad('Plus de place dans l\'onglet Matériaux');
     return r;
   },
@@ -77,6 +80,57 @@ const actions = {
       updates[code] = Math.round(rate * 100) / 100;
     }
     return sheets.setTariffs(updates);
+  },
+
+  async laserReglages(b) {
+    const values = b.values && typeof b.values === 'object' ? b.values : {};
+    const updates = {};
+    for (const [key, value] of Object.entries(values)) {
+      const v = num(value);
+      if (!(v >= 0) || v > 10000000) throw bad(`Valeur invalide pour ${key}`);
+      updates[key] = Math.round(v * 1000) / 1000;
+    }
+    return sheets.setLaserSettings(updates);
+  },
+
+  // The price is always recomputed here from the inputs and the rates in the sheet.
+  async laser(b) {
+    const job = {
+      width: num(b.width),
+      height: num(b.height),
+      qty: parseInt(b.qty, 10),
+      cutCm: str(b.cutCm) ? num(b.cutCm) : 0,
+      engraveCm2: str(b.engraveCm2) ? num(b.engraveCm2) : 0,
+      pierces: str(b.pierces) ? parseInt(b.pierces, 10) : 0,
+      materialCost: str(b.materialCost) ? num(b.materialCost) : 0,
+    };
+    if (!str(b.client)) throw bad('Client requis');
+    if (!(job.width > 0) || !(job.height > 0) || !(job.qty > 0)) throw bad('Dimensions et quantité invalides');
+    if (!(job.cutCm >= 0) || !(job.engraveCm2 >= 0) || !(job.pierces >= 0) || !(job.materialCost >= 0)) throw bad('Valeurs de découpe invalides');
+    if (!(job.cutCm > 0) && !(job.engraveCm2 > 0)) throw bad('Indiquez une longueur de découpe ou une surface de gravure');
+
+    const [{ values: settings }, materials] = await Promise.all([sheets.getLaserSettings(), sheets.getMaterials()]);
+    let material = null;
+    let materialName = str(b.materialMode) === 'client' ? 'Fourni par le client' : 'Saisie manuelle';
+    if (str(b.materialMode) === 'sheet') {
+      material = materials.find((m) => m.row === Number(b.materialRow));
+      if (!material) throw bad('Matériau introuvable');
+      materialName = material.name;
+    }
+    if (str(b.materialMode) !== 'manual') job.materialCost = 0;
+    const price = sheets.laserPrice(job, settings, material);
+    if (price.error) throw bad(price.error);
+
+    const unit = str(b.unitPrice) ? num(b.unitPrice) : null;
+    if (unit !== null && !(unit > 0)) throw bad('Prix par pièce invalide');
+    let finalPrice = str(b.price) ? num(b.price) : null;
+    if (finalPrice !== null && !(finalPrice > 0)) throw bad('Prix final invalide');
+    if (unit !== null) finalPrice = Math.round(unit * job.qty * 100) / 100;
+
+    const detail = ['laser', str(b.description), unit !== null ? `${job.qty} × ${String(unit).replace('.', ',')} DA` : '']
+      .filter(Boolean)
+      .join(' · ');
+    return sheets.addLaserQuote(`${str(b.client)} / ${detail}`, job, settings, material, materialName, price, Boolean(b.paid), finalPrice);
   },
 
   async devis(b) {

@@ -94,20 +94,30 @@ const MAT_SHEET = 'Matériaux';
 const MAT_FIRST_ROW = 4;
 const MAT_LAST_ROW = 60;
 
+// Column E is the sheet's own price-per-m² formula, F an optional laser cutting price for this material.
+const matM2Formula = (r) => `=IF(OR(B${r}="",C${r}="",D${r}=""),"",ROUND(D${r}/(B${r}*C${r}/10000),2))`;
+
 async function getMaterials() {
   let rows;
   try {
-    rows = (await callScript('get', { sheet: MAT_SHEET, range: `A${MAT_FIRST_ROW}:D${MAT_LAST_ROW}` })).values || [];
+    rows = (await callScript('get', { sheet: MAT_SHEET, range: `A${MAT_FIRST_ROW}:F${MAT_LAST_ROW}` })).values || [];
   } catch (err) {
     if (/sheet not found/i.test(err.message)) return [];
     throw err;
   }
   return rows
-    .map((r, i) => ({ row: MAT_FIRST_ROW + i, name: String(r[0] || '').trim(), width: parseNum(r[1]), height: parseNum(r[2]), price: parseNum(r[3]) }))
+    .map((r, i) => ({
+      row: MAT_FIRST_ROW + i,
+      name: String(r[0] || '').trim(),
+      width: parseNum(r[1]),
+      height: parseNum(r[2]),
+      price: parseNum(r[3]),
+      cutRate: parseNum(r[5]),
+    }))
     .filter((m) => m.name);
 }
 
-async function saveMaterial({ row, name, width, height, price }) {
+async function saveMaterial({ row, name, width, height, price, cutRate = null }) {
   let target = Number(row) || 0;
   if (!target) {
     const names = (await callScript('get', { sheet: MAT_SHEET, range: `A${MAT_FIRST_ROW}:A${MAT_LAST_ROW}` })).values || [];
@@ -115,15 +125,126 @@ async function saveMaterial({ row, name, width, height, price }) {
     target = MAT_FIRST_ROW + (free === -1 ? names.length : free);
   }
   if (!Number.isInteger(target) || target < MAT_FIRST_ROW || target > MAT_LAST_ROW) return null;
-  await callScript('update', { sheet: MAT_SHEET, range: `A${target}:D${target}`, values: [[name, width, height, price]] });
-  return { row: target, name, width, height, price };
+  await callScript('update', {
+    sheet: MAT_SHEET,
+    range: `A${target}:F${target}`,
+    values: [[name, width, height, price, matM2Formula(target), cutRate ?? '']],
+  });
+  return { row: target, name, width, height, price, cutRate };
 }
 
 async function deleteMaterial(row) {
   const r = Number(row);
   if (!Number.isInteger(r) || r < MAT_FIRST_ROW || r > MAT_LAST_ROW) return null;
-  await callScript('update', { sheet: MAT_SHEET, range: `A${r}:D${r}`, values: [['', '', '', '']] });
+  await callScript('update', { sheet: MAT_SHEET, range: `A${r}:F${r}`, values: [['', '', '', '', matM2Formula(r), '']] });
   return { row: r };
+}
+
+// ─── Découpe laser ───────────────────────────────────────────────
+// Rates live on the "Laser" tab (label, value, unit, key); each saved job copies the rates it used
+// onto its "Devis Laser" row, where the price per piece and the total are formulas over them.
+const LASER_SHEET = 'Laser';
+const LASER_QUOTES_SHEET = 'Devis Laser';
+const LASER_FIRST_ROW = 4;
+const LASER_DEFAULTS = [
+  { key: 'cut_rate', label: 'Prix de découpe', unit: 'DA / mètre de coupe', value: 60 },
+  { key: 'engrave_rate', label: 'Prix de gravure', unit: 'DA / cm² gravé', value: 2 },
+  { key: 'pierce_rate', label: 'Prix par perçage', unit: 'DA / perçage', value: 5 },
+  { key: 'setup_fee', label: 'Frais de lancement', unit: 'DA / commande', value: 500 },
+  { key: 'min_job', label: 'Prix minimum', unit: 'DA / commande', value: 1000 },
+  { key: 'spacing_mm', label: 'Espacement entre pièces', unit: 'mm', value: 2 },
+  { key: 'material_markup', label: 'Majoration matériau', unit: '%', value: 0 },
+];
+
+async function getLaserSettings() {
+  let rows = [];
+  try {
+    rows = (await callScript('get', { sheet: LASER_SHEET, range: `A${LASER_FIRST_ROW}:D30` })).values || [];
+  } catch (err) {
+    if (!/sheet not found/i.test(err.message)) throw err;
+  }
+  const found = new Map();
+  rows.forEach((r, i) => {
+    const key = String(r[3] || '').trim();
+    if (key) found.set(key, { row: LASER_FIRST_ROW + i, label: String(r[0] || '').trim(), unit: String(r[2] || '').trim(), value: parseNum(r[1]) });
+  });
+  const items = LASER_DEFAULTS.map((d) => ({ ...d, row: null, ...(found.get(d.key) || {}) }));
+  return { items, values: Object.fromEntries(items.map((i) => [i.key, i.value])) };
+}
+
+async function setLaserSettings(updates) {
+  const { items } = await getLaserSettings();
+  const changed = items.filter((i) => Object.hasOwn(updates, i.key) && updates[i.key] !== i.value);
+  if (changed.some((i) => !i.row)) throw new Error(`Onglet « ${LASER_SHEET} » introuvable ou incomplet dans le Google Sheet`);
+  await Promise.all(changed.map((i) => callScript('update', { sheet: LASER_SHEET, range: `B${i.row}:B${i.row}`, values: [[updates[i.key]]] })));
+  return { changed: changed.length };
+}
+
+const round2 = (n) => Math.round(n * 100) / 100;
+
+// Pieces per plaque, best of both orientations, keeping a gap between pieces.
+function laserFit(m, w, h, gapCm) {
+  const one = (a, b) => Math.floor((m.width + gapCm) / (a + gapCm)) * Math.floor((m.height + gapCm) / (b + gapCm));
+  return Math.max(one(w, h), one(h, w));
+}
+
+// Same arithmetic as the "Devis Laser" row formulas (and as the Mini App preview).
+function laserPrice(job, s, material) {
+  const markup = 1 + (s.material_markup || 0) / 100;
+  let fit = null;
+  let sheetsNeeded = 0;
+  let materialPer = 0;
+  if (material) {
+    fit = laserFit(material, job.width, job.height, (s.spacing_mm || 0) / 10);
+    if (!fit) return { error: `La pièce est plus grande que la plaque (${material.width} × ${material.height} cm)` };
+    materialPer = round2((material.price / fit) * markup);
+    sheetsNeeded = Math.ceil(job.qty / fit);
+  } else if (job.materialCost > 0) {
+    materialPer = round2(job.materialCost * markup);
+  }
+  const cutRate = material && material.cutRate > 0 ? material.cutRate : s.cut_rate;
+  const cutPer = (job.cutCm / 100) * cutRate;
+  const engravePer = job.engraveCm2 * s.engrave_rate;
+  const piercePer = job.pierces * s.pierce_rate;
+  const perPiece = materialPer + cutPer + engravePer + piercePer;
+  const subtotal = perPiece * job.qty + s.setup_fee;
+  const total = Math.max(subtotal, s.min_job);
+  return {
+    fit, sheetsNeeded, cutRate,
+    materialPer, cutPer: round2(cutPer), engravePer: round2(engravePer), piercePer: round2(piercePer),
+    perPiece: round2(perPiece), setup: s.setup_fee, subtotal: round2(subtotal), total: round2(total),
+    minApplied: subtotal < s.min_job,
+  };
+}
+
+async function addLaserQuote(client, job, settings, material, materialName, price, paid = false, finalPrice = null) {
+  let row;
+  try {
+    row = await nextRow(LASER_QUOTES_SHEET, 'A');
+  } catch (err) {
+    if (/sheet not found/i.test(err.message)) throw new Error(`Onglet « ${LASER_QUOTES_SHEET} » introuvable dans le Google Sheet`);
+    throw err;
+  }
+  const s = settings;
+  await callScript('update', {
+    sheet: LASER_QUOTES_SHEET,
+    range: `A${row}:P${row}`,
+    values: [[
+      client, job.width, job.height, job.qty, materialName,
+      price.materialPer, job.cutCm, price.cutRate, job.engraveCm2, s.engrave_rate, job.pierces, s.pierce_rate,
+      s.setup_fee, s.min_job,
+      `=F${row}+G${row}/100*H${row}+I${row}*J${row}+K${row}*L${row}`,
+      `=MAX(O${row}*D${row}+M${row},N${row})`,
+    ]],
+  });
+
+  const plRow = await nextRow(PL_SHEET, 'A');
+  await callScript('update', {
+    sheet: PL_SHEET,
+    range: `A${plRow}:E${plRow}`,
+    values: [[client, `='${LASER_QUOTES_SHEET}'!P${row}`, finalPrice ?? '', `=IF(C${plRow}="",B${plRow},C${plRow})`, paidCell(paid)]],
+  });
+  return { client, ...price, finalPrice, laserRow: row };
 }
 
 function resolvePrintType(input, tariffs) {
@@ -357,5 +478,9 @@ module.exports = {
   getMaterials,
   saveMaterial,
   deleteMaterial,
+  getLaserSettings,
+  setLaserSettings,
+  laserPrice,
+  addLaserQuote,
   TYPE_ALIASES,
 };
