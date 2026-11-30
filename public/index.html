@@ -231,7 +231,9 @@
   .cta { display: block; width: 100%; margin-top: 18px; border: 0; border-radius: 999px; padding: 16px; font-weight: 700; background: var(--btn); color: var(--on-btn); }
   .cta:active { transform: scale(.985); }
   .cta.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); margin-top: 10px; }
+  .cta.ghost.danger { color: var(--red); border-color: var(--red-soft); margin-top: 8px; }
   .cta:disabled { opacity: .45; }
+  .item[data-edit] { cursor: pointer; }
 
   .suggest { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 20; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 16px 40px rgba(0,0,0,.14); overflow: hidden; display: none; }
   .suggest.open { display: block; }
@@ -408,7 +410,7 @@
   </div>
   <button class="cta" id="c-payall">Tout marquer payé</button>
   <button class="cta ghost" id="c-remind">Envoyer un relevé</button>
-  <div class="sec"><h2>Commandes</h2><span class="link">Touchez le statut ou le montant</span></div>
+  <div class="sec"><h2>Commandes</h2><span class="link">Touchez une commande pour la modifier</span></div>
   <div class="list" id="c-orders"></div>
 </section>
 
@@ -609,10 +611,13 @@
   <div class="grab"></div>
   <h3 class="ed-title" id="ed-title"></h3>
   <div class="ed-sub" id="ed-sub"></div>
-  <label class="f" for="ed-amount">Montant convenu (DA)</label>
+  <label class="f" for="ed-name" id="ed-name-label">Nom de la commande</label>
+  <input class="input" id="ed-name" autocomplete="off">
+  <label class="f" for="ed-amount" id="ed-amount-label">Montant convenu (DA)</label>
   <input class="input num" id="ed-amount" inputmode="decimal">
   <button class="cta" id="ed-save">Enregistrer</button>
   <button class="cta ghost" id="ed-reset">Revenir au prix du devis</button>
+  <button class="cta ghost danger" id="ed-del">Supprimer</button>
 </div>
 
 <div class="sheet" id="mat-sheet">
@@ -831,11 +836,13 @@
     }
     row.append(avatar(o.client), body, amt);
     if (onTap) row.addEventListener('click', onTap);
+    if (togglable) { row.dataset.edit = '1'; row.addEventListener('click', () => openEditor(o)); }
     if (togglable) status.addEventListener('click', (e) => { e.stopPropagation(); togglePaid(o, status); });
     return row;
   }
   function lossRow(l) {
-    const row = h('div', 'item');
+    const row = h('button', 'item');
+    row.type = 'button';
     const ic = h('div', 'avatar');
     ic.style.background = 'var(--red-soft)';
     ic.style.color = 'var(--red)';
@@ -843,6 +850,7 @@
     const body = h('div', 'body');
     body.append(h('div', 't', l.description || 'Dépense'), h('div', 's', 'Dépense'));
     row.append(ic, body, h('div', 'amt num neg', '−' + da(l.amount)));
+    row.addEventListener('click', () => openLossEditor(l));
     return row;
   }
   const fill = (el, rows, empty = 'Rien à afficher') => el.replaceChildren(...(rows.length ? rows : [h('div', 'empty', empty)]));
@@ -868,7 +876,10 @@
     const page = stack[stack.length - 1];
     if (page === 'activity') renderActivity();
     if (page === 'clients') renderClients();
-    if (page === 'client' && currentClient) renderClient(currentClient);
+    if (page === 'client' && currentClient) {
+      if (clients.some((c) => c.key === currentClient)) renderClient(currentClient);
+      else back();
+    }
     if (page === 'materiaux') renderMaterials();
     renderLaserMats();
     laserCalc();
@@ -955,32 +966,79 @@
   const togglePaid = (o) => setPaid([o], isUnpaid(o));
 
   // ─── change an order's amount ────────────────────────
-  let editing = null;
-  function openEditor(o) {
-    editing = o;
-    $('ed-title').textContent = o.client.trim();
-    $('ed-sub').textContent = 'Prix calculé du devis : ' + da(o.devis) + (o.adjusted ? ' · montant actuel : ' + da(o.adjusted) : '');
-    $('ed-amount').value = String(orderAmount(o)).replace('.', ',');
-    $('ed-reset').hidden = !o.adjusted;
+  let editing = null; // { kind: 'order', o } or { kind: 'loss', l }
+  const confirmAsk = (message, run) => {
+    if (tg && tg.showConfirm) tg.showConfirm(message, (ok) => ok && run());
+    else if (confirm(message)) run();
+  };
+  function showEditor() {
     tick();
     openSheet(true, $('edit-sheet'));
     setTimeout(() => { $('ed-amount').focus(); $('ed-amount').select(); }, 260);
   }
-  async function saveAmount(button, amount) {
-    const o = editing;
-    if (!o) return;
-    if (amount !== '' && !(num(amount) > 0)) return toast('Entrez un montant valide', false);
+  function openEditor(o) {
+    editing = { kind: 'order', o };
+    $('ed-title').textContent = 'Modifier la commande';
+    $('ed-sub').textContent = 'Prix calculé du devis : ' + da(o.devis) + (o.adjusted ? ' · montant actuel : ' + da(o.adjusted) : '');
+    $('ed-name-label').textContent = 'Nom de la commande';
+    $('ed-name').value = o.client.trim();
+    $('ed-amount-label').textContent = 'Montant convenu (DA)';
+    $('ed-amount').value = String(orderAmount(o)).replace('.', ',');
+    $('ed-reset').hidden = !o.adjusted;
+    showEditor();
+  }
+  function openLossEditor(l) {
+    editing = { kind: 'loss', l };
+    $('ed-title').textContent = 'Modifier la dépense';
+    $('ed-sub').textContent = '';
+    $('ed-name-label').textContent = 'Description';
+    $('ed-name').value = l.description || '';
+    $('ed-amount-label').textContent = 'Montant (DA)';
+    $('ed-amount').value = String(num(l.amount) || '').replace('.', ',');
+    $('ed-reset').hidden = true;
+    showEditor();
+  }
+  async function saveEditor(button, resetAmount = false) {
+    const ed = editing;
+    if (!ed) return;
+    const name = $('ed-name').value.trim();
+    const amount = resetAmount ? '' : $('ed-amount').value.trim();
+    if (!name) return toast(ed.kind === 'loss' ? 'Description requise' : 'Nom requis', false);
+    if (ed.kind === 'loss' ? !(num(amount) > 0) : (amount !== '' && !(num(amount) > 0))) return toast('Entrez un montant valide', false);
     await busy(button, async () => {
       try {
-        await api('montant', { row: o.row, amount });
+        if (ed.kind === 'loss') {
+          await api('modifierDepense', { row: ed.l.row, description: name, amount });
+          toast('Dépense modifiée · ' + da(amount));
+        } else {
+          const o = ed.o;
+          const renamed = name !== o.client.trim();
+          const reAmount = resetAmount || num(amount) !== orderAmount(o);
+          if (renamed) await api('libelle', { row: o.row, client: name });
+          if (reAmount) await api('montant', { row: o.row, amount });
+          toast(resetAmount ? 'Prix du devis rétabli · ' + da(o.devis) : renamed || !reAmount ? 'Commande modifiée' : 'Montant modifié · ' + da(amount));
+        }
         openSheet(false);
-        toast(amount === '' ? 'Prix du devis rétabli · ' + da(o.devis) : 'Montant modifié · ' + da(amount));
         await load();
       } catch (err) { toast(err.message, false); }
     });
   }
-  $('ed-save').addEventListener('click', (e) => saveAmount(e.currentTarget, $('ed-amount').value.trim()));
-  $('ed-reset').addEventListener('click', (e) => saveAmount(e.currentTarget, ''));
+  $('ed-save').addEventListener('click', (e) => saveEditor(e.currentTarget));
+  $('ed-reset').addEventListener('click', (e) => saveEditor(e.currentTarget, true));
+  $('ed-del').addEventListener('click', (e) => {
+    const ed = editing;
+    if (!ed) return;
+    const button = e.currentTarget;
+    const label = ed.kind === 'loss' ? (ed.l.description || 'Dépense') : ed.o.client.trim();
+    confirmAsk(`Supprimer « ${label} » ?`, () => busy(button, async () => {
+      try {
+        await api(ed.kind === 'loss' ? 'supprimerDepense' : 'supprimerCommande', { row: ed.kind === 'loss' ? ed.l.row : ed.o.row });
+        openSheet(false);
+        toast('Supprimé · ' + label);
+        await load();
+      } catch (err) { toast(err.message, false); }
+    }));
+  });
   $('ed-amount').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('ed-save').click(); });
   $('c-payall').addEventListener('click', () => {
     const c = clients.find((x) => x.key === currentClient);

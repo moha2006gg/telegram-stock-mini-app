@@ -378,6 +378,51 @@ async function setOrderAmount(row, amount) {
   return { row: r, client: current[0][0], amount };
 }
 
+// Rows are cleared, never removed, so the row numbers the app holds stay valid.
+const validRow = (row) => {
+  const r = Number(row);
+  return Number.isInteger(r) && r >= PL_FIRST_ROW && r < 100000 ? r : null;
+};
+
+// Orders and profits: column A holds the label shown in the app.
+async function renameOrder(row, label) {
+  const r = validRow(row);
+  if (!r) return null;
+  const current = (await callScript('get', { sheet: PL_SHEET, range: `A${r}:A${r}` })).values || [];
+  if (!current[0] || !String(current[0][0] || '').trim()) return null;
+  await callScript('update', { sheet: PL_SHEET, range: `A${r}:A${r}`, values: [[label]] });
+  return { row: r, client: label };
+}
+
+// Clears the order's line in Profits & Pertes (label, amounts, paid). A quote stays in its Devis tab as a record.
+async function deleteOrder(row) {
+  const r = validRow(row);
+  if (!r) return null;
+  const current = (await callScript('get', { sheet: PL_SHEET, range: `A${r}:A${r}` })).values || [];
+  if (!current[0] || !String(current[0][0] || '').trim()) return null;
+  await callScript('update', { sheet: PL_SHEET, range: `A${r}:E${r}`, values: [['', '', '', '', '']] });
+  return { row: r, client: current[0][0] };
+}
+
+async function expenseExists(r) {
+  const cur = (await callScript('get', { sheet: PL_SHEET, range: `F${r}:G${r}` })).values || [];
+  return Boolean(cur[0] && (String(cur[0][0] || '').trim() || String(cur[0][1] || '').trim()));
+}
+
+async function updateLoss(row, description, amount) {
+  const r = validRow(row);
+  if (!r || !(await expenseExists(r))) return null;
+  await callScript('update', { sheet: PL_SHEET, range: `F${r}:G${r}`, values: [[description, amount]] });
+  return { row: r, description, amount };
+}
+
+async function deleteLoss(row) {
+  const r = validRow(row);
+  if (!r || !(await expenseExists(r))) return null;
+  await callScript('update', { sheet: PL_SHEET, range: `F${r}:G${r}`, values: [['', '']] });
+  return { row: r };
+}
+
 async function addLoss(description, amount) {
   const res = await callScript('get', { sheet: PL_SHEET, range: 'G5:G' });
   const vals = res.values || [];
@@ -454,8 +499,8 @@ async function getPLDetails() {
     .filter(r => r.client.trim());
 
   const lossRows = (lossRes.values || [])
-    .filter(r => (r[0] && r[0].trim()) || (r[1] && r[1].toString().trim()))
-    .map(r => ({ description: r[0] || '', amount: r[1] || '' }));
+    .map((r, i) => ({ row: PL_FIRST_ROW + i, description: r[0] || '', amount: r[1] || '' }))
+    .filter((r) => String(r.description).trim() || String(r.amount).trim());
 
   return { profitRows, lossRows };
 }
@@ -470,6 +515,10 @@ module.exports = {
   setPaid,
   setOrderAmount,
   addLoss,
+  renameOrder,
+  deleteOrder,
+  updateLoss,
+  deleteLoss,
   adjustPayment,
   getBalance,
   getPLDetails,

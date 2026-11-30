@@ -178,6 +178,35 @@ const actions = {
     return sheets.setPaid(b.rows, b.paid !== false);
   },
 
+  async libelle(b) {
+    const client = str(b.client);
+    if (!client) throw bad('Nom requis');
+    const r = await sheets.renameOrder(b.row, client);
+    if (!r) throw bad('Commande introuvable');
+    return r;
+  },
+
+  async supprimerCommande(b) {
+    const r = await sheets.deleteOrder(b.row);
+    if (!r) throw bad('Commande introuvable');
+    return r;
+  },
+
+  async modifierDepense(b) {
+    const description = str(b.description);
+    const amount = num(b.amount);
+    if (!description || !(amount > 0)) throw bad('Description et montant requis');
+    const r = await sheets.updateLoss(b.row, description, amount);
+    if (!r) throw bad('Dépense introuvable');
+    return r;
+  },
+
+  async supprimerDepense(b) {
+    const r = await sheets.deleteLoss(b.row);
+    if (!r) throw bad('Dépense introuvable');
+    return r;
+  },
+
   async perte(b) {
     const description = str(b.description);
     const amount = num(b.amount);
