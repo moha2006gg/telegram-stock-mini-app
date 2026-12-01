@@ -217,10 +217,11 @@ function laserPrice(job, s, material) {
   };
 }
 
-async function addLaserQuote(client, job, settings, material, materialName, price, paid = false, finalPrice = null) {
+// target = { quoteRow, plRow } rewrites an existing quote and its order line instead of adding new ones.
+async function addLaserQuote(client, job, settings, material, materialName, price, paid = false, finalPrice = null, target = null) {
   let row;
   try {
-    row = await nextRow(LASER_QUOTES_SHEET, 'A');
+    row = target ? target.quoteRow : await nextRow(LASER_QUOTES_SHEET, 'A');
   } catch (err) {
     if (/sheet not found/i.test(err.message)) throw new Error(`Onglet « ${LASER_QUOTES_SHEET} » introuvable dans le Google Sheet`);
     throw err;
@@ -238,7 +239,7 @@ async function addLaserQuote(client, job, settings, material, materialName, pric
     ]],
   });
 
-  const plRow = await nextRow(PL_SHEET, 'A');
+  const plRow = target ? target.plRow : await nextRow(PL_SHEET, 'A');
   await callScript('update', {
     sheet: PL_SHEET,
     range: `A${plRow}:E${plRow}`,
@@ -277,7 +278,7 @@ async function nextRow(sheet, col) {
 
 // ─── Devis UV ────────────────────────────────────────────
 
-async function addQuote(client, widthCm, heightCm, qty, printTariff, isComplete, materialCost, paid = false, finalPrice = null) {
+async function addQuote(client, widthCm, heightCm, qty, printTariff, isComplete, materialCost, paid = false, finalPrice = null, target = null) {
   const printType = printTariff.code;
   const tariff = printTariff.rate;
   const surface = (widthCm * heightCm) / 10000;
@@ -286,7 +287,7 @@ async function addQuote(client, widthCm, heightCm, qty, printTariff, isComplete,
     : surface * tariff;
   const total = articlePrice * qty;
 
-  const row = await nextRow(DEVIS_SHEET, 'A');
+  const row = target ? target.quoteRow : await nextRow(DEVIS_SHEET, 'A');
 
   await callScript('update', {
     sheet: DEVIS_SHEET,
@@ -306,7 +307,7 @@ async function addQuote(client, widthCm, heightCm, qty, printTariff, isComplete,
     ]],
   });
 
-  const plRow = await nextRow(PL_SHEET, 'A');
+  const plRow = target ? target.plRow : await nextRow(PL_SHEET, 'A');
   await callScript('update', {
     sheet: PL_SHEET,
     range: `A${plRow}:E${plRow}`,
@@ -394,14 +395,23 @@ async function renameOrder(row, label) {
   return { row: r, client: label };
 }
 
-// Clears the order's line in Profits & Pertes (label, amounts, paid). A quote stays in its Devis tab as a record.
+// Clears the order's line in Profits & Pertes and, when it came from a quote, that quote's row too.
 async function deleteOrder(row) {
   const r = validRow(row);
   if (!r) return null;
-  const current = (await callScript('get', { sheet: PL_SHEET, range: `A${r}:A${r}` })).values || [];
-  if (!current[0] || !String(current[0][0] || '').trim()) return null;
+  const { profitRows } = await getPLDetails(true);
+  const order = profitRows.find((o) => o.row === r);
+  if (!order) return null;
+  if (order.quote) {
+    const uv = order.quote.sheet === 'uv';
+    await callScript('update', {
+      sheet: uv ? DEVIS_SHEET : LASER_QUOTES_SHEET,
+      range: uv ? `A${order.quote.row}:K${order.quote.row}` : `A${order.quote.row}:P${order.quote.row}`,
+      values: [Array(uv ? 11 : 16).fill('')],
+    });
+  }
   await callScript('update', { sheet: PL_SHEET, range: `A${r}:E${r}`, values: [['', '', '', '', '']] });
-  return { row: r, client: current[0][0] };
+  return { row: r, client: order.client, quote: order.quote ? order.quote.sheet : null };
 }
 
 async function expenseExists(r) {
@@ -481,10 +491,58 @@ async function getBalance() {
   return { profits: round(profits), losses: round(losses), net: round(profits - losses), credit: round(credit) };
 }
 
-async function getPLDetails() {
-  const [profitRes, lossRes] = await Promise.all([
+const LASER_QUOTES_FIRST_ROW = 4;
+const sameLabel = (a, b) => String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase();
+
+async function getOrEmpty(sheet, range) {
+  try {
+    return (await callScript('get', { sheet, range })).values || [];
+  } catch (err) {
+    if (/sheet not found/i.test(err.message)) return [];
+    throw err;
+  }
+}
+
+async function readQuotes() {
+  const [uv, laser] = await Promise.all([
+    getOrEmpty(DEVIS_SHEET, `A${DEVIS_FIRST_ROW}:K`),
+    getOrEmpty(LASER_QUOTES_SHEET, `A${LASER_QUOTES_FIRST_ROW}:P`),
+  ]);
+  return {
+    uv: uv.map((r, i) => ({
+      sheet: 'uv', row: DEVIS_FIRST_ROW + i, label: String(r[0] || '').trim(), total: parseNum(r[10]),
+      width: parseNum(r[1]), height: parseNum(r[2]), qty: parseNum(r[3]), type: String(r[4] || '').trim(),
+      complete: /^oui$/i.test(String(r[5] || '').trim()), material: parseNum(r[6]),
+    })).filter((q) => q.label),
+    laser: laser.map((r, i) => ({
+      sheet: 'laser', row: LASER_QUOTES_FIRST_ROW + i, label: String(r[0] || '').trim(), total: parseNum(r[15]),
+      width: parseNum(r[1]), height: parseNum(r[2]), qty: parseNum(r[3]), materialName: String(r[4] || '').trim(),
+      materialPer: parseNum(r[5]), cutCm: parseNum(r[6]), engraveCm2: parseNum(r[8]), pierces: parseNum(r[10]),
+    })).filter((q) => q.label),
+  };
+}
+
+// The order line only holds the quote's total, so orders are paired with quotes by label and total,
+// in sheet order: repeated identical orders pair with repeated identical quotes one by one.
+function linkQuotes(orders, quotes) {
+  const used = new Set();
+  for (const o of orders) {
+    const value = parseNum(o.devis);
+    const pool = /\/\s*laser\b/i.test(o.client) ? [...quotes.laser, ...quotes.uv] : [...quotes.uv, ...quotes.laser];
+    const q = pool.find((x) => !used.has(x.sheet + x.row) && sameLabel(x.label, o.client) && Math.abs(x.total - value) < 0.01);
+    if (q) {
+      used.add(q.sheet + q.row);
+      const { label, ...rest } = q;
+      o.quote = rest;
+    }
+  }
+}
+
+async function getPLDetails(withQuotes = false) {
+  const [profitRes, lossRes, quotes] = await Promise.all([
     callScript('get', { sheet: PL_SHEET, range: 'A5:E' }),
     callScript('get', { sheet: PL_SHEET, range: 'F5:G' }),
+    withQuotes ? readQuotes() : null,
   ]);
 
   const profitRows = (profitRes.values || [])
@@ -502,6 +560,7 @@ async function getPLDetails() {
     .map((r, i) => ({ row: PL_FIRST_ROW + i, description: r[0] || '', amount: r[1] || '' }))
     .filter((r) => String(r.description).trim() || String(r.amount).trim());
 
+  if (quotes) linkQuotes(profitRows, quotes);
   return { profitRows, lossRows };
 }
 

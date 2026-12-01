@@ -39,11 +39,20 @@ function bad(message) {
 const num = (v) => parseFloat(String(v ?? '').replace(/\s/g, '').replace(',', '.'));
 const str = (v) => String(v ?? '').trim();
 
+// Finds the quote row behind an order line, on the server, so an edit always rewrites the right rows.
+async function quoteTarget(plRow, sheet) {
+  const { profitRows } = await sheets.getPLDetails(true);
+  const order = profitRows.find((o) => o.row === Number(plRow));
+  if (!order) throw bad('Commande introuvable');
+  if (!order.quote || order.quote.sheet !== sheet) throw bad('Devis d\'origine introuvable pour cette commande');
+  return { quoteRow: order.quote.row, plRow: order.row };
+}
+
 const actions = {
   async summary() {
     const [balance, pl, tariffs, materials, laser] = await Promise.all([
       sheets.getBalance(),
-      sheets.getPLDetails(),
+      sheets.getPLDetails(true),
       sheets.getTariffs(),
       sheets.getMaterials(),
       sheets.getLaserSettings(),
@@ -94,7 +103,7 @@ const actions = {
   },
 
   // The price is always recomputed here from the inputs and the rates in the sheet.
-  async laser(b) {
+  async laser(b, target = null) {
     const job = {
       width: num(b.width),
       height: num(b.height),
@@ -130,10 +139,14 @@ const actions = {
     const detail = ['laser', str(b.description), unit !== null ? `${job.qty} × ${String(unit).replace('.', ',')} DA` : '']
       .filter(Boolean)
       .join(' · ');
-    return sheets.addLaserQuote(`${str(b.client)} / ${detail}`, job, settings, material, materialName, price, Boolean(b.paid), finalPrice);
+    return sheets.addLaserQuote(`${str(b.client)} / ${detail}`, job, settings, material, materialName, price, Boolean(b.paid), finalPrice, target);
   },
 
-  async devis(b) {
+  async laserModifier(b) {
+    return actions.laser(b, await quoteTarget(b.plRow, 'laser'));
+  },
+
+  async devis(b, target = null) {
     const width = num(b.width);
     const height = num(b.height);
     const qty = parseInt(b.qty, 10);
@@ -155,7 +168,11 @@ const actions = {
       .filter(Boolean)
       .join(' · ');
     const client = detail ? `${str(b.client)} / ${detail}` : str(b.client);
-    return sheets.addQuote(client, width, height, qty, type, complete, material, Boolean(b.paid), price);
+    return sheets.addQuote(client, width, height, qty, type, complete, material, Boolean(b.paid), price, target);
+  },
+
+  async devisModifier(b) {
+    return actions.devis(b, await quoteTarget(b.plRow, 'uv'));
   },
 
   async montant(b) {

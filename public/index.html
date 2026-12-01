@@ -416,7 +416,7 @@
 
 <!-- ═══ Nouveau devis ═══ -->
 <section class="page" id="p-devis">
-  <div class="title-bar"><button class="round" data-back aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><h1>Nouveau devis</h1><span class="spacer"></span></div>
+  <div class="title-bar"><button class="round" data-back aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><h1 id="d-title">Nouveau devis</h1><span class="spacer"></span></div>
   <form class="card" id="f-devis" autocomplete="off">
     <label class="f" for="d-client">Client</label>
     <div class="field"><input class="input" id="d-client" placeholder="Rechercher ou nouveau client" required><div class="suggest"></div></div>
@@ -457,7 +457,8 @@
       <input class="input num" id="d-price" inputmode="decimal" placeholder="Vide = prix calculé">
       <div class="ed-sub" style="margin-top:6px">Si rempli, ce montant est utilisé pour le crédit et les messages.</div>
     </div>
-    <button class="cta" type="submit">Enregistrer le devis</button>
+    <button class="cta" type="submit" id="d-submit">Enregistrer le devis</button>
+    <button class="cta ghost danger" type="button" id="d-del" hidden>Supprimer ce devis</button>
   </form>
 </section>
 
@@ -471,7 +472,7 @@
 
 <!-- ═══ Découpe laser ═══ -->
 <section class="page" id="p-laser">
-  <div class="title-bar"><button class="round" data-back aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><h1>Découpe laser</h1><button class="round" data-go="laser-settings" aria-label="Tarifs laser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
+  <div class="title-bar"><button class="round" data-back aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><h1 id="l-title">Découpe laser</h1><button class="round" data-go="laser-settings" aria-label="Tarifs laser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
   <form class="card" id="f-laser" autocomplete="off">
     <label class="f" for="l-client">Client</label>
     <div class="field"><input class="input" id="l-client" placeholder="Rechercher ou nouveau client" required><div class="suggest"></div></div>
@@ -511,7 +512,8 @@
       <div class="stack" id="l-stack"></div>
       <div class="legend" id="l-legend"></div>
     </div>
-    <button class="cta" type="submit">Enregistrer le devis laser</button>
+    <button class="cta" type="submit" id="l-submit">Enregistrer le devis laser</button>
+    <button class="cta ghost danger" type="button" id="l-del" hidden>Supprimer ce devis</button>
   </form>
 </section>
 
@@ -783,6 +785,10 @@
     window.scrollTo(0, 0);
     if (page === 'activity') renderActivity();
     if (page === 'clients') renderClients();
+    if (page === 'client' && currentClient) {
+      if (clients.some((c) => c.key === currentClient)) renderClient(currentClient);
+      else if (stack.length > 1) return back();
+    }
     if (page === 'tarifs') renderTarifs();
     if (page === 'materiaux') renderMaterials();
     if (page === 'laser') { renderLaserMats(); laserCalc(); }
@@ -816,6 +822,8 @@
     openSheet(false);
     if (t.dataset.entry) { setKind(t.dataset.entry); go('entry'); return; }
     if (t.dataset.filter) setChip('cl-filter', t.dataset.filter);
+    if (t.dataset.go === 'devis' && devisEdit) resetDevisForm();
+    if (t.dataset.go === 'laser' && laserEdit) resetLaserForm();
     go(t.dataset.go);
   });
 
@@ -832,11 +840,11 @@
     const amt = h(togglable ? 'button' : 'div', 'amt num ' + (isUnpaid(o) ? '' : 'pos') + (togglable ? ' edit' : ''), (isUnpaid(o) ? '' : '+') + da(orderAmount(o)));
     if (togglable) {
       amt.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>');
-      amt.addEventListener('click', (e) => { e.stopPropagation(); openEditor(o); });
+      amt.addEventListener('click', (e) => { e.stopPropagation(); openOrder(o); });
     }
     row.append(avatar(o.client), body, amt);
     if (onTap) row.addEventListener('click', onTap);
-    if (togglable) { row.dataset.edit = '1'; row.addEventListener('click', () => openEditor(o)); }
+    if (togglable) { row.dataset.edit = '1'; row.addEventListener('click', () => openOrder(o)); }
     if (togglable) status.addEventListener('click', (e) => { e.stopPropagation(); togglePaid(o, status); });
     return row;
   }
@@ -1197,9 +1205,10 @@
     if (lastMaterialCalc && lastMaterialCalc.error) return toast(lastMaterialCalc.error, false);
     const complete = $('d-complete').checked;
     const form = e.currentTarget;
-    busy(form.querySelector('.cta'), async () => {
+    busy($('d-submit'), async () => {
       try {
-        const q = await api('devis', {
+        const q = await api(devisEdit ? 'devisModifier' : 'devis', {
+          plRow: devisEdit ? devisEdit.row : undefined,
           client: $('d-client').value, description: $('d-desc').value,
           width: $('d-width').value, height: $('d-height').value, qty: $('d-qty').value,
           type: selectedType, complete, material: complete ? $('d-material').value : '',
@@ -1207,17 +1216,12 @@
           price: piece ? '' : $('d-price').value.trim(),
           unitPrice: piece ? $('d-unit').value.trim() : '',
         });
-        toast('Devis enregistré · ' + da(q.finalPrice ?? q.total));
-        form.reset();
-        $('d-qty').value = '1';
-        $('d-material-wrap').hidden = true;
-        selectedType = null;
-        selectedMat = null;
-        renderTypes(); renderMats(); calc();
+        toast((devisEdit ? 'Devis modifié · ' : 'Devis enregistré · ') + da(q.finalPrice ?? q.total));
+        resetDevisForm();
         await load();
         back();
       } catch (err) { toast(err.message, false); }
-    });
+    }).then(devisLabels);
   });
 
   // ─── matériaux ───────────────────────────────────────
@@ -1541,22 +1545,22 @@
     const unit = $('l-unit').value.trim();
     if (unit && !(num(unit) > 0)) return toast('Prix par pièce invalide', false);
     const form = e.currentTarget;
-    busy(form.querySelector('.cta'), async () => {
+    busy($('l-submit'), async () => {
       try {
-        const q = await api('laser', {
+        const q = await api(laserEdit ? 'laserModifier' : 'laser', {
+          plRow: laserEdit ? laserEdit.row : undefined,
           client: $('l-client').value, description: $('l-desc').value,
           width: $('l-width').value, height: $('l-height').value, qty: $('l-qty').value,
           materialMode: typeof lMat === 'number' ? 'sheet' : lMat, materialRow: typeof lMat === 'number' ? lMat : '',
           materialCost: $('l-material').value, cutCm: $('l-cut').value, pierces: $('l-pierce').value, engraveCm2: $('l-engrave').value,
           unitPrice: unit, paid: $('l-paid').checked,
         });
-        toast('Devis laser enregistré · ' + da(q.finalPrice ?? q.total));
-        form.reset();
-        laserCalc();
+        toast((laserEdit ? 'Devis laser modifié · ' : 'Devis laser enregistré · ') + da(q.finalPrice ?? q.total));
+        resetLaserForm();
         await load();
         back();
       } catch (err) { toast(err.message, false); }
-    });
+    }).then(laserLabels);
   });
 
   // ─── tarifs laser ───────────────────────────────────────────
@@ -1597,6 +1601,125 @@
       } catch (err) { toast(err.message, false); }
     }).then(renderLaserSettings);
   });
+
+  // ─── rouvrir un devis enregistré dans son formulaire ─────────
+  let devisEdit = null; // the order being edited in the Devis UV form
+  let laserEdit = null; // the order being edited in the laser form
+  const sameText = (a, b) => norm(a) === norm(b);
+  // "sami / cadre · 4 × 900 DA" → { client: 'sami', description: 'cadre', unit: 900 }
+  function splitLabel(label, isLaser) {
+    const s = String(label || '').trim();
+    const i = s.indexOf('/');
+    const client = (i === -1 ? s : s.slice(0, i)).trim();
+    let parts = i === -1 ? [] : s.slice(i + 1).split('·').map((x) => x.trim()).filter(Boolean);
+    if (isLaser && parts[0] && /^laser$/i.test(parts[0])) parts = parts.slice(1);
+    let unit = null;
+    const m = parts.length && /^(\d+)\s*×\s*([\d\s.,]+)\s*DA$/.exec(parts[parts.length - 1]);
+    if (m) { unit = num(m[2]); parts = parts.slice(0, -1); }
+    return { client, description: parts.join(' · '), unit };
+  }
+  function openOrder(o) {
+    if (o.quote && o.quote.sheet === 'uv') return openDevisEdit(o);
+    if (o.quote && o.quote.sheet === 'laser') return openLaserEdit(o);
+    openEditor(o);
+  }
+
+  function setDevisMode(mode) {
+    devisMode = mode;
+    $$('#d-mode button').forEach((x) => x.classList.toggle('on', x.dataset.mode === mode));
+  }
+  function devisLabels() {
+    $('d-title').textContent = devisEdit ? 'Modifier le devis' : 'Nouveau devis';
+    $('d-submit').textContent = devisEdit ? 'Enregistrer les modifications' : 'Enregistrer le devis';
+    $('d-del').hidden = !devisEdit;
+  }
+  function resetDevisForm() {
+    devisEdit = null;
+    $('f-devis').reset();
+    $('d-qty').value = '1';
+    $('d-material-wrap').hidden = true;
+    selectedType = null;
+    selectedMat = null;
+    setDevisMode('m2');
+    devisLabels(); renderTypes(); renderMats(); calc();
+  }
+  function openDevisEdit(o) {
+    const q = o.quote;
+    const { client, description, unit } = splitLabel(o.client, false);
+    resetDevisForm();
+    devisEdit = o;
+    $('d-client').value = client;
+    $('d-desc').value = description;
+    $('d-width').value = priceText(q.width);
+    $('d-height').value = priceText(q.height);
+    $('d-qty').value = String(q.qty || 1);
+    selectedType = (data.tariffs.find((t) => sameText(t.code, q.type)) || {}).code || null;
+    $('d-complete').checked = q.complete;
+    $('d-material-wrap').hidden = !q.complete;
+    $('d-material').value = q.complete ? priceText(q.material) : '';
+    setDevisMode(unit !== null ? 'piece' : 'm2');
+    $('d-unit').value = unit !== null ? priceText(unit) : '';
+    $('d-price').value = unit === null && o.adjusted ? priceText(num(o.adjusted)) : '';
+    $('d-paid').checked = !isUnpaid(o);
+    devisLabels(); renderTypes(); renderMats(); calc();
+    tick();
+    go('devis');
+  }
+
+  function laserLabels() {
+    $('l-title').textContent = laserEdit ? 'Modifier le devis laser' : 'Découpe laser';
+    $('l-submit').textContent = laserEdit ? 'Enregistrer les modifications' : 'Enregistrer le devis laser';
+    $('l-del').hidden = !laserEdit;
+  }
+  function resetLaserForm() {
+    laserEdit = null;
+    $('f-laser').reset();
+    laserLabels(); renderLaserMats(); laserCalc();
+  }
+  function openLaserEdit(o) {
+    const q = o.quote;
+    const { client, description, unit } = splitLabel(o.client, true);
+    resetLaserForm();
+    laserEdit = o;
+    $('l-client').value = client;
+    $('l-desc').value = description;
+    $('l-width').value = priceText(q.width);
+    $('l-height').value = priceText(q.height);
+    $('l-qty').value = String(q.qty || 1);
+    const plate = (data.materials || []).find((m) => sameText(m.name, q.materialName));
+    if (plate) lMat = plate.row;
+    else if (/^fourni par le client$/i.test(q.materialName)) lMat = 'client';
+    else {
+      // The row keeps the cost with the markup applied; the form asks for it before the markup.
+      lMat = 'manual';
+      const markup = 1 + (laserRates().material_markup || 0) / 100;
+      $('l-material').value = q.materialPer ? priceText(round2(q.materialPer / markup)) : '';
+    }
+    $('l-cut').value = q.cutCm ? priceText(q.cutCm) : '';
+    $('l-pierce').value = String(q.pierces || 0);
+    $('l-engrave').value = q.engraveCm2 ? priceText(q.engraveCm2) : '';
+    $('l-unit').value = unit !== null ? priceText(unit) : '';
+    $('l-paid').checked = !isUnpaid(o);
+    laserLabels(); renderLaserMats(); laserCalc();
+    tick();
+    go('laser');
+  }
+
+  function deleteFromForm(button, o, reset, labels) {
+    if (!o) return;
+    const label = o.client.trim();
+    confirmAsk(`Supprimer « ${label} » et son devis ?`, () => busy(button, async () => {
+      try {
+        await api('supprimerCommande', { row: o.row });
+        toast('Supprimé · ' + label);
+        reset();
+        await load();
+        back();
+      } catch (err) { toast(err.message, false); }
+    }).then(labels));
+  }
+  $('d-del').addEventListener('click', (e) => deleteFromForm(e.currentTarget, devisEdit, resetDevisForm, devisLabels));
+  $('l-del').addEventListener('click', (e) => deleteFromForm(e.currentTarget, laserEdit, resetLaserForm, laserLabels));
 
   // ─── saisie (pavé numérique) ─────────────────────────
   const kinds = {
