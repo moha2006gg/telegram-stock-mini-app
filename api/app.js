@@ -195,6 +195,21 @@ const actions = {
     return sheets.setPaid(b.rows, b.paid !== false);
   },
 
+  // A partial payment on one order; the order is marked paid once its payments cover it.
+  async versement(b) {
+    const amount = Math.round(num(b.amount) * 100) / 100;
+    if (!(amount > 0)) throw bad('Montant invalide');
+    const r = await sheets.addPayment(b.row, amount);
+    if (!r) throw bad('Commande introuvable');
+    return r;
+  },
+
+  async supprimerVersement(b) {
+    const r = await sheets.deletePayment(b.row);
+    if (!r) throw bad('Versement introuvable');
+    return r;
+  },
+
   async libelle(b) {
     const client = str(b.client);
     if (!client) throw bad('Nom requis');

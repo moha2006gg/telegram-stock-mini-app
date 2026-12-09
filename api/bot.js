@@ -313,6 +313,8 @@ async function sendPL(ctx, edit) {
       `Profits :  ${sheets.fmtDA(b.profits)}\n` +
       `Dépenses : ${sheets.fmtDA(b.losses)}\n` +
       `Net :      ${sheets.fmtDA(b.net)}\n` +
+      `Écart vs devis : ${b.ecart >= 0 ? '+' : '−'}${sheets.fmtDA(Math.abs(b.ecart))}\n` +
+      `(facturé ${sheets.fmtDA(b.profits)} − calcul des devis ${sheets.fmtDA(b.quoted)})\n` +
       `${'═'.repeat(24)}\n\n`;
 
     if (details.profitRows.length) {

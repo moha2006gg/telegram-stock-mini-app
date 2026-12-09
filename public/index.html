@@ -7,56 +7,59 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2214%22%20fill%3D%22%230f110d%22/%3E%3Cpath%20d%3D%22M24%209.5S13.5%2021.9%2013.5%2029.3a10.5%2010.5%200%200%200%2021%200C34.5%2021.9%2024%209.5%2024%209.5z%22%20fill%3D%22%23c8f04f%22/%3E%3Cpath%20d%3D%22M17.8%2034.6%2030.2%2022.4%22%20stroke%3D%22%230f110d%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2230.2%22%20cy%3D%2222.4%22%20r%3D%222.3%22%20fill%3D%22%230f110d%22/%3E%3Cpath%20d%3D%22M37.5%207.5l1.3%202.9%202.9%201.3-2.9%201.3-1.3%202.9-1.3-2.9-2.9-1.3%202.9-1.3z%22%20fill%3D%22%23c8f04f%22/%3E%3C/svg%3E">
-<meta name="theme-color" content="#c8f04f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2214%22%20fill%3D%22%230d1a3a%22/%3E%3Cpath%20d%3D%22M24%209.5S13.5%2021.9%2013.5%2029.3a10.5%2010.5%200%200%200%2021%200C34.5%2021.9%2024%209.5%2024%209.5z%22%20fill%3D%22%237aa3ff%22/%3E%3Cpath%20d%3D%22M17.8%2034.6%2030.2%2022.4%22%20stroke%3D%22%230d1a3a%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2230.2%22%20cy%3D%2222.4%22%20r%3D%222.3%22%20fill%3D%22%230d1a3a%22/%3E%3Cpath%20d%3D%22M37.5%207.5l1.3%202.9%202.9%201.3-2.9%201.3-1.3%202.9-1.3-2.9-2.9-1.3%202.9-1.3z%22%20fill%3D%22%237aa3ff%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#2f6bff">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
   :root {
     --bg: #ffffff;
-    --bg-top: #eef9d2;
-    --glow: rgba(205, 243, 92, 0.55);
-    --glow-2: rgba(205, 243, 92, 0.18);
-    --surface: #f4f5f0;
-    --surface-2: #e9ebe4;
+    --bg-top: #e3edff;
+    --glow: rgba(47, 107, 255, 0.28);
+    --glow-2: rgba(47, 107, 255, 0.10);
+    --surface: #f1f4fa;
+    --surface-2: #e2e8f3;
     --card: #ffffff;
-    --line: #ecede7;
-    --ink: #0f110d;
-    --muted: #80857b;
-    --lime: #c8f04f;
-    --lime-2: #a9dc2c;
-    --lime-soft: #f0fad4;
-    --lime-ink: #0f110d;
-    --green: #2e9b47;
-    --green-soft: #e3f5e6;
+    --line: #e6ebf3;
+    --ink: #0d1526;
+    --muted: #77819a;
+    --accent: #2f6bff;
+    --accent-2: #1f56e0;
+    --accent-soft: #e8efff;
+    --accent-ink: #ffffff;
+    --accent-on-dark: #9cbcff;
+    --green: #1f9d55;
+    --green-soft: #e2f6ea;
     --red: #e5484d;
     --red-soft: #fdeaea;
-    --btn: #0f110d;
+    --btn: #2f6bff;
     --on-btn: #ffffff;
-    --switch-on: #0f110d;
-    --dark-card: #0f110d;
-    --shadow: 0 1px 2px rgba(15, 17, 13, 0.04), 0 10px 30px rgba(15, 17, 13, 0.06);
+    --switch-on: #2f6bff;
+    --dark-card: #0d1a3a;
+    --shadow: 0 1px 2px rgba(13, 21, 38, 0.04), 0 10px 30px rgba(13, 21, 38, 0.07);
     --radius: 22px;
   }
   :root[data-theme="dark"] {
-    --bg: #0b0c09;
-    --bg-top: #141a0b;
-    --glow: rgba(200, 240, 79, 0.16);
-    --glow-2: rgba(200, 240, 79, 0.06);
-    --surface: #181a15;
-    --surface-2: #24271f;
-    --card: #121410;
-    --line: #23261e;
-    --ink: #f1f4ec;
-    --muted: #8e9388;
-    --lime-soft: rgba(200, 240, 79, 0.12);
-    --green: #62d27d;
-    --green-soft: rgba(98, 210, 125, 0.14);
+    --bg: #070b14;
+    --bg-top: #0c1630;
+    --glow: rgba(47, 107, 255, 0.22);
+    --glow-2: rgba(47, 107, 255, 0.07);
+    --surface: #111827;
+    --surface-2: #1c2638;
+    --card: #0d1320;
+    --line: #1b2436;
+    --ink: #eef2fb;
+    --muted: #8a93a8;
+    --accent: #4d82ff;
+    --accent-2: #2f6bff;
+    --accent-soft: rgba(77, 130, 255, 0.16);
+    --green: #4ade80;
+    --green-soft: rgba(74, 222, 128, 0.14);
     --red: #ff6b6b;
     --red-soft: rgba(255, 107, 107, 0.14);
-    --btn: #f1f4ec;
-    --on-btn: #0b0c09;
-    --switch-on: #c8f04f;
-    --dark-card: #1b1f15;
+    --btn: #2f6bff;
+    --on-btn: #ffffff;
+    --switch-on: #4d82ff;
+    --dark-card: #13224a;
     --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -79,17 +82,17 @@
   /* ── splash ── */
   #splash {
     position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
-    background: radial-gradient(120% 80% at 50% 0%, #dcf87e 0%, var(--lime) 55%, var(--lime-2) 100%); color: var(--lime-ink);
+    background: radial-gradient(120% 80% at 50% 0%, #6f9bff 0%, #2f6bff 55%, #1d4fd8 100%); color: #ffffff;
     transition: opacity .35s ease, visibility 0s .35s;
   }
   #splash.hide { opacity: 0; visibility: hidden; }
-  #splash .logo { width: 84px; height: 84px; border-radius: 26px; box-shadow: 0 18px 40px rgba(15, 17, 13, .25); }
+  #splash .logo { width: 84px; height: 84px; border-radius: 26px; box-shadow: 0 18px 40px rgba(8, 20, 60, .35); }
   #splash .brand { font-size: 28px; font-weight: 800; letter-spacing: -.03em; }
   #splash .tag { position: absolute; bottom: calc(40px + env(safe-area-inset-bottom)); font-size: 13px; font-weight: 600; opacity: .7; }
 
   /* ── header ── */
   .logo { width: 40px; height: 40px; border-radius: 13px; flex: none; display: block; }
-  :root[data-theme="dark"] .head .logo { box-shadow: 0 0 0 1px rgba(200, 240, 79, .35); }
+  :root[data-theme="dark"] .head .logo { box-shadow: 0 0 0 1px rgba(111, 155, 255, .4); }
   .head { display: flex; align-items: center; gap: 10px; margin: 2px 2px 18px; }
   .head .who { flex: 1; min-width: 0; }
   .head .hello { font-size: 13px; color: var(--muted); }
@@ -110,14 +113,14 @@
   .balance .big small { font-size: 18px; font-weight: 700; color: var(--muted); letter-spacing: 0; }
   .chip-note {
     display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 6px 12px; border-radius: 999px;
-    background: var(--lime-soft); font-size: 13px; font-weight: 700;
+    background: var(--accent-soft); font-size: 13px; font-weight: 700;
   }
-  .chip-note::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--lime-2); }
+  .chip-note::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); }
 
   .quick { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 20px 0 4px; }
   .quick button { border: 0; background: none; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; color: var(--ink); }
   .quick .qi { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); }
-  .quick .qi.lime { background: var(--lime); color: var(--lime-ink); }
+  .quick .qi.accent { background: var(--accent); color: var(--accent-ink); }
   .quick .qi svg { width: 22px; height: 22px; }
 
   .ring-card { display: flex; align-items: center; gap: 18px; margin-top: 18px; }
@@ -137,7 +140,7 @@
   .bar { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; border: 0; background: none; padding: 0; }
   .bar .track { flex: 1; min-height: 0; width: 100%; display: flex; align-items: flex-end; }
   .bar i { display: block; width: 100%; border-radius: 10px; background: var(--surface-2); position: relative; min-height: 6px; }
-  .bar.top i { background: linear-gradient(180deg, #dcf87e, var(--lime)); }
+  .bar.top i { background: linear-gradient(180deg, #7aa3ff, var(--accent)); }
   .bar i em { position: absolute; left: 50%; top: -24px; transform: translateX(-50%); font-style: normal; font-size: 11px; font-weight: 800; background: var(--btn); color: var(--on-btn); padding: 2px 6px; border-radius: 999px; white-space: nowrap; }
   .bar span { font-size: 11.5px; color: var(--muted); font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -159,13 +162,13 @@
   .tile .v { font-weight: 800; font-size: 15px; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .tile.dark { background: var(--dark-card); color: #f1f4ec; }
   .tile.dark .k { color: inherit; opacity: .65; }
-  .tile.dark .v { color: var(--lime); }
+  .tile.dark .v { color: var(--accent-on-dark); }
 
   /* ── sections & lists ── */
   .sec { display: flex; justify-content: space-between; align-items: baseline; margin: 26px 4px 10px; }
   .sec h2 { font-size: 17px; margin: 0; font-weight: 700; letter-spacing: -.015em; }
   .link { border: 0; background: none; color: var(--muted); font-size: 13px; font-weight: 600; padding: 0; }
-  button.link { color: var(--ink); text-decoration: underline; text-decoration-color: var(--lime-2); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  button.link { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent-2); text-decoration-thickness: 2px; text-underline-offset: 3px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
   .list { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
   .item { display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-bottom: 1px solid var(--line); width: 100%; background: none; border-left: 0; border-right: 0; border-top: 0; text-align: left; }
@@ -177,7 +180,7 @@
   .pos { color: var(--green); } .neg { color: var(--red); }
   .avatar {
     width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center;
-    font-weight: 700; font-size: 14px; color: #1b2014; text-transform: uppercase;
+    font-weight: 700; font-size: 14px; color: #13204a; text-transform: uppercase;
   }
   .avatar.lg { width: 68px; height: 68px; font-size: 22px; }
   .pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 0; }
@@ -196,7 +199,7 @@
   .chip small { color: var(--muted); font-weight: 600; margin-left: 4px; }
   .chip.on { background: var(--card); border-color: var(--ink); }
   .wrap-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .wrap-chips .chip.on { background: var(--lime); border-color: var(--lime); color: var(--lime-ink); }
+  .wrap-chips .chip.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
   .wrap-chips .chip.on small { color: inherit; opacity: .65; }
 
   /* ── forms ── */
@@ -220,8 +223,8 @@
   .sum .l { display: flex; justify-content: space-between; gap: 10px; font-weight: 500; font-size: 14px; padding: 3px 0; color: rgba(241, 244, 236, .75); }
   .sum .l span:last-child { color: #f1f4ec; font-weight: 600; text-align: right; }
   .sum .l.total { font-size: 20px; font-weight: 800; border-top: 1px solid rgba(255, 255, 255, .12); margin-top: 8px; padding-top: 10px; color: #f1f4ec; }
-  .sum .l.total span:last-child { color: var(--lime); font-weight: 800; }
-  .sum .pos { color: var(--lime) !important; } .sum .neg { color: #ff8a8a !important; }
+  .sum .l.total span:last-child { color: var(--accent-on-dark); font-weight: 800; }
+  .sum .pos { color: #86efac !important; } .sum .neg { color: #ff8a8a !important; }
   .sum .note { font-size: 12.5px; color: rgba(241, 244, 236, .6); margin-top: 6px; }
   .stack { display: flex; height: 10px; border-radius: 999px; overflow: hidden; margin: 14px 0 10px; background: rgba(255, 255, 255, .1); gap: 2px; }
   .stack i { display: block; height: 100%; }
@@ -278,12 +281,12 @@
   .nav {
     position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom));
     display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 999px; z-index: 30;
-    background: var(--card); border: 1px solid var(--line); box-shadow: 0 12px 36px rgba(15, 17, 13, .14);
+    background: var(--card); border: 1px solid var(--line); box-shadow: 0 12px 36px rgba(13, 21, 38, .16);
   }
   .nav button { border: 0; background: none; width: 50px; height: 46px; border-radius: 999px; display: grid; place-items: center; color: var(--muted); }
   .nav button svg { width: 22px; height: 22px; }
   .nav button.on { color: var(--ink); background: var(--surface); }
-  .nav button.plus { background: var(--lime); color: var(--lime-ink); width: 54px; height: 54px; margin: -6px 4px; box-shadow: 0 8px 22px rgba(150, 200, 30, .45); }
+  .nav button.plus { background: var(--accent); color: var(--accent-ink); width: 54px; height: 54px; margin: -6px 4px; box-shadow: 0 8px 22px rgba(47, 107, 255, .42); }
 
   .page { display: none; } .page.on { display: block; animation: in .2s ease-out; }
   @keyframes in { from { opacity: 0; transform: translateY(6px); } }
@@ -301,18 +304,18 @@
   .sheet .opt { display: flex; align-items: center; gap: 14px; width: 100%; border: 0; background: none; border-radius: 16px; padding: 10px 6px; text-align: left; font-weight: 600; }
   .sheet .opt:active { background: var(--surface); }
   .sheet .opt .ic { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--surface); color: var(--ink); flex: none; }
-  .sheet .opt .ic.lime { background: var(--lime); color: var(--lime-ink); }
+  .sheet .opt .ic.accent { background: var(--accent); color: var(--accent-ink); }
   .sheet .opt .ic svg { width: 21px; height: 21px; }
   .sheet .opt small { display: block; color: var(--muted); font-weight: 500; font-size: 12.5px; }
   .lab-row { display: flex; justify-content: space-between; align-items: baseline; }
-  .mat-info { margin-top: 10px; background: var(--lime-soft); border-radius: 12px; padding: 9px 12px; font-size: 13px; font-weight: 600; }
+  .mat-info { margin-top: 10px; background: var(--accent-soft); border-radius: 12px; padding: 9px 12px; font-size: 13px; font-weight: 600; }
   .trow { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
   .trow:last-child { border-bottom: 0; }
   .trow .body { flex: 1; min-width: 0; }
   .trow .t { font-weight: 700; }
   .trow .s { font-size: 12.5px; color: var(--muted); }
   .trow input { width: 110px; text-align: right; font-weight: 700; }
-  .trow input.changed { border-color: var(--lime-2); background: var(--lime-soft); }
+  .trow input.changed { border-color: var(--accent-2); background: var(--accent-soft); }
   .ed-title { margin: 0 2px 4px; font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
   .ed-sub { margin: 0 2px; color: var(--muted); font-size: 13px; font-weight: 500; }
   .amt.edit { border: 0; background: var(--surface); border-radius: 12px; padding: 6px 10px; display: flex; align-items: center; gap: 6px; }
@@ -324,20 +327,38 @@
     transform: translateY(16px); opacity: 0; transition: .2s; pointer-events: none;
   }
   .toast.show { transform: none; opacity: 1; }
-  .toast.ok { background: #0f110d; color: #f1f4ec; } .toast.ok::before { content: "✓ "; color: var(--lime); font-weight: 800; }
+  .toast.ok { background: #0d1a3a; color: #eef2fb; } .toast.ok::before { content: "✓ "; color: #9cbcff; font-weight: 800; }
   .toast.err { background: var(--red); color: #fff; }
+  /* ── écart, versements, masquer ── */
+  .ecart-card .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .ecart-card .k { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+  .ecart-card .v { font-size: 24px; font-weight: 800; letter-spacing: -.03em; margin: 1px 0 2px; white-space: nowrap; }
+  .ecart-card .pct { font-size: 12.5px; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
+  .ecart-card .pill-link { margin-top: 0; flex: none; }
+  .explain { font-size: 13.5px; line-height: 1.5; margin: 14px 2px 0; }
+  .explain p { margin: 0 0 9px; }
+  .ecart-big { font-size: 34px; font-weight: 800; letter-spacing: -.04em; margin: 2px 2px 0; }
+  .pay-info { margin-top: 10px; background: var(--accent-soft); border-radius: 14px; padding: 10px 12px; font-size: 13px; font-weight: 600; }
+  .pay-info .row { display: flex; justify-content: space-between; gap: 8px; padding: 1px 0; }
+  .pay-info .row b { font-weight: 800; }
+  .progress { height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin-top: 8px; }
+  .progress i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+  .check .x { border: 0; background: var(--red-soft); color: var(--red); width: 28px; height: 28px; border-radius: 50%; flex: none; font-weight: 800; font-size: 16px; line-height: 1; }
+  .check .s { color: var(--muted); font-size: 12.5px; }
+  .round.on { background: var(--accent); color: var(--accent-ink); }
   .notice { text-align: center; color: var(--muted); padding: 60px 10px; font-weight: 600; }
 </style>
 </head>
 <body>
 
-<div id="splash"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#0f110d"/><path d="M24 9.5S13.5 21.9 13.5 29.3a10.5 10.5 0 0 0 21 0C34.5 21.9 24 9.5 24 9.5z" fill="#c8f04f"/><path d="M17.8 34.6 30.2 22.4" stroke="#0f110d" stroke-width="2.6" stroke-linecap="round"/><circle cx="30.2" cy="22.4" r="2.3" fill="#0f110d"/><path d="M37.5 7.5l1.3 2.9 2.9 1.3-2.9 1.3-1.3 2.9-1.3-2.9-2.9-1.3 2.9-1.3z" fill="#c8f04f"/></svg><div class="brand">UV Print</div><div class="tag">Impression UV · Découpe laser</div></div>
+<div id="splash"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#0d1a3a"/><path d="M24 9.5S13.5 21.9 13.5 29.3a10.5 10.5 0 0 0 21 0C34.5 21.9 24 9.5 24 9.5z" fill="#7aa3ff"/><path d="M17.8 34.6 30.2 22.4" stroke="#0d1a3a" stroke-width="2.6" stroke-linecap="round"/><circle cx="30.2" cy="22.4" r="2.3" fill="#0d1a3a"/><path d="M37.5 7.5l1.3 2.9 2.9 1.3-2.9 1.3-1.3 2.9-1.3-2.9-2.9-1.3 2.9-1.3z" fill="#7aa3ff"/></svg><div class="brand">UV Print</div><div class="tag">Impression UV · Découpe laser</div></div>
 
 <!-- ═══ Accueil ═══ -->
 <section class="page on" id="p-home">
   <div class="head">
-    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#0f110d"/><path d="M24 9.5S13.5 21.9 13.5 29.3a10.5 10.5 0 0 0 21 0C34.5 21.9 24 9.5 24 9.5z" fill="#c8f04f"/><path d="M17.8 34.6 30.2 22.4" stroke="#0f110d" stroke-width="2.6" stroke-linecap="round"/><circle cx="30.2" cy="22.4" r="2.3" fill="#0f110d"/><path d="M37.5 7.5l1.3 2.9 2.9 1.3-2.9 1.3-1.3 2.9-1.3-2.9-2.9-1.3 2.9-1.3z" fill="#c8f04f"/></svg>
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#0d1a3a"/><path d="M24 9.5S13.5 21.9 13.5 29.3a10.5 10.5 0 0 0 21 0C34.5 21.9 24 9.5 24 9.5z" fill="#7aa3ff"/><path d="M17.8 34.6 30.2 22.4" stroke="#0d1a3a" stroke-width="2.6" stroke-linecap="round"/><circle cx="30.2" cy="22.4" r="2.3" fill="#0d1a3a"/><path d="M37.5 7.5l1.3 2.9 2.9 1.3-2.9 1.3-1.3 2.9-1.3-2.9-2.9-1.3 2.9-1.3z" fill="#7aa3ff"/></svg>
     <div class="who"><div class="hello">Bonjour,</div><div class="name" id="me-name">UV Print</div></div>
+    <button class="round" data-privacy aria-label="Masquer les montants"></button>
     <button class="round" id="theme" aria-label="Changer le thème"></button>
     <button class="round" id="refresh" aria-label="Actualiser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg></button>
   </div>
@@ -348,7 +369,7 @@
   </div>
   <div class="quick">
     <button data-go="devis"><span class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>Devis UV</button>
-    <button data-go="laser"><span class="qi lime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21 13 11"/><circle cx="15" cy="9" r="1.6"/><path d="M15 2.5v2.5M21.5 9H19M19.6 4.4l-1.8 1.8M19.6 13.6l-1.8-1.8"/></svg></span>Laser</button>
+    <button data-go="laser"><span class="qi accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21 13 11"/><circle cx="15" cy="9" r="1.6"/><path d="M15 2.5v2.5M21.5 9H19M19.6 4.4l-1.8 1.8M19.6 13.6l-1.8-1.8"/></svg></span>Laser</button>
     <button data-entry="profit"><span class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span>Encaisser</button>
     <button data-entry="perte"><span class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span>Dépense</button>
     <button data-go="msg"><span class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></span>Message</button>
@@ -360,8 +381,18 @@
       <div class="v num"><span id="t-credit">—</span> DA</div>
       <div class="mini-row"><span>Profits</span><b class="pos num" id="t-profits">—</b></div>
       <div class="mini-row"><span>Dépenses</span><b class="neg num" id="t-losses">—</b></div>
+      <div class="mini-row" id="t-versed-row" hidden><span>Acomptes reçus</span><b class="num" id="t-versed">—</b></div>
       <button class="pill-link" data-go="clients" data-filter="credit">Voir qui doit →</button>
     </div>
+  </div>
+  <div class="card ecart-card" style="margin-top:12px">
+    <div class="top">
+      <div><div class="k">Écart vs devis</div><div class="v num" id="ec-v">—</div></div>
+      <button class="pill-link" id="ec-info">C'est quoi ?</button>
+    </div>
+    <div class="pct" id="ec-pct"></div>
+    <div class="mini-row"><span>Facturé (colonne Profit)</span><b class="num" id="ec-billed">—</b></div>
+    <div class="mini-row"><span>Calcul des devis (Prix devis)</span><b class="num" id="ec-quoted">—</b></div>
   </div>
   <div class="sec"><h2>Meilleurs clients</h2><button class="link" data-go="clients">Tous</button></div>
   <div class="card"><div class="bars" id="bars"></div></div>
@@ -375,7 +406,7 @@
 
 <!-- ═══ Activité ═══ -->
 <section class="page" id="p-activity">
-  <div class="title-bar"><span class="spacer"></span><h1>Activité</h1><span class="spacer"></span></div>
+  <div class="title-bar"><span class="spacer"></span><h1>Activité</h1><button class="round" data-privacy aria-label="Masquer les montants"></button></div>
   <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="act-q" type="search" placeholder="Rechercher un client, une commande…"></label>
   <div class="chips" id="act-filter">
     <button class="chip on" data-f="all">Tout</button>
@@ -389,7 +420,7 @@
 
 <!-- ═══ Clients ═══ -->
 <section class="page" id="p-clients">
-  <div class="title-bar"><span class="spacer"></span><h1>Clients</h1><span class="spacer"></span></div>
+  <div class="title-bar"><span class="spacer"></span><h1>Clients</h1><button class="round" data-privacy aria-label="Masquer les montants"></button></div>
   <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="cl-q" type="search" placeholder="Rechercher un client…"></label>
   <div class="chips" id="cl-filter">
     <button class="chip on" data-f="all">Tous</button>
@@ -401,7 +432,7 @@
 
 <!-- ═══ Fiche client ═══ -->
 <section class="page" id="p-client">
-  <div class="title-bar"><button class="round" data-back aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><h1>Client</h1><span class="spacer"></span></div>
+  <div class="title-bar"><button class="round" data-back aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><h1>Client</h1><button class="round" data-privacy aria-label="Masquer les montants"></button></div>
   <div class="profile"><div class="avatar lg" id="c-avatar"></div><h2 id="c-name"></h2><div class="s" id="c-sub"></div></div>
   <div class="stats3">
     <div class="tile"><div class="k">Commandé</div><div class="v num" id="c-total"></div></div>
@@ -409,9 +440,14 @@
     <div class="tile dark"><div class="k">Crédit</div><div class="v num" id="c-credit"></div></div>
   </div>
   <button class="cta" id="c-payall">Tout marquer payé</button>
+  <button class="cta ghost" id="c-versement">Ajouter un versement</button>
   <button class="cta ghost" id="c-remind">Envoyer un relevé</button>
   <div class="sec"><h2>Commandes</h2><span class="link">Touchez une commande pour la modifier</span></div>
   <div class="list" id="c-orders"></div>
+  <div id="c-pay-wrap" hidden>
+    <div class="sec"><h2>Versements reçus</h2><span class="link">Touchez pour supprimer</span></div>
+    <div class="list" id="c-pays"></div>
+  </div>
 </section>
 
 <!-- ═══ Nouveau devis ═══ -->
@@ -599,10 +635,11 @@
 <div class="sheet-bg" id="sheet-bg"></div>
 <div class="sheet" id="sheet">
   <div class="grab"></div>
-  <button class="opt" data-go="laser"><span class="ic lime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21 13 11"/><circle cx="15" cy="9" r="1.6"/><path d="M15 2.5v2.5M21.5 9H19M19.6 4.4l-1.8 1.8M19.6 13.6l-1.8-1.8"/></svg></span><span>Découpe laser<small>Matériau, découpe, gravure, perçages</small></span></button>
+  <button class="opt" data-go="laser"><span class="ic accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21 13 11"/><circle cx="15" cy="9" r="1.6"/><path d="M15 2.5v2.5M21.5 9H19M19.6 4.4l-1.8 1.8M19.6 13.6l-1.8-1.8"/></svg></span><span>Découpe laser<small>Matériau, découpe, gravure, perçages</small></span></button>
   <button class="opt" data-go="devis"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span>Devis UV<small>Impression au m² ou à la pièce</small></span></button>
   <button class="opt" data-entry="profit"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span><span>Encaisser un profit<small>Vente hors devis, paiement reçu</small></span></button>
   <button class="opt" data-entry="perte"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span><span>Ajouter une dépense<small>Encre, vernis, matériau…</small></span></button>
+  <button class="opt" data-pay><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M7 15h3"/></svg></span><span>Versement client<small>Paiement partiel · le reste se met à jour</small></span></button>
   <button class="opt" data-entry="ajuster"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><span>Ajuster un paiement<small>Montant reçu différent du devis</small></span></button>
   <button class="opt" data-go="materiaux"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></svg></span><span>Matériaux<small>Prix des plaques, coût par pièce</small></span></button>
   <button class="opt" data-go="tarifs"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><span>Tarifs<small>Modifier vos prix au m²</small></span></button>
@@ -640,6 +677,42 @@
   <button class="cta ghost" id="ms-del">Supprimer</button>
 </div>
 
+<div class="sheet" id="pay-sheet">
+  <div class="grab"></div>
+  <h3 class="ed-title">Versement</h3>
+  <div class="ed-sub">Paiement partiel d'une commande. Le reste se met à jour et la commande passe « Payé » quand tout est versé.</div>
+  <label class="f" for="v-client">Client</label>
+  <div class="field"><input class="input" id="v-client" placeholder="Rechercher un client" autocomplete="off"><div class="suggest"></div></div>
+  <label class="f">Commande non payée</label>
+  <div class="checks" id="v-orders"></div>
+  <div class="pay-info" id="v-info" hidden></div>
+  <div class="lab-row"><label class="f" for="v-amount">Montant versé (DA)</label><button type="button" class="link" id="v-all">Tout le reste</button></div>
+  <input class="input num" id="v-amount" inputmode="decimal" placeholder="ex : 5000">
+  <button class="cta" id="v-save">Enregistrer le versement</button>
+  <div id="v-hist-wrap" hidden><label class="f">Déjà versé sur cette commande</label><div class="checks" id="v-hist"></div></div>
+</div>
+
+<div class="sheet" id="ecart-sheet">
+  <div class="grab"></div>
+  <h3 class="ed-title">Écart vs devis</h3>
+  <div class="ecart-big num" id="es-v"></div>
+  <div class="sum" style="margin-top:12px">
+    <div class="l"><span>Facturé (colonne Profit)</span><span class="num" id="es-billed"></span></div>
+    <div class="l"><span>Calcul des devis (Prix devis)</span><span class="num" id="es-quoted"></span></div>
+    <div class="l total"><span>Écart</span><span class="num" id="es-total"></span></div>
+  </div>
+  <div class="explain">
+    <p><b>Ce que c'est :</b> la différence entre ce que vous avez réellement facturé et le prix que vos tarifs calculent tout seuls (m², matériau, laser).</p>
+    <p><b>+ positif :</b> vous vendez plus cher que le calcul — prix à la pièce ou prix convenus au-dessus du devis. C'est du gain en plus. S'il est souvent très positif, vos tarifs au m² sont sans doute trop bas.</p>
+    <p><b>− négatif :</b> vous avez fait des remises, le client paie moins que le calcul.</p>
+    <p><b>Ce n'est pas de l'argent à recevoir :</b> ce que les clients doivent encore est dans « Reste à encaisser ».</p>
+    <p><b>Dans le Google Sheet :</b> onglet « Profits &amp; Pertes », case « Écart vs devis » = Total profits − Total prix devis. Une commande dont le prix devis est vide compte entièrement dans l'écart.</p>
+  </div>
+  <label class="f">Les commandes qui font l'écart</label>
+  <div class="checks" id="es-list"></div>
+  <button class="cta ghost" data-close>Fermer</button>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -668,6 +741,17 @@
     try { tg.setHeaderColor(bg); tg.setBackgroundColor(bg); } catch {}
   }
   applyTheme(getTheme());
+  const eyeIcons = {
+    shown: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+    hidden: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 3 18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.9 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>',
+  };
+  function paintPrivacy() {
+    document.querySelectorAll('[data-privacy]').forEach((b) => {
+      b.innerHTML = hideAmounts ? eyeIcons.hidden : eyeIcons.shown;
+      b.classList.toggle('on', hideAmounts);
+      b.setAttribute('aria-label', hideAmounts ? 'Afficher les montants' : 'Masquer les montants');
+    });
+  }
   $('theme').addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem('theme', next); } catch {}
@@ -691,8 +775,21 @@
   const clientKey = (label) => norm(clientWord(label));
   const isUnpaid = (o) => o.paid === 'Non';
   const orderAmount = (o) => num(o.profit) || 0;
+  // What the client still owes on an order: its amount minus the versements, nothing once it is paid.
+  const owed = (o) => (isUnpaid(o) ? (Number.isFinite(o.reste) ? o.reste : orderAmount(o)) : 0);
+  const ecartOf = (o) => orderAmount(o) - (num(o.devis) || 0);
+  const signed = (n) => (n >= 0 ? '+' : '−') + da(Math.abs(n));
 
-  const palette = ['#e6f7bd', '#ffe3d3', '#dde8ff', '#ecdfff', '#fff1bf', '#d3f3e8', '#ffdbe7'];
+  // « Masquer » : amounts are replaced by dots on every screen, remembered on this device.
+  let hideAmounts = false;
+  try { hideAmounts = localStorage.getItem('hideAmounts') === '1'; } catch {}
+  const DOTS = '•••••';
+  const secret = (text) => (hideAmounts ? DOTS : text);
+  const smoney = (v) => secret(money(v));
+  const sda = (v) => secret(da(v));
+  paintPrivacy();
+
+  const palette = ['#d9e6ff', '#ffe3d3', '#d3f1ff', '#e6dcff', '#fff1bf', '#d3f3e8', '#ffdbe7'];
   function avatar(name, cls = '') {
     const el = document.createElement('div');
     el.className = 'avatar ' + cls;
@@ -753,7 +850,7 @@
       const c = map.get(k);
       c.orders.push(o);
       c.total += orderAmount(o);
-      if (isUnpaid(o)) c.credit += orderAmount(o);
+      c.credit += owed(o);
       c.lastRow = Math.max(c.lastRow, o.row);
     }
     clients = [...map.values()].sort((a, b) => b.credit - a.credit || b.lastRow - a.lastRow);
@@ -815,6 +912,7 @@
   };
   $('plus').addEventListener('click', () => { tick(); openSheet(true); });
   sheetBg.addEventListener('click', () => openSheet(false));
+  $$('[data-close]').forEach((b) => b.addEventListener('click', () => openSheet(false)));
 
   document.addEventListener('click', (e) => {
     const t = e.target.closest('[data-go],[data-entry]');
@@ -835,9 +933,10 @@
     const sub = h('div', 's');
     const status = h(togglable ? 'button' : 'span', 'pill ' + (isUnpaid(o) ? 'unpaid' : 'paid') + (togglable ? ' big' : ''), isUnpaid(o) ? 'Non payé' : 'Payé');
     sub.append(status);
-    if (o.adjusted) sub.append(h('span', '', 'ajusté · devis ' + money(o.devis)));
+    if (isUnpaid(o) && o.versed > 0) sub.append(h('span', '', `versé ${smoney(o.versed)} · reste ${smoney(owed(o))}`));
+    else if (o.adjusted && Math.abs(ecartOf(o)) >= 0.01) sub.append(h('span', '', `devis ${smoney(o.devis)} · écart ${secret(signed(ecartOf(o)).replace(' DA', ''))}`));
     body.append(sub);
-    const amt = h(togglable ? 'button' : 'div', 'amt num ' + (isUnpaid(o) ? '' : 'pos') + (togglable ? ' edit' : ''), (isUnpaid(o) ? '' : '+') + da(orderAmount(o)));
+    const amt = h(togglable ? 'button' : 'div', 'amt num ' + (isUnpaid(o) ? '' : 'pos') + (togglable ? ' edit' : ''), (isUnpaid(o) ? '' : '+') + sda(orderAmount(o)));
     if (togglable) {
       amt.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>');
       amt.addEventListener('click', (e) => { e.stopPropagation(); openOrder(o); });
@@ -857,7 +956,7 @@
     ic.textContent = '−';
     const body = h('div', 'body');
     body.append(h('div', 't', l.description || 'Dépense'), h('div', 's', 'Dépense'));
-    row.append(ic, body, h('div', 'amt num neg', '−' + da(l.amount)));
+    row.append(ic, body, h('div', 'amt num neg', '−' + sda(l.amount)));
     row.addEventListener('click', () => openLossEditor(l));
     return row;
   }
@@ -867,12 +966,15 @@
   // ─── renders ─────────────────────────────────────────
   function renderAll() {
     const b = data.balance;
-    $('net').textContent = money(b.net);
-    $('net-sub').textContent = b.credit > 0 ? `dont ${da(b.credit)} à recevoir` : 'Aucun crédit en cours';
+    $('net').textContent = smoney(b.net);
+    $('net-sub').textContent = hideAmounts ? 'Montants masqués' : b.credit > 0 ? `dont ${da(b.credit)} à recevoir` : 'Aucun crédit en cours';
     renderInsights();
-    $('t-profits').textContent = money(b.profits);
-    $('t-losses').textContent = money(b.losses);
-    $('t-credit').textContent = money(b.credit);
+    renderEcart();
+    $('t-profits').textContent = smoney(b.profits);
+    $('t-losses').textContent = smoney(b.losses);
+    $('t-credit').textContent = smoney(b.credit);
+    vis('t-versed-row', b.versed > 0);
+    $('t-versed').textContent = smoney(b.versed);
     const recent = [...data.orders].reverse().slice(0, 6);
     fill($('home-list'), recent.map((o) => orderRow(o, { onTap: openClient(clientKey(o.client)) })), 'Aucune commande');
     renderTypes();
@@ -892,6 +994,8 @@
     renderLaserMats();
     laserCalc();
     if (page === 'laser-settings') renderLaserSettings();
+    if ($('pay-sheet').classList.contains('open')) renderPay();
+    if ($('ecart-sheet').classList.contains('open')) renderEcartSheet();
   }
 
   function setChip(groupId, f) {
@@ -931,7 +1035,7 @@
       const body = h('div', 'body');
       const unpaid = c.orders.filter(isUnpaid).length;
       body.append(h('div', 't', c.name), h('div', 's', `${c.orders.length} commande${c.orders.length > 1 ? 's' : ''}` + (unpaid ? ` · ${unpaid} non payée${unpaid > 1 ? 's' : ''}` : '')));
-      row.append(avatar(c.name), body, c.credit > 0 ? h('div', 'amt num neg', da(c.credit)) : h('span', 'pill paid', 'À jour'));
+      row.append(avatar(c.name), body, c.credit > 0 ? h('div', 'amt num neg', sda(c.credit)) : h('span', 'pill paid', 'À jour'));
       row.addEventListener('click', openClient(c.key));
       return row;
     }), 'Aucun client trouvé');
@@ -946,20 +1050,39 @@
     $('c-name').textContent = c.name;
     const unpaid = c.orders.filter(isUnpaid);
     $('c-sub').textContent = unpaid.length ? `${unpaid.length} commande${unpaid.length > 1 ? 's' : ''} non payée${unpaid.length > 1 ? 's' : ''}` : 'Tout est payé';
-    $('c-total').textContent = money(c.total);
-    $('c-paid').textContent = money(c.total - c.credit);
-    $('c-credit').textContent = money(c.credit);
+    $('c-total').textContent = smoney(c.total);
+    $('c-paid').textContent = smoney(c.total - c.credit);
+    $('c-credit').textContent = smoney(c.credit);
     $('c-payall').hidden = !unpaid.length;
     $('c-remind').hidden = !unpaid.length;
-    $('c-payall').textContent = `Tout marquer payé · ${da(c.credit)}`;
+    $('c-versement').hidden = !unpaid.length;
+    $('c-payall').textContent = `Tout marquer payé · ${sda(c.credit)}`;
     fill($('c-orders'), [...c.orders].reverse().map((o) => orderRow(o, { togglable: true })));
+    const pays = c.orders.flatMap((o) => (o.payments || []).map((p) => ({ ...p, o }))).sort((a, b) => b.row - a.row);
+    vis('c-pay-wrap', pays.length > 0);
+    $('c-pays').replaceChildren(...pays.map((p) => {
+      const row = h('button', 'item');
+      row.type = 'button';
+      const ic = h('div', 'avatar');
+      ic.style.background = 'var(--accent-soft)';
+      ic.style.color = 'var(--accent)';
+      ic.textContent = '+';
+      const body = h('div', 'body');
+      body.append(h('div', 't', p.o.client.trim()), h('div', 's', 'Versement · ' + (p.date || '')));
+      row.append(ic, body, h('div', 'amt num pos', '+' + sda(p.amount)));
+      row.addEventListener('click', () => deletePayment(row, p));
+      return row;
+    }));
   }
 
   async function setPaid(orders, paid) {
     const rows = orders.map((o) => o.row);
     const before = orders.map((o) => o.paid);
-    orders.forEach((o) => (o.paid = paid ? 'Oui' : 'Non'));
-    data.balance.credit = data.orders.filter(isUnpaid).reduce((s, o) => s + orderAmount(o), 0);
+    orders.forEach((o) => {
+      o.paid = paid ? 'Oui' : 'Non';
+      o.reste = paid ? 0 : Math.max(0, orderAmount(o) - (o.versed || 0));
+    });
+    data.balance.credit = data.orders.reduce((s, o) => s + owed(o), 0);
     buildClients();
     renderAll();
     try {
@@ -1075,13 +1198,14 @@
     input.addEventListener('focus', open);
     input.addEventListener('blur', () => setTimeout(close, 120));
   }
-  const clientOptions = () => clients.map((c) => ({ label: c.name, meta: c.credit > 0 ? da(c.credit) : '' }));
-  const orderOptions = () => [...new Map([...data.orders].reverse().map((o) => [norm(o.client), { label: o.client.trim(), meta: da(orderAmount(o)) }])).values()];
+  const clientOptions = () => clients.map((c) => ({ label: c.name, meta: c.credit > 0 ? sda(c.credit) : '' }));
+  const orderOptions = () => [...new Map([...data.orders].reverse().map((o) => [norm(o.client), { label: o.client.trim(), meta: sda(orderAmount(o)) }])).values()];
   const lossOptions = () => [...new Map(data.losses.filter((l) => l.description).map((l) => [norm(l.description), { label: l.description }])).values()];
 
   suggest($('d-client'), clientOptions);
   suggest($('m-client'), clientOptions);
   suggest($('l-client'), clientOptions);
+  suggest($('v-client'), () => clientOptions().filter((c) => c.meta));
   let entryKind = 'profit';
   suggest($('e-name'), () => (entryKind === 'perte' ? lossOptions() : entryKind === 'ajuster' ? orderOptions() : clientOptions()));
 
@@ -1231,8 +1355,8 @@
     fill($('mat-list'), (data.materials || []).map((m) => {
       const row = h('button', 'item');
       const ic = h('div', 'avatar');
-      ic.style.background = 'var(--lime)';
-      ic.style.color = 'var(--lime-ink)';
+      ic.style.background = 'var(--accent)';
+      ic.style.color = 'var(--accent-ink)';
       ic.textContent = m.name.replace(/[^\p{L}\p{N}]/gu, '').slice(0, 2) || 'M';
       const body = h('div', 'body');
       body.append(h('div', 't', m.name), h('div', 's', `${money(m.width)} × ${money(m.height)} cm · ${da(perM2(m))} / m²` + (m.cutRate > 0 ? ` · laser ${money(m.cutRate)} DA/m` : '')));
@@ -1349,15 +1473,15 @@
     return c;
   }
   const compact = (n) => (n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace('.', ',').replace(',0', '') + 'k' : money(Math.round(n)));
-  const SPEND_COLORS = ['var(--lime)', 'var(--ink)', '#8fb6ff', '#ffb86b', 'var(--surface-2)'];
+  const SPEND_COLORS = ['var(--accent)', 'var(--ink)', '#a78bfa', '#ffb86b', 'var(--surface-2)'];
 
   function renderInsights() {
     const b = data.balance;
     // Ring: share of everything ordered that has been paid.
     const paidShare = b.profits > 0 ? Math.max(0, Math.min(1, (b.profits - b.credit) / b.profits)) : 0;
     const C = 2 * Math.PI * 50;
-    $('ring-svg').replaceChildren(arc(50, 14, 'var(--surface-2)'), ...(paidShare > 0 ? [arc(50, 14, 'var(--lime)', `${paidShare * C} ${C}`, 0, true)] : []));
-    $('ring-pct').textContent = Math.round(paidShare * 100) + '%';
+    $('ring-svg').replaceChildren(arc(50, 14, 'var(--surface-2)'), ...(paidShare > 0 && !hideAmounts ? [arc(50, 14, 'var(--accent)', `${paidShare * C} ${C}`, 0, true)] : []));
+    $('ring-pct').textContent = secret(Math.round(paidShare * 100) + '%');
 
     // Bars: clients by total ordered, biggest highlighted.
     const top = [...clients].sort((x, y) => y.total - x.total).slice(0, 6);
@@ -1367,8 +1491,8 @@
       bar.type = 'button';
       const track = h('div', 'track');
       const fill = h('i');
-      fill.style.height = Math.max(5, max > 0 ? (c.total / max) * 100 : 0) + '%';
-      if (i === 0) fill.append(h('em', 'num', compact(c.total)));
+      fill.style.height = (hideAmounts ? 40 : Math.max(5, max > 0 ? (c.total / max) * 100 : 0)) + '%';
+      if (i === 0 && !hideAmounts) fill.append(h('em', 'num', compact(c.total)));
       track.append(fill);
       bar.append(track, h('span', '', cap(c.name)));
       bar.addEventListener('click', openClient(c.key));
@@ -1400,15 +1524,144 @@
       return seg;
     });
     $('donut-svg').replaceChildren(arc(44, 16, 'var(--surface)'), ...segs);
-    $('donut-total').textContent = compact(total) + ' DA';
+    $('donut-total').textContent = secret(compact(total) + ' DA');
     $('donut-legend').replaceChildren(...parts.map((p, i) => {
       const row = h('div');
       const dot = h('i');
       dot.style.background = SPEND_COLORS[i];
-      row.append(dot, h('span', '', p.label), h('b', 'num', Math.round((p.amount / total) * 100) + '%'));
+      row.append(dot, h('span', '', p.label), h('b', 'num', secret(Math.round((p.amount / total) * 100) + '%')));
       return row;
     }));
   }
+
+  // ─── écart vs devis ────────────────────────────────────
+  // Same as the sheet's « Écart vs devis »: Total profits (column D) minus Total prix devis (column B).
+  const ecartTotals = () => {
+    const b = data.balance;
+    const quoted = Number.isFinite(b.quoted) ? b.quoted : data.orders.reduce((s, o) => s + (num(o.devis) || 0), 0);
+    return { billed: b.profits || 0, quoted, ecart: Number.isFinite(b.ecart) ? b.ecart : (b.profits || 0) - quoted };
+  };
+  function renderEcart() {
+    const { billed, quoted, ecart } = ecartTotals();
+    $('ec-v').textContent = secret(signed(ecart));
+    $('ec-v').className = 'v num ' + (hideAmounts ? '' : ecart >= 0 ? 'pos' : 'neg');
+    $('ec-pct').textContent = quoted > 0 && !hideAmounts
+      ? `${ecart >= 0 ? 'Facturé' : 'Remis'} ${Math.round((Math.abs(ecart) / quoted) * 100)} % ${ecart >= 0 ? 'au-dessus' : 'en dessous'} du calcul des devis`
+      : '';
+    $('ec-billed').textContent = sda(billed);
+    $('ec-quoted').textContent = sda(quoted);
+  }
+  function renderEcartSheet() {
+    const { billed, quoted, ecart } = ecartTotals();
+    $('es-v').textContent = secret(signed(ecart));
+    $('es-v').className = 'ecart-big num ' + (hideAmounts ? '' : ecart >= 0 ? 'pos' : 'neg');
+    $('es-billed').textContent = sda(billed);
+    $('es-quoted').textContent = sda(quoted);
+    $('es-total').textContent = secret(signed(ecart));
+    const top = data.orders.filter((o) => Math.abs(ecartOf(o)) >= 1).sort((a, b) => Math.abs(ecartOf(b)) - Math.abs(ecartOf(a))).slice(0, 8);
+    $('es-list').replaceChildren(...(top.length ? top.map((o) => {
+      const row = h('div', 'check');
+      const body = h('span', '');
+      body.append(h('div', '', o.client.trim()), h('div', 's', num(o.devis) ? `devis ${smoney(o.devis)} → facturé ${smoney(orderAmount(o))}` : `sans prix devis → facturé ${smoney(orderAmount(o))}`));
+      row.append(body, h('span', 'num ' + (hideAmounts ? '' : ecartOf(o) >= 0 ? 'pos' : 'neg'), secret(signed(ecartOf(o)))));
+      return row;
+    }) : [h('div', 'empty', 'Aucun écart : tout est facturé au prix des devis')]));
+  }
+  $('ec-info').addEventListener('click', () => { renderEcartSheet(); tick(); openSheet(true, $('ecart-sheet')); });
+
+  // ─── versements ─────────────────────────────────────────
+  let payOrderRow = null;
+  const payClient = () => clients.find((c) => c.key === clientKey($('v-client').value)) || null;
+  const payOrders = () => { const c = payClient(); return c ? c.orders.filter(isUnpaid).slice().reverse() : []; };
+  const payOrder = () => payOrders().find((o) => o.row === payOrderRow) || null;
+  function renderPay() {
+    const orders = payOrders();
+    if (!orders.some((o) => o.row === payOrderRow)) payOrderRow = orders.length ? orders[0].row : null;
+    $('v-orders').replaceChildren(...(orders.length ? orders.map((o) => {
+      const row = h('label', 'check');
+      const radio = h('input');
+      radio.type = 'radio';
+      radio.name = 'p-order';
+      radio.checked = o.row === payOrderRow;
+      radio.addEventListener('change', () => { payOrderRow = o.row; $('v-amount').value = ''; tick(); renderPay(); });
+      row.append(radio, h('span', '', o.client.trim()), h('span', 'num', 'reste ' + sda(owed(o))));
+      return row;
+    }) : [h('div', 'empty', $('v-client').value.trim() ? 'Aucune commande non payée pour ce client' : 'Choisissez un client')]));
+    const o = payOrder();
+    vis('v-info', Boolean(o));
+    vis('v-hist-wrap', Boolean(o && o.payments && o.payments.length));
+    $('v-save').disabled = !o;
+    $('v-all').hidden = !o;
+    if (!o) return;
+    const total = orderAmount(o), versed = o.versed || 0;
+    const line = (k, v) => { const d = h('div', 'row'); d.append(h('span', '', k), h('b', 'num', v)); return d; };
+    const bar = h('div', 'progress');
+    const fillBar = h('i');
+    fillBar.style.width = (total > 0 ? Math.min(100, (versed / total) * 100) : 0) + '%';
+    bar.append(fillBar);
+    $('v-info').replaceChildren(line('Montant de la commande', sda(total)), line('Déjà versé', sda(versed)), line('Reste à payer', sda(owed(o))), bar);
+    $('v-hist').replaceChildren(...(o.payments || []).map((p) => {
+      const row = h('div', 'check');
+      const x = h('button', 'x', '×');
+      x.type = 'button';
+      x.setAttribute('aria-label', 'Supprimer ce versement');
+      x.addEventListener('click', () => deletePayment(x, { ...p, o }));
+      row.append(h('span', '', p.date || 'Versement'), h('span', 'num', sda(p.amount)), x);
+      return row;
+    }));
+  }
+  function openPay(name, row = null) {
+    $('v-client').value = name || '';
+    payOrderRow = row;
+    $('v-amount').value = '';
+    renderPay();
+    tick();
+    openSheet(true, $('pay-sheet'));
+  }
+  $('v-client').addEventListener('input', () => { payOrderRow = null; renderPay(); });
+  $('v-all').addEventListener('click', () => {
+    const o = payOrder();
+    if (o) { $('v-amount').value = priceText(owed(o)); tick(); }
+  });
+  $('v-save').addEventListener('click', (e) => {
+    const o = payOrder();
+    if (!o) return toast('Choisissez une commande', false);
+    const amount = num($('v-amount').value);
+    if (!(amount > 0)) return toast('Entrez le montant versé', false);
+    if (amount > owed(o) + 0.005) return toast(`Le versement dépasse le reste (${da(owed(o))})`, false);
+    busy(e.currentTarget, async () => {
+      try {
+        const r = await api('versement', { row: o.row, amount: $('v-amount').value.trim() });
+        openSheet(false);
+        toast(r.paid ? `Commande soldée · ${o.client.trim()}` : `Versement ${da(amount)} · reste ${da(r.reste)}`);
+        await load();
+      } catch (err) { toast(err.message, false); }
+    });
+  });
+  function deletePayment(button, p) {
+    confirmAsk(`Supprimer le versement de ${da(p.amount)} du ${p.date || '…'} (${p.o.client.trim()}) ?`, () => busy(button, async () => {
+      try {
+        const r = await api('supprimerVersement', { row: p.row });
+        toast('Versement supprimé' + (Number.isFinite(r.reste) ? ' · reste ' + da(r.reste) : ''));
+        await load();
+      } catch (err) { toast(err.message, false); }
+    }));
+  }
+  $('c-versement').addEventListener('click', () => {
+    const c = clients.find((x) => x.key === currentClient);
+    if (c) openPay(c.name);
+  });
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-pay]')) { openSheet(false); openPay(''); }
+    const eye = e.target.closest('[data-privacy]');
+    if (!eye) return;
+    hideAmounts = !hideAmounts;
+    try { localStorage.setItem('hideAmounts', hideAmounts ? '1' : '0'); } catch {}
+    tick();
+    paintPrivacy();
+    renderAll();
+    toast(hideAmounts ? 'Montants masqués' : 'Montants affichés');
+  });
 
   // ─── découpe laser ──────────────────────────────────────────
   let lMat = null; // a material row, 'client' (material supplied by the client) or 'manual'
@@ -1469,7 +1722,7 @@
   }
 
   const LASER_PARTS = [
-    ['Matériau', '#c8f04f'], ['Découpe', '#ffffff'], ['Gravure', '#8fb6ff'], ['Perçages', '#ffb86b'], ['Lancement', '#80857b'],
+    ['Matériau', '#6f9bff'], ['Découpe', '#ffffff'], ['Gravure', '#c4b5fd'], ['Perçages', '#ffb86b'], ['Lancement', '#80857b'],
   ];
   let lastLaser = null;
   function laserCalc() {
@@ -1790,7 +2043,7 @@
     const c = msgClient();
     return c ? c.orders.filter(isUnpaid) : [];
   };
-  const selectedTotal = () => msgOrders().filter((o) => msgSelected.has(o.row)).reduce((s, o) => s + orderAmount(o), 0);
+  const selectedTotal = () => msgOrders().filter((o) => msgSelected.has(o.row)).reduce((s, o) => s + owed(o), 0);
   const amountText = (n) => (n > 0 ? String(Math.round(n * 100) / 100).replace('.', ',') : '');
 
   function setMsgKind(k) {
@@ -1816,7 +2069,7 @@
       due.className = 'due' + (c.credit > 0 ? '' : ' clear');
       due.replaceChildren(
         h('span', '', c.credit > 0 ? `${cap(c.name)} doit · ${orders.length} commande${orders.length > 1 ? 's' : ''}` : `${cap(c.name)} est à jour`),
-        h('b', 'num', da(c.credit))
+        h('b', 'num', sda(c.credit))
       );
     }
     $('m-orders-wrap').hidden = msgKind !== 'detail' || !orders.length;
@@ -1826,7 +2079,7 @@
       box.type = 'checkbox';
       box.checked = msgSelected.has(o.row);
       box.addEventListener('change', () => { box.checked ? msgSelected.add(o.row) : msgSelected.delete(o.row); tick(); renderPreview(); });
-      row.append(box, h('span', '', orderLabel(o)), h('span', 'num', da(orderAmount(o))));
+      row.append(box, h('span', '', orderLabel(o)), h('span', 'num', sda(owed(o))));
       return row;
     }));
     $('m-amount-wrap').hidden = msgKind === 'detail';
@@ -1839,8 +2092,9 @@
     const line = '━'.repeat(22);
     if (msgKind === 'detail') {
       const chosen = msgOrders().filter((o) => msgSelected.has(o.row));
-      const total = chosen.reduce((s, o) => s + orderAmount(o), 0);
-      const items = chosen.length ? chosen.map((o) => `• ${orderLabel(o)} — ${daMsg(orderAmount(o))}`).join('\n') : '• …';
+      const total = chosen.reduce((s, o) => s + owed(o), 0);
+      const items = chosen.length ? chosen.map((o) => `• ${orderLabel(o)} — ${daMsg(owed(o))}` +
+        (o.versed > 0 ? ` (sur ${daMsg(orderAmount(o))}, déjà versé ${daMsg(o.versed)})` : '')).join('\n') : '• …';
       return `Bonjour ${name},\n\nVoici le récapitulatif de vos commandes en attente de paiement :\n\n${items}\n\n${line}\nTotal à régler : ${daMsg(total)}\n${line}\n\nMerci de votre confiance.`;
     }
     const amount = num($('m-amount').value) || 0;

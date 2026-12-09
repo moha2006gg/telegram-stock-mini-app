@@ -392,6 +392,9 @@ async function renameOrder(row, label) {
   const current = (await callScript('get', { sheet: PL_SHEET, range: `A${r}:A${r}` })).values || [];
   if (!current[0] || !String(current[0][0] || '').trim()) return null;
   await callScript('update', { sheet: PL_SHEET, range: `A${r}:A${r}`, values: [[label]] });
+  // Keep the order name in the Versements tab in step (it is only there for reading the sheet).
+  const payments = (await readPayments()).filter((p) => p.plRow === r);
+  await Promise.all(payments.map((p) => callScript('update', { sheet: PAY_SHEET, range: `B${p.row}:B${p.row}`, values: [[label]] })));
   return { row: r, client: label };
 }
 
@@ -411,6 +414,8 @@ async function deleteOrder(row) {
     });
   }
   await callScript('update', { sheet: PL_SHEET, range: `A${r}:E${r}`, values: [['', '', '', '', '']] });
+  // Its payments go too, so a later order written on this cleared row does not inherit them.
+  await clearPayments(r, await readPayments());
   return { row: r, client: order.client, quote: order.quote ? order.quote.sheet : null };
 }
 
@@ -476,19 +481,124 @@ async function adjustPayment(clientSearch, amount) {
   return { client: rows[matchIdx][0], originalAmount: rows[matchIdx][1], adjusted: amount, row: sheetRow };
 }
 
+// ─── Versements (paiements partiels) ─────────────────────
+// Tab "Versements": one row per payment received on an order, from row 4:
+// A date (text), B order label (for reading the sheet), C its row in Profits & Pertes, D amount.
+// What a client still owes on an unpaid order ("reste") is its profit (D) minus everything paid on that row.
+const PAY_SHEET = 'Versements';
+const PAY_FIRST_ROW = 4;
+
+function badRequest(message) {
+  const err = new Error(message);
+  err.status = 400;
+  return err;
+}
+
+function todayText() {
+  return new Date().toLocaleDateString('fr-FR', { timeZone: 'Africa/Algiers', day: '2-digit', month: '2-digit', year: 'numeric' });
+}
+
+async function readPayments() {
+  const rows = await getOrEmpty(PAY_SHEET, `A${PAY_FIRST_ROW}:D`);
+  return rows
+    .map((r, i) => ({
+      row: PAY_FIRST_ROW + i,
+      date: String(r[0] || '').trim(),
+      label: String(r[1] || '').trim(),
+      plRow: validRow(r[2]),
+      amount: parseNum(r[3]),
+    }))
+    .filter((p) => p.plRow && p.amount > 0);
+}
+
+// Total paid per P&L row.
+function paidByRow(payments) {
+  const map = new Map();
+  for (const p of payments) map.set(p.plRow, round2((map.get(p.plRow) || 0) + p.amount));
+  return map;
+}
+
+// What is still owed on an order: nothing once it is marked paid, otherwise its amount minus the payments.
+const resteOf = (total, versed, unpaid) => (unpaid ? round2(Math.max(0, total - versed)) : 0);
+
+async function orderLine(r) {
+  const line = ((await callScript('get', { sheet: PL_SHEET, range: `A${r}:E${r}` })).values || [])[0] || [];
+  const label = String(line[0] || '').trim();
+  return label ? { label, total: parseNum(line[3]), unpaid: isUnpaid(line[4]) } : null;
+}
+
+// Payments decide the "Payé" cell: Oui once they cover the order, Non while something is left.
+async function settle(r, total) {
+  const versed = paidByRow(await readPayments()).get(r) || 0;
+  const paid = total > 0 && versed >= total - 0.005;
+  await callScript('update', { sheet: PL_SHEET, range: `E${r}:E${r}`, values: [[paidCell(paid)]] });
+  return { row: r, total: round2(total), versed, reste: resteOf(total, versed, !paid), paid };
+}
+
+async function addPayment(plRow, amount) {
+  const r = validRow(plRow);
+  const order = r && (await orderLine(r));
+  if (!order) return null;
+  if (!order.unpaid) throw badRequest('Cette commande est déjà marquée payée');
+  const versed = paidByRow(await readPayments()).get(r) || 0;
+  const left = round2(Math.max(0, order.total - versed));
+  if (amount > left + 0.005) {
+    throw badRequest(left > 0 ? `Le versement dépasse le reste à payer (${fmtDA(left)})` : 'Cette commande est déjà entièrement versée');
+  }
+  let row;
+  try {
+    row = Math.max(PAY_FIRST_ROW, await nextRow(PAY_SHEET, 'A'));
+  } catch (err) {
+    if (/sheet not found/i.test(err.message)) throw badRequest('Onglet « Versements » introuvable dans le Google Sheet');
+    throw err;
+  }
+  // The apostrophe keeps the date as text, so it reads back exactly as written.
+  await callScript('update', { sheet: PAY_SHEET, range: `A${row}:D${row}`, values: [[`'${todayText()}`, order.label, r, amount]] });
+  return { ...(await settle(r, order.total)), client: order.label, amount, paymentRow: row };
+}
+
+async function deletePayment(row) {
+  const pr = Number(row);
+  const payment = (await readPayments()).find((p) => p.row === pr);
+  if (!payment) return null;
+  await callScript('update', { sheet: PAY_SHEET, range: `A${pr}:D${pr}`, values: [['', '', '', '']] });
+  const order = await orderLine(payment.plRow);
+  if (!order) return { row: pr, amount: payment.amount };
+  return { ...(await settle(payment.plRow, order.total)), client: order.label, amount: payment.amount, paymentRow: pr };
+}
+
+async function clearPayments(plRow, payments) {
+  await Promise.all(payments.filter((p) => p.plRow === plRow).map((p) =>
+    callScript('update', { sheet: PAY_SHEET, range: `A${p.row}:D${p.row}`, values: [['', '', '', '']] })));
+}
+
 async function getBalance() {
-  const [profitRes, lossRes] = await Promise.all([
-    callScript('get', { sheet: PL_SHEET, range: 'D5:E' }),
+  const [profitRes, lossRes, payments] = await Promise.all([
+    callScript('get', { sheet: PL_SHEET, range: 'B5:E' }),
     callScript('get', { sheet: PL_SHEET, range: 'G5:G' }),
+    readPayments(),
   ]);
 
+  const paid = paidByRow(payments);
   const profitRows = profitRes.values || [];
-  const profits = profitRows.reduce((sum, r) => sum + parseNum(r[0]), 0);
-  const credit = profitRows.reduce((sum, r) => sum + (isUnpaid(r[1]) ? parseNum(r[0]) : 0), 0);
+  const profits = profitRows.reduce((sum, r) => sum + parseNum(r[2]), 0);
+  // Total of the "Prix devis" column: the sheet's "Écart vs devis" is Total profits minus this.
+  const quoted = profitRows.reduce((sum, r) => sum + parseNum(r[0]), 0);
+  let credit = 0;
+  let versed = 0;
+  profitRows.forEach((r, i) => {
+    if (!isUnpaid(r[3])) return;
+    const v = paid.get(PL_FIRST_ROW + i) || 0;
+    credit += resteOf(parseNum(r[2]), v, true);
+    versed += v;
+  });
   const losses = (lossRes.values || []).reduce((sum, r) => sum + parseNum(r[0]), 0);
   const round = (n) => Math.round(n * 100) / 100;
 
-  return { profits: round(profits), losses: round(losses), net: round(profits - losses), credit: round(credit) };
+  return {
+    profits: round(profits), losses: round(losses), net: round(profits - losses), credit: round(credit),
+    quoted: round(quoted), ecart: round(profits - quoted), versed: round(versed),
+  };
 }
 
 const LASER_QUOTES_FIRST_ROW = 4;
@@ -539,10 +649,11 @@ function linkQuotes(orders, quotes) {
 }
 
 async function getPLDetails(withQuotes = false) {
-  const [profitRes, lossRes, quotes] = await Promise.all([
+  const [profitRes, lossRes, quotes, payments] = await Promise.all([
     callScript('get', { sheet: PL_SHEET, range: 'A5:E' }),
     callScript('get', { sheet: PL_SHEET, range: 'F5:G' }),
     withQuotes ? readQuotes() : null,
+    readPayments(),
   ]);
 
   const profitRows = (profitRes.values || [])
@@ -555,6 +666,12 @@ async function getPLDetails(withQuotes = false) {
       paid: isUnpaid(r[4]) ? 'Non' : String(r[4] || '').trim(),
     }))
     .filter(r => r.client.trim());
+
+  for (const o of profitRows) {
+    o.payments = payments.filter((p) => p.plRow === o.row).map(({ row, date, amount }) => ({ row, date, amount }));
+    o.versed = round2(o.payments.reduce((s, p) => s + p.amount, 0));
+    o.reste = resteOf(parseNum(o.profit), o.versed, isUnpaid(o.paid));
+  }
 
   const lossRows = (lossRes.values || [])
     .map((r, i) => ({ row: PL_FIRST_ROW + i, description: r[0] || '', amount: r[1] || '' }))
@@ -590,5 +707,7 @@ module.exports = {
   setLaserSettings,
   laserPrice,
   addLaserQuote,
+  addPayment,
+  deletePayment,
   TYPE_ALIASES,
 };
