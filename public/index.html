@@ -73,7 +73,7 @@
     background-repeat: no-repeat;
     font: 500 15px/1.4 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     letter-spacing: -0.005em;
-    padding: 14px 16px calc(112px + env(safe-area-inset-bottom));
+    padding: calc(14px + var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px)) 16px calc(112px + env(safe-area-inset-bottom));
   }
   button, input { font: inherit; color: inherit; }
   button { cursor: pointer; }
@@ -81,14 +81,21 @@
 
   /* ── splash ── */
   #splash {
-    position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
-    background: radial-gradient(120% 80% at 50% 0%, #6f9bff 0%, #2f6bff 55%, #1d4fd8 100%); color: #ffffff;
+    position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    background: var(--bg); color: var(--ink); overflow: hidden;
     transition: opacity .35s ease, visibility 0s .35s;
   }
   #splash.hide { opacity: 0; visibility: hidden; }
-  #splash .logo { width: 84px; height: 84px; border-radius: 26px; box-shadow: 0 18px 40px rgba(8, 20, 60, .35); }
+  #splash .floats { position: relative; width: 260px; height: 230px; margin-bottom: 18px; }
+  #splash .fc { position: absolute; width: 190px; height: 116px; border-radius: 22px; box-shadow: 0 22px 44px rgba(13, 21, 38, .22); animation: float 3.2s ease-in-out infinite; }
+  #splash .fc::after { content: ""; position: absolute; left: 16px; bottom: 16px; width: 64px; height: 9px; border-radius: 9px; background: rgba(255, 255, 255, .45); }
+  #splash .fc1 { left: 0; top: 10px; background: linear-gradient(135deg, #ffb36b, #f05a28); transform: rotate(-12deg); }
+  #splash .fc2 { right: 0; top: 52px; background: linear-gradient(135deg, #6f9bff, #2f6bff); transform: rotate(9deg); animation-delay: -1.1s; }
+  #splash .fc3 { left: 28px; top: 104px; background: radial-gradient(120% 140% at 100% 0%, #2a4fb8, #0b1430 60%); transform: rotate(-3deg); animation-delay: -2.2s; }
+  @keyframes float { 50% { translate: 0 -8px; } }
+  #splash .logo { width: 64px; height: 64px; border-radius: 20px; }
   #splash .brand { font-size: 28px; font-weight: 800; letter-spacing: -.03em; }
-  #splash .tag { position: absolute; bottom: calc(40px + env(safe-area-inset-bottom)); font-size: 13px; font-weight: 600; opacity: .7; }
+  #splash .tag { font-size: 14px; font-weight: 600; color: var(--muted); }
 
   /* ── header ── */
   .logo { width: 40px; height: 40px; border-radius: 13px; flex: none; display: block; }
@@ -136,11 +143,11 @@
   .mini-row b { font-weight: 700; white-space: nowrap; }
   .pill-link { margin-top: 10px; border: 0; background: var(--surface); border-radius: 999px; padding: 7px 12px; font-size: 12.5px; font-weight: 700; }
 
-  .bars { display: flex; align-items: flex-end; gap: 8px; height: 150px; padding-top: 22px; }
+  .bars { display: flex; align-items: flex-end; gap: 8px; height: 176px; padding-top: 24px; }
   .bar { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; border: 0; background: none; padding: 0; }
-  .bar .track { flex: 1; min-height: 0; width: 100%; display: flex; align-items: flex-end; }
-  .bar i { display: block; width: 100%; border-radius: 10px; background: var(--surface-2); position: relative; min-height: 6px; }
-  .bar.top i { background: linear-gradient(180deg, #7aa3ff, var(--accent)); }
+  .bar .track { flex: 1; min-height: 0; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
+  .bar i { display: block; width: 100%; max-width: 52px; border-radius: 999px; background: repeating-linear-gradient(135deg, var(--surface-2) 0 6px, var(--surface) 6px 12px); position: relative; min-height: 28px; }
+  .bar.top i { background: linear-gradient(180deg, #7aa3ff, var(--accent)); box-shadow: 0 10px 22px rgba(47, 107, 255, .35); }
   .bar i em { position: absolute; left: 50%; top: -24px; transform: translateX(-50%); font-style: normal; font-size: 11px; font-weight: 800; background: var(--btn); color: var(--on-btn); padding: 2px 6px; border-radius: 999px; white-space: nowrap; }
   .bar span { font-size: 11.5px; color: var(--muted); font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -155,6 +162,76 @@
   .legend i { width: 9px; height: 9px; border-radius: 50%; flex: none; }
   .legend span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .legend b { font-weight: 700; color: var(--muted); }
+
+
+  /* ── comptes (cartes) ── */
+  .wallet { position: relative; height: 234px; margin: 6px 0 0; touch-action: pan-y; }
+  .acc {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 206px; border-radius: 28px; padding: 18px 18px 16px; color: #fff;
+    display: flex; flex-direction: column; overflow: hidden; transform-origin: 50% 0;
+    transition: transform .4s cubic-bezier(.2, .8, .2, 1), box-shadow .4s, filter .4s;
+  }
+  .acc::before, .acc::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
+  .acc::before { width: 220px; height: 220px; right: -70px; top: -110px; background: rgba(255, 255, 255, .08); }
+  .acc::after { width: 140px; height: 140px; right: 30px; top: -60px; border: 1.5px solid rgba(255, 255, 255, .12); }
+  .acc.front { z-index: 2; transform: none; box-shadow: 0 20px 40px rgba(13, 21, 38, .28); }
+  .acc.back { z-index: 1; transform: translateY(-28px) scale(.9); filter: saturate(.9) brightness(.96); cursor: pointer; }
+  .acc.back .btns { pointer-events: none; }
+  .acc > * { transition: opacity .3s; }
+  .acc.back > * { opacity: 0; }
+  .acc.biz { background: radial-gradient(120% 150% at 100% 0%, #2c55c7 0%, #13224a 46%, #0a1330 100%); }
+  .acc.perso { background: linear-gradient(140deg, #ffbe7a 0%, #ff8a47 48%, #ef5a26 100%); }
+  .acc.perso.over { background: linear-gradient(140deg, #ff9a7a 0%, #f0563c 50%, #c8302a 100%); }
+  .acc .row1 { display: flex; justify-content: space-between; align-items: center; gap: 8px; position: relative; }
+  .acc .nm { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14.5px; }
+  .acc .nm i { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .18); font-style: normal; }
+  .acc .nm i svg { width: 16px; height: 16px; }
+  .acc .tag { padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .18); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+  .acc .cap { margin-top: auto; font-size: 12.5px; opacity: .75; font-weight: 600; }
+  .acc .big { font-size: 34px; font-weight: 800; letter-spacing: -.04em; line-height: 1.12; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .acc .big small { font-size: 16px; font-weight: 700; opacity: .7; letter-spacing: 0; }
+  .acc .sub { font-size: 12px; opacity: .75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .acc .btns { display: flex; gap: 8px; margin-top: 14px; }
+  .acc .btns button {
+    flex: 1; min-width: 0; border: 0; border-radius: 999px; padding: 11px 8px; font-weight: 700; font-size: 14px;
+    background: rgba(255, 255, 255, .18); color: #fff; display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;
+  }
+  .acc .btns button svg { width: 17px; height: 17px; flex: none; }
+  .acc .btns button.solid { background: #fff; color: #0d1526; }
+  .acc.perso .btns button.solid { color: #c2410c; }
+  .acc.solo { position: relative; height: auto; min-height: 190px; }
+  .dots { display: flex; justify-content: center; align-items: center; gap: 6px; margin: 12px 0 2px; }
+  .dots button { border: 0; padding: 0; width: 7px; height: 7px; border-radius: 99px; background: var(--surface-2); transition: width .25s, background .25s; }
+  .dots button.on { width: 22px; background: var(--ink); }
+  .total-line { text-align: center; font-size: 13px; color: var(--muted); font-weight: 600; margin-top: 8px; }
+  .total-line b { color: var(--ink); font-weight: 800; }
+
+  .goal .g-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .goal .k { font-size: 13px; color: var(--muted); font-weight: 600; display: flex; align-items: center; gap: 6px; }
+  .goal .k::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #ff8a47; }
+  .goal .g-v { font-size: 22px; font-weight: 800; letter-spacing: -.03em; margin-top: 3px; white-space: nowrap; }
+  .goal .g-v span { font-size: 14px; color: var(--muted); font-weight: 700; letter-spacing: 0; }
+  .goal .progress { height: 12px; margin-top: 12px; }
+  .goal .progress i { background: linear-gradient(90deg, #ffb36b, #ff7a3d); transition: width .5s ease; }
+  .goal.over .progress i { background: linear-gradient(90deg, #ff8a7a, var(--red)); }
+  .goal .g-foot { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; color: var(--muted); font-weight: 600; margin-top: 8px; }
+  .goal .g-foot b { color: var(--ink); font-weight: 800; }
+  .pill-btn { flex: none; border: 0; border-radius: 999px; padding: 9px 14px; font-weight: 700; font-size: 13px; background: var(--ink); color: var(--bg); }
+  .warn { margin-top: 10px; background: var(--red-soft); color: var(--red); border-radius: 14px; padding: 10px 12px; font-size: 13px; font-weight: 600; }
+  .okline { margin-top: 10px; background: var(--green-soft); color: var(--green); border-radius: 14px; padding: 10px 12px; font-size: 13px; font-weight: 600; }
+
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 14px; box-shadow: var(--shadow); min-width: 0; text-align: left; display: flex; flex-direction: column; gap: 2px; }
+  button.stat { font: inherit; color: inherit; }
+  .stat .ic { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); margin-bottom: 8px; }
+  .stat .ic svg { width: 17px; height: 17px; }
+  .stat .k { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+  .stat .v { font-size: 18px; font-weight: 800; letter-spacing: -.03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stat .s { font-size: 11.5px; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stat .ringmini { position: relative; width: 34px; height: 34px; margin-bottom: 8px; }
+  .stat .ringmini svg { width: 34px; height: 34px; transform: rotate(-90deg); }
+  .acc-badge { font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: #ffe7d6; color: #c2410c; }
+  :root[data-theme="dark"] .acc-badge { background: rgba(255, 138, 71, .18); color: #ffb37f; }
 
   /* ── tiles (client page) ── */
   .tile { background: var(--surface); border-radius: 18px; padding: 12px; min-width: 0; }
@@ -280,13 +357,14 @@
   /* ── nav ── */
   .nav {
     position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom));
-    display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 999px; z-index: 30;
-    background: var(--card); border: 1px solid var(--line); box-shadow: 0 12px 36px rgba(13, 21, 38, .16);
+    display: flex; align-items: center; gap: 6px; padding: 7px; border-radius: 999px; z-index: 30;
+    background: #0d1526; box-shadow: 0 14px 34px rgba(13, 21, 38, .35);
   }
-  .nav button { border: 0; background: none; width: 50px; height: 46px; border-radius: 999px; display: grid; place-items: center; color: var(--muted); }
-  .nav button svg { width: 22px; height: 22px; }
-  .nav button.on { color: var(--ink); background: var(--surface); }
-  .nav button.plus { background: var(--accent); color: var(--accent-ink); width: 54px; height: 54px; margin: -6px 4px; box-shadow: 0 8px 22px rgba(47, 107, 255, .42); }
+  :root[data-theme="dark"] .nav { background: #182132; box-shadow: 0 0 0 1px #263049, 0 14px 34px rgba(0, 0, 0, .5); }
+  .nav button { border: 0; background: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; color: rgba(255, 255, 255, .6); transition: background .2s, color .2s; }
+  .nav button svg { width: 21px; height: 21px; }
+  .nav button.on { color: #0d1526; background: #ffffff; }
+  .nav button.plus { background: var(--accent); color: #ffffff; }
 
   .page { display: none; } .page.on { display: block; animation: in .2s ease-out; }
   @keyframes in { from { opacity: 0; transform: translateY(6px); } }
@@ -351,7 +429,7 @@
 </head>
 <body>
 
-<div id="splash"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#0d1a3a"/><path d="M24 9.5S13.5 21.9 13.5 29.3a10.5 10.5 0 0 0 21 0C34.5 21.9 24 9.5 24 9.5z" fill="#7aa3ff"/><path d="M17.8 34.6 30.2 22.4" stroke="#0d1a3a" stroke-width="2.6" stroke-linecap="round"/><circle cx="30.2" cy="22.4" r="2.3" fill="#0d1a3a"/><path d="M37.5 7.5l1.3 2.9 2.9 1.3-2.9 1.3-1.3 2.9-1.3-2.9-2.9-1.3 2.9-1.3z" fill="#7aa3ff"/></svg><div class="brand">UV Print</div><div class="tag">Impression UV · Découpe laser</div></div>
+<div id="splash"><div class="floats" aria-hidden="true"><div class="fc fc1"></div><div class="fc fc2"></div><div class="fc fc3"></div></div><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#0d1a3a"/><path d="M24 9.5S13.5 21.9 13.5 29.3a10.5 10.5 0 0 0 21 0C34.5 21.9 24 9.5 24 9.5z" fill="#7aa3ff"/><path d="M17.8 34.6 30.2 22.4" stroke="#0d1a3a" stroke-width="2.6" stroke-linecap="round"/><circle cx="30.2" cy="22.4" r="2.3" fill="#0d1a3a"/><path d="M37.5 7.5l1.3 2.9 2.9 1.3-2.9 1.3-1.3 2.9-1.3-2.9-2.9-1.3 2.9-1.3z" fill="#7aa3ff"/></svg><div class="brand">UV Print</div><div class="tag">Entreprise · Moha perso</div></div>
 
 <!-- ═══ Accueil ═══ -->
 <section class="page on" id="p-home">
@@ -362,37 +440,49 @@
     <button class="round" id="theme" aria-label="Changer le thème"></button>
     <button class="round" id="refresh" aria-label="Actualiser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg></button>
   </div>
-  <div class="balance">
-    <div class="cap">Solde net</div>
-    <div class="big num"><span id="net">—</span><small> DA</small></div>
-    <div class="chip-note num" id="net-sub">Chargement…</div>
+  <div class="wallet" id="wallet">
+    <div class="acc perso back" id="acc-perso" data-acc="perso">
+      <div class="row1"><div class="nm"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i>Moha perso</div><span class="tag" id="ap-tag">Payé par l'écart</span></div>
+      <div class="cap">Reste du budget perso</div>
+      <div class="big num"><span id="ap-v">—</span><small> DA</small></div>
+      <div class="sub num" id="ap-sub">écart − dépenses perso</div>
+      <div class="btns"><button class="solid" data-entry="perso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>Dépense perso</button><button data-go="perso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Détails</button></div>
+    </div>
+    <div class="acc biz front" id="acc-biz" data-acc="biz">
+      <div class="row1"><div class="nm"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></i>Entreprise</div><span class="tag">Budget société</span></div>
+      <div class="cap">Budget de l'entreprise</div>
+      <div class="big num"><span id="ab-v">—</span><small> DA</small></div>
+      <div class="sub num" id="ab-sub">prix devis − dépenses</div>
+      <div class="btns"><button class="solid" data-entry="profit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Encaisser</button><button data-entry="perte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>Dépense</button></div>
+    </div>
   </div>
+  <div class="dots" id="acc-dots"><button class="on" data-acc="biz" aria-label="Entreprise"></button><button data-acc="perso" aria-label="Moha perso"></button></div>
+  <div class="total-line num" id="net-sub">Chargement…</div>
+
+  <div class="card goal" id="goal" style="margin-top:16px">
+    <div class="g-top">
+      <div><div class="k">Budget perso · financé par l'écart</div><div class="g-v num"><span id="g-spent" style="color:var(--ink);font-size:22px;font-weight:800">—</span> <span>/ <span id="g-total">—</span> DA</span></div></div>
+      <button class="pill-btn" data-entry="perso">+ Perso</button>
+    </div>
+    <div class="progress"><i id="g-bar" style="width:0"></i></div>
+    <div class="g-foot num"><span id="g-left"></span><span id="g-pct"></span></div>
+    <div class="warn" id="g-warn" hidden></div>
+    <div class="hint" id="g-pending" hidden></div>
+  </div>
+
+  <div class="stats">
+    <button class="stat" data-go="clients" data-filter="credit"><div class="ringmini"><svg id="ring-svg" viewBox="0 0 120 120"></svg></div><span class="k">À encaisser</span><span class="v num" id="t-credit">—</span><span class="s num" id="ring-pct">—</span></button>
+    <button class="stat" id="ec-info"><div class="ic" style="background:#ffe7d6;color:#c2410c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></div><span class="k">Écart vs devis</span><span class="v num" id="ec-v">—</span><span class="s num" id="ec-pct">C'est quoi ?</span></button>
+    <div class="stat"><div class="ic" style="background:var(--green-soft);color:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div><span class="k">Facturé</span><span class="v num pos" id="t-profits">—</span><span class="s num" id="t-versed">&nbsp;</span></div>
+    <div class="stat"><div class="ic" style="background:var(--red-soft);color:var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></div><span class="k">Dépenses entreprise</span><span class="v num neg" id="t-losses">—</span><span class="s num" id="t-perso">&nbsp;</span></div>
+  </div>
+
   <div class="quick">
     <button data-go="devis"><span class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>Devis UV</button>
     <button data-go="laser"><span class="qi accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21 13 11"/><circle cx="15" cy="9" r="1.6"/><path d="M15 2.5v2.5M21.5 9H19M19.6 4.4l-1.8 1.8M19.6 13.6l-1.8-1.8"/></svg></span>Laser</button>
-    <button data-entry="profit"><span class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span>Encaisser</button>
-    <button data-entry="perte"><span class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span>Dépense</button>
+    <button data-pay><span class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M7 15h3"/></svg></span>Versement</button>
+    <button data-entry="perso"><span class="qi" style="background:#ffe7d6;color:#c2410c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Perso</button>
     <button data-go="msg"><span class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></span>Message</button>
-  </div>
-  <div class="card ring-card">
-    <div class="ring"><svg id="ring-svg" viewBox="0 0 120 120"></svg><div class="mid"><b class="num" id="ring-pct">—</b><span>encaissé</span></div></div>
-    <div class="ring-side">
-      <div class="k">Reste à encaisser</div>
-      <div class="v num"><span id="t-credit">—</span> DA</div>
-      <div class="mini-row"><span>Profits</span><b class="pos num" id="t-profits">—</b></div>
-      <div class="mini-row"><span>Dépenses</span><b class="neg num" id="t-losses">—</b></div>
-      <div class="mini-row" id="t-versed-row" hidden><span>Acomptes reçus</span><b class="num" id="t-versed">—</b></div>
-      <button class="pill-link" data-go="clients" data-filter="credit">Voir qui doit →</button>
-    </div>
-  </div>
-  <div class="card ecart-card" style="margin-top:12px">
-    <div class="top">
-      <div><div class="k">Écart vs devis</div><div class="v num" id="ec-v">—</div></div>
-      <button class="pill-link" id="ec-info">C'est quoi ?</button>
-    </div>
-    <div class="pct" id="ec-pct"></div>
-    <div class="mini-row"><span>Facturé (colonne Profit)</span><b class="num" id="ec-billed">—</b></div>
-    <div class="mini-row"><span>Calcul des devis (Prix devis)</span><b class="num" id="ec-quoted">—</b></div>
   </div>
   <div class="sec"><h2>Meilleurs clients</h2><button class="link" data-go="clients">Tous</button></div>
   <div class="card"><div class="bars" id="bars"></div></div>
@@ -400,7 +490,8 @@
     <div class="sec"><h2>Où va l'argent</h2><span class="link">Dépenses</span></div>
     <div class="card donut-card"><div class="donut"><svg id="donut-svg" viewBox="0 0 120 120"></svg><div class="mid"><b class="num" id="donut-total"></b><span>dépensés</span></div></div><div class="legend" id="donut-legend"></div></div>
   </div>
-  <div class="sec"><h2>Activité récente</h2><button class="link" data-go="activity">Voir tout</button></div>
+  <div class="sec"><h2>Historique</h2><button class="link" data-go="activity">Voir tout</button></div>
+  <div class="seg seg2" id="h-acc" style="margin-bottom:12px"><button data-acc="biz" class="on">Entreprise</button><button data-acc="perso">Moha perso</button></div>
   <div class="list" id="home-list"><div class="empty">Chargement…</div></div>
 </section>
 
@@ -413,6 +504,7 @@
     <button class="chip" data-f="orders">Commandes</button>
     <button class="chip" data-f="unpaid">Non payées</button>
     <button class="chip" data-f="losses">Dépenses</button>
+    <button class="chip" data-f="perso">Moha perso</button>
   </div>
   <div class="sec"><h2 id="act-count">&nbsp;</h2></div>
   <div class="list" id="act-list"></div>
@@ -578,6 +670,10 @@
     <button data-kind="ajuster">Ajuster</button>
   </div>
   <div class="card" style="margin-top:14px">
+    <div id="e-acc-wrap" hidden>
+      <div class="seg seg2" id="e-acc"><button data-acc="entreprise" class="on">Entreprise</button><button data-acc="perso">Moha perso</button></div>
+      <div class="hint" id="e-acc-hint"></div>
+    </div>
     <label class="f" for="e-name" id="e-name-label">Client</label>
     <div class="field"><input class="input" id="e-name" autocomplete="off"><div class="suggest"></div></div>
     <label class="switch" id="e-paid-wrap"><span>Payé</span><input type="checkbox" id="e-paid" checked></label>
@@ -624,6 +720,32 @@
   <button class="cta ghost" id="m-copy">Copier le message</button>
 </section>
 
+<!-- ═══ Moha perso ═══ -->
+<section class="page" id="p-perso">
+  <div class="title-bar"><button class="round" data-back aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><h1>Moha perso</h1><button class="round" data-privacy aria-label="Masquer les montants"></button></div>
+  <div class="acc perso solo" id="pp-card">
+    <div class="row1"><div class="nm"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i>Moha perso</div><span class="tag" id="pp-tag">Payé par l'écart</span></div>
+    <div class="cap" style="margin-top:22px">Reste du budget perso</div>
+    <div class="big num"><span id="pp-v">—</span><small> DA</small></div>
+    <div class="sub num" id="pp-sub"></div>
+    <div class="btns"><button class="solid" data-entry="perso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>Dépense perso</button></div>
+  </div>
+  <div class="sum">
+    <div class="l"><span>Écart vs devis (budget perso)</span><span class="num" id="pp-ecart"></span></div>
+    <div class="l"><span>Dépenses perso</span><span class="num" id="pp-spent"></span></div>
+    <div class="l total"><span>Reste</span><span class="num" id="pp-left"></span></div>
+    <div class="note" id="pp-pending" hidden></div>
+  </div>
+  <div class="warn" id="pp-warn" hidden></div>
+  <div class="explain">
+    <p><b>Comment ça marche :</b> l'entreprise garde le prix calculé par les devis. Tout ce que vous facturez au-dessus (l'écart vs devis) est votre budget perso.</p>
+    <p>Vos dépenses perso sont prises sur cet écart, jamais sur le budget de l'entreprise (prix devis − dépenses entreprise). Tant que le reste est positif, la société n'est pas touchée.</p>
+    <p><b>Dans le Google Sheet :</b> onglet « Moha perso », une dépense par ligne, avec le résumé à droite.</p>
+  </div>
+  <div class="sec"><h2 id="pp-count">Dépenses perso</h2><span class="link">Touchez pour modifier</span></div>
+  <div class="list" id="pp-list"></div>
+</section>
+
 <nav class="nav">
   <button data-tab="home" class="on" aria-label="Accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></button>
   <button data-tab="clients" aria-label="Clients"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 7.5M22 21a7 7 0 0 0-4-6.3"/></svg></button>
@@ -639,11 +761,13 @@
   <button class="opt" data-go="devis"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span>Devis UV<small>Impression au m² ou à la pièce</small></span></button>
   <button class="opt" data-entry="profit"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span><span>Encaisser un profit<small>Vente hors devis, paiement reçu</small></span></button>
   <button class="opt" data-entry="perte"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span><span>Ajouter une dépense<small>Encre, vernis, matériau…</small></span></button>
+  <button class="opt" data-entry="perso"><span class="ic" style="background:#ffe7d6;color:#c2410c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>Dépense perso (Moha)<small>Payée avec l'écart, pas avec la société</small></span></button>
   <button class="opt" data-pay><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M7 15h3"/></svg></span><span>Versement client<small>Paiement partiel · le reste se met à jour</small></span></button>
   <button class="opt" data-entry="ajuster"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><span>Ajuster un paiement<small>Montant reçu différent du devis</small></span></button>
   <button class="opt" data-go="materiaux"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></svg></span><span>Matériaux<small>Prix des plaques, coût par pièce</small></span></button>
   <button class="opt" data-go="tarifs"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><span>Tarifs<small>Modifier vos prix au m²</small></span></button>
   <button class="opt" data-go="msg"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></span><span>Message client<small>Relevé des impayés ou confirmation</small></span></button>
+  <button class="opt" id="fs-opt" hidden><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span><span><span id="fs-label">Plein écran</span><small>Utiliser tout l'écran du téléphone</small></span></button>
 </div>
 
 <div class="sheet" id="edit-sheet">
@@ -656,6 +780,7 @@
   <input class="input num" id="ed-amount" inputmode="decimal">
   <button class="cta" id="ed-save">Enregistrer</button>
   <button class="cta ghost" id="ed-reset">Revenir au prix du devis</button>
+  <button class="cta ghost" id="ed-move" hidden></button>
   <button class="cta ghost danger" id="ed-del">Supprimer</button>
 </div>
 
@@ -705,6 +830,7 @@
     <p><b>Ce que c'est :</b> la différence entre ce que vous avez réellement facturé et le prix que vos tarifs calculent tout seuls (m², matériau, laser).</p>
     <p><b>+ positif :</b> vous vendez plus cher que le calcul — prix à la pièce ou prix convenus au-dessus du devis. C'est du gain en plus. S'il est souvent très positif, vos tarifs au m² sont sans doute trop bas.</p>
     <p><b>− négatif :</b> vous avez fait des remises, le client paie moins que le calcul.</p>
+    <p><b>C'est votre budget perso :</b> l'entreprise garde le prix des devis, l'écart sert à payer les dépenses « Moha perso ». Ainsi vos dépenses perso ne touchent pas le budget de la société.</p>
     <p><b>Ce n'est pas de l'argent à recevoir :</b> ce que les clients doivent encore est dans « Reste à encaisser ».</p>
     <p><b>Dans le Google Sheet :</b> onglet « Profits &amp; Pertes », case « Écart vs devis » = Total profits − Total prix devis. Une commande dont le prix devis est vide compte entièrement dans l'écart.</p>
   </div>
@@ -724,6 +850,21 @@
   if (tg) {
     tg.ready();
     tg.expand();
+  }
+
+  // Full screen on iPhone / Android (Telegram 8.0+): on by default, the choice is remembered on this device.
+  const canFullscreen = Boolean(tg && /^(ios|android)$/.test(tg.platform) && tg.isVersionAtLeast && tg.isVersionAtLeast('8.0') && tg.requestFullscreen);
+  const wantFullscreen = () => { try { return localStorage.getItem('fullscreen') !== '0'; } catch { return true; } };
+  function syncFullscreen() {
+    document.documentElement.classList.toggle('fs', Boolean(tg && tg.isFullscreen));
+    const label = document.getElementById('fs-label');
+    if (label) label.textContent = tg && tg.isFullscreen ? 'Quitter le plein écran' : 'Plein écran';
+  }
+  if (canFullscreen) {
+    try { tg.disableVerticalSwipes && tg.disableVerticalSwipes(); } catch {}
+    try { tg.onEvent('fullscreenChanged', syncFullscreen); tg.onEvent('fullscreenFailed', syncFullscreen); } catch {}
+    if (wantFullscreen() && !tg.isFullscreen) { try { tg.requestFullscreen(); } catch {} }
+    syncFullscreen();
   }
 
   // Light by default; the header button switches and the choice is remembered on this device.
@@ -838,7 +979,7 @@
   }
 
   // ─── data ────────────────────────────────────────────
-  let data = { balance: {}, orders: [], losses: [], tariffs: [], materials: [] };
+  let data = { balance: {}, orders: [], losses: [], personal: [], tariffs: [], materials: [] };
   let clients = [];
 
   function buildClients() {
@@ -859,6 +1000,7 @@
   async function load() {
     try {
       data = await api('summary');
+      data.personal = data.personal || [];
       buildClients();
       renderAll();
     } catch (err) {
@@ -887,6 +1029,7 @@
       else if (stack.length > 1) return back();
     }
     if (page === 'tarifs') renderTarifs();
+    if (page === 'perso') renderPerso();
     if (page === 'materiaux') renderMaterials();
     if (page === 'laser') { renderLaserMats(); laserCalc(); }
     if (page === 'laser-settings') renderLaserSettings();
@@ -918,7 +1061,7 @@
     const t = e.target.closest('[data-go],[data-entry]');
     if (!t) return;
     openSheet(false);
-    if (t.dataset.entry) { setKind(t.dataset.entry); go('entry'); return; }
+    if (t.dataset.entry) { openEntry(t.dataset.entry); return; }
     if (t.dataset.filter) setChip('cl-filter', t.dataset.filter);
     if (t.dataset.go === 'devis' && devisEdit) resetDevisForm();
     if (t.dataset.go === 'laser' && laserEdit) resetLaserForm();
@@ -960,23 +1103,37 @@
     row.addEventListener('click', () => openLossEditor(l));
     return row;
   }
+  function persoRow(p) {
+    const row = h('button', 'item');
+    row.type = 'button';
+    const ic = h('div', 'avatar');
+    ic.style.background = '#ffe7d6';
+    ic.style.color = '#c2410c';
+    ic.textContent = 'M';
+    const body = h('div', 'body');
+    const sub = h('div', 's');
+    sub.append(h('span', 'acc-badge', 'Perso'), h('span', '', p.date || 'Dépense perso'));
+    body.append(h('div', 't', p.description || 'Dépense perso'), sub);
+    row.append(ic, body, h('div', 'amt num neg', '−' + sda(p.amount)));
+    row.addEventListener('click', () => openPersoEditor(p));
+    return row;
+  }
   const fill = (el, rows, empty = 'Rien à afficher') => el.replaceChildren(...(rows.length ? rows : [h('div', 'empty', empty)]));
   const openClient = (key) => () => { renderClient(key); go('client'); };
 
   // ─── renders ─────────────────────────────────────────
   function renderAll() {
     const b = data.balance;
-    $('net').textContent = smoney(b.net);
-    $('net-sub').textContent = hideAmounts ? 'Montants masqués' : b.credit > 0 ? `dont ${da(b.credit)} à recevoir` : 'Aucun crédit en cours';
+    renderAccounts();
     renderInsights();
     renderEcart();
-    $('t-profits').textContent = smoney(b.profits);
-    $('t-losses').textContent = smoney(b.losses);
-    $('t-credit').textContent = smoney(b.credit);
-    vis('t-versed-row', b.versed > 0);
-    $('t-versed').textContent = smoney(b.versed);
-    const recent = [...data.orders].reverse().slice(0, 6);
-    fill($('home-list'), recent.map((o) => orderRow(o, { onTap: openClient(clientKey(o.client)) })), 'Aucune commande');
+    $('t-profits').textContent = sda(b.profits);
+    $('t-losses').textContent = sda(b.losses);
+    $('t-credit').textContent = sda(b.credit);
+    $('t-versed').textContent = b.versed > 0 ? 'dont acomptes ' + sda(b.versed) : 'colonne Profit';
+    $('t-perso').textContent = 'perso à part : ' + sda(acct().persoSpent);
+    renderHomeList();
+    if (stack[stack.length - 1] === 'perso') renderPerso();
     renderTypes();
     if (selectedMat !== null && !(data.materials || []).some((m) => m.row === selectedMat)) selectedMat = null;
     renderMats();
@@ -1016,11 +1173,14 @@
     const q = norm($('act-q').value);
     const orders = [...data.orders].reverse().filter((o) => (!q || norm(o.client).includes(q)) && (f === 'all' || f === 'orders' || (f === 'unpaid' && isUnpaid(o))));
     const losses = [...data.losses].reverse().filter((l) => (f === 'all' || f === 'losses') && (!q || norm(l.description).includes(q)));
+    const perso = [...data.personal].reverse().filter((p) => (f === 'all' || f === 'perso') && (!q || norm(p.description).includes(q)));
+    const showOrders = f === 'all' || f === 'orders' || f === 'unpaid';
     const rows = [
-      ...(f === 'losses' ? [] : orders.map((o) => orderRow(o, { onTap: openClient(clientKey(o.client)) }))),
+      ...(showOrders ? orders.map((o) => orderRow(o, { onTap: openClient(clientKey(o.client)) })) : []),
       ...losses.map(lossRow),
+      ...perso.map(persoRow),
     ];
-    const total = (f === 'losses' ? 0 : orders.length) + losses.length;
+    const total = (showOrders ? orders.length : 0) + losses.length + perso.length;
     $('act-count').textContent = total + (total > 1 ? ' résultats' : ' résultat');
     fill($('act-list'), rows);
   }
@@ -1116,6 +1276,7 @@
     $('ed-amount-label').textContent = 'Montant convenu (DA)';
     $('ed-amount').value = String(orderAmount(o)).replace('.', ',');
     $('ed-reset').hidden = !o.adjusted;
+    $('ed-move').hidden = true;
     showEditor();
   }
   function openLossEditor(l) {
@@ -1127,18 +1288,49 @@
     $('ed-amount-label').textContent = 'Montant (DA)';
     $('ed-amount').value = String(num(l.amount) || '').replace('.', ',');
     $('ed-reset').hidden = true;
+    $('ed-move').hidden = false;
+    $('ed-move').textContent = 'Déplacer vers Moha perso';
     showEditor();
   }
+  function openPersoEditor(p) {
+    editing = { kind: 'perso', p };
+    $('ed-title').textContent = 'Modifier la dépense perso';
+    $('ed-sub').textContent = 'Moha perso' + (p.date ? ' · ' + p.date : '') + ' · payée avec l\'écart';
+    $('ed-name-label').textContent = 'Description';
+    $('ed-name').value = p.description || '';
+    $('ed-amount-label').textContent = 'Montant (DA)';
+    $('ed-amount').value = String(num(p.amount) || '').replace('.', ',');
+    $('ed-reset').hidden = true;
+    $('ed-move').hidden = false;
+    $('ed-move').textContent = 'Déplacer vers l\'entreprise';
+    showEditor();
+  }
+  $('ed-move').addEventListener('click', (e) => {
+    const ed = editing;
+    if (!ed || ed.kind === 'order') return;
+    const toPerso = ed.kind === 'loss';
+    busy(e.currentTarget, async () => {
+      try {
+        await api('deplacerDepense', { from: toPerso ? 'entreprise' : 'perso', row: toPerso ? ed.l.row : ed.p.row });
+        openSheet(false);
+        toast(toPerso ? 'Déplacée vers Moha perso' : 'Déplacée vers l\'entreprise');
+        await load();
+      } catch (err) { toast(err.message, false); }
+    });
+  });
   async function saveEditor(button, resetAmount = false) {
     const ed = editing;
     if (!ed) return;
     const name = $('ed-name').value.trim();
     const amount = resetAmount ? '' : $('ed-amount').value.trim();
-    if (!name) return toast(ed.kind === 'loss' ? 'Description requise' : 'Nom requis', false);
-    if (ed.kind === 'loss' ? !(num(amount) > 0) : (amount !== '' && !(num(amount) > 0))) return toast('Entrez un montant valide', false);
+    if (!name) return toast(ed.kind !== 'order' ? 'Description requise' : 'Nom requis', false);
+    if (ed.kind !== 'order' ? !(num(amount) > 0) : (amount !== '' && !(num(amount) > 0))) return toast('Entrez un montant valide', false);
     await busy(button, async () => {
       try {
-        if (ed.kind === 'loss') {
+        if (ed.kind === 'perso') {
+          await api('modifierDepensePerso', { row: ed.p.row, description: name, amount });
+          toast('Dépense perso modifiée · ' + da(amount));
+        } else if (ed.kind === 'loss') {
           await api('modifierDepense', { row: ed.l.row, description: name, amount });
           toast('Dépense modifiée · ' + da(amount));
         } else {
@@ -1160,10 +1352,11 @@
     const ed = editing;
     if (!ed) return;
     const button = e.currentTarget;
-    const label = ed.kind === 'loss' ? (ed.l.description || 'Dépense') : ed.o.client.trim();
+    const label = ed.kind === 'loss' ? (ed.l.description || 'Dépense') : ed.kind === 'perso' ? (ed.p.description || 'Dépense perso') : ed.o.client.trim();
+    const call = { loss: ['supprimerDepense', ed.l], perso: ['supprimerDepensePerso', ed.p], order: ['supprimerCommande', ed.o] }[ed.kind];
     confirmAsk(`Supprimer « ${label} » ?`, () => busy(button, async () => {
       try {
-        await api(ed.kind === 'loss' ? 'supprimerDepense' : 'supprimerCommande', { row: ed.kind === 'loss' ? ed.l.row : ed.o.row });
+        await api(call[0], { row: call[1].row });
         openSheet(false);
         toast('Supprimé · ' + label);
         await load();
@@ -1200,6 +1393,7 @@
   }
   const clientOptions = () => clients.map((c) => ({ label: c.name, meta: c.credit > 0 ? sda(c.credit) : '' }));
   const orderOptions = () => [...new Map([...data.orders].reverse().map((o) => [norm(o.client), { label: o.client.trim(), meta: sda(orderAmount(o)) }])).values()];
+  const persoOptions = () => [...new Map(data.personal.filter((p) => p.description).map((p) => [norm(p.description), { label: p.description }])).values()];
   const lossOptions = () => [...new Map(data.losses.filter((l) => l.description).map((l) => [norm(l.description), { label: l.description }])).values()];
 
   suggest($('d-client'), clientOptions);
@@ -1207,7 +1401,8 @@
   suggest($('l-client'), clientOptions);
   suggest($('v-client'), () => clientOptions().filter((c) => c.meta));
   let entryKind = 'profit';
-  suggest($('e-name'), () => (entryKind === 'perte' ? lossOptions() : entryKind === 'ajuster' ? orderOptions() : clientOptions()));
+  let entryAcc = 'entreprise';
+  suggest($('e-name'), () => (entryKind === 'perte' ? (entryAcc === 'perso' ? persoOptions() : lossOptions()) : entryKind === 'ajuster' ? orderOptions() : clientOptions()));
 
   // ─── devis ───────────────────────────────────────────
   let selectedType = null;
@@ -1480,8 +1675,8 @@
     // Ring: share of everything ordered that has been paid.
     const paidShare = b.profits > 0 ? Math.max(0, Math.min(1, (b.profits - b.credit) / b.profits)) : 0;
     const C = 2 * Math.PI * 50;
-    $('ring-svg').replaceChildren(arc(50, 14, 'var(--surface-2)'), ...(paidShare > 0 && !hideAmounts ? [arc(50, 14, 'var(--accent)', `${paidShare * C} ${C}`, 0, true)] : []));
-    $('ring-pct').textContent = secret(Math.round(paidShare * 100) + '%');
+    $('ring-svg').replaceChildren(arc(48, 22, 'var(--surface-2)'), ...(paidShare > 0 && !hideAmounts ? [arc(48, 22, 'var(--accent)', `${paidShare * 2 * Math.PI * 48} ${2 * Math.PI * 48}`, 0, true)] : []));
+    $('ring-pct').textContent = secret(Math.round(paidShare * 100) + ' %') + ' encaissé';
 
     // Bars: clients by total ordered, biggest highlighted.
     const top = [...clients].sort((x, y) => y.total - x.total).slice(0, 6);
@@ -1534,6 +1729,106 @@
     }));
   }
 
+  // ─── comptes : Entreprise / Moha perso ─────────────────
+  // Entreprise = prix devis − dépenses entreprise. Moha perso = écart vs devis − dépenses perso.
+  function acct() {
+    const b = data.balance;
+    const { quoted, ecart } = ecartTotals();
+    const persoSpent = Number.isFinite(b.persoSpent) ? b.persoSpent : data.personal.reduce((t, p) => t + (num(p.amount) || 0), 0);
+    return {
+      business: Number.isFinite(b.business) ? b.business : quoted - (b.losses || 0),
+      persoSpent,
+      persoLeft: Number.isFinite(b.persoLeft) ? b.persoLeft : ecart - persoSpent,
+      ecart,
+      quoted,
+      pending: b.ecartPending || 0,
+      total: Number.isFinite(b.final) ? b.final : (b.net || 0) - persoSpent,
+    };
+  }
+  let homeAcc = 'biz';
+  try { if (localStorage.getItem('homeAcc') === 'perso') homeAcc = 'perso'; } catch {}
+  function setHomeAcc(k, user = false) {
+    homeAcc = k === 'perso' ? 'perso' : 'biz';
+    try { localStorage.setItem('homeAcc', homeAcc); } catch {}
+    $('acc-biz').classList.toggle('front', homeAcc === 'biz');
+    $('acc-biz').classList.toggle('back', homeAcc !== 'biz');
+    $('acc-perso').classList.toggle('front', homeAcc === 'perso');
+    $('acc-perso').classList.toggle('back', homeAcc !== 'perso');
+    $$('#acc-dots button, #h-acc button').forEach((x) => x.classList.toggle('on', x.dataset.acc === homeAcc));
+    if (user) tick();
+    renderHomeList();
+  }
+  function renderAccounts() {
+    const a = acct();
+    const over = a.persoLeft < -0.005;
+    $('ab-v').textContent = secret(a.business < 0 ? '−' + money(-a.business) : money(a.business));
+    $('ab-sub').textContent = hideAmounts ? 'prix devis − dépenses entreprise' : `devis ${money(a.quoted)} − dépenses ${money(data.balance.losses || 0)}`;
+    $('ap-v').textContent = secret(over ? '−' + money(-a.persoLeft) : money(a.persoLeft));
+    $('ap-sub').textContent = hideAmounts ? 'écart − dépenses perso' : `écart ${signed(a.ecart).replace(' DA', '')} − perso ${money(a.persoSpent)}`;
+    $('acc-perso').classList.toggle('over', over);
+    $('ap-tag').textContent = over ? '⚠ Dépasse l\'écart' : 'Payé par l\'écart';
+    $('net-sub').innerHTML = '';
+    $('net-sub').append('Total des deux comptes ', h('b', a.total < 0 ? 'neg' : '', secret((a.total < 0 ? '−' : '') + da(Math.abs(a.total)))), hideAmounts || !(data.balance.credit > 0) ? '' : ` · dont ${da(data.balance.credit)} à recevoir`);
+
+    // Budget perso: spent against the écart.
+    const budget = Math.max(0, a.ecart);
+    const share = budget > 0 ? a.persoSpent / budget : a.persoSpent > 0 ? 1 : 0;
+    $('goal').classList.toggle('over', over);
+    $('g-spent').textContent = smoney(a.persoSpent);
+    $('g-total').textContent = smoney(budget);
+    $('g-bar').style.width = (hideAmounts ? 0 : Math.min(100, Math.round(share * 100))) + '%';
+    $('g-left').innerHTML = '';
+    $('g-left').append(over ? 'Dépassement ' : 'Reste ', h('b', over ? 'neg' : '', sda(Math.abs(a.persoLeft))));
+    $('g-pct').textContent = hideAmounts ? '' : Math.round(share * 100) + ' % utilisé';
+    vis('g-warn', over);
+    $('g-warn').textContent = over ? `Attention : vos dépenses perso dépassent l'écart de ${sda(-a.persoLeft)}. Ce montant est pris sur le budget de l'entreprise.` : '';
+    vis('g-pending', a.pending > 0.5 && !hideAmounts);
+    $('g-pending').textContent = `Dont ${da(a.pending)} d'écart sur des commandes pas encore payées.`;
+  }
+  function renderHomeList() {
+    if (homeAcc === 'perso') {
+      fill($('home-list'), [...data.personal].reverse().slice(0, 6).map(persoRow), 'Aucune dépense perso · touchez « Dépense perso »');
+      return;
+    }
+    const recent = [...data.orders].reverse().slice(0, 6);
+    fill($('home-list'), recent.map((o) => orderRow(o, { onTap: openClient(clientKey(o.client)) })), 'Aucune commande');
+  }
+  function renderPerso() {
+    const a = acct();
+    const over = a.persoLeft < -0.005;
+    $('pp-card').classList.toggle('over', over);
+    $('pp-tag').textContent = over ? '⚠ Dépasse l\'écart' : 'Payé par l\'écart';
+    $('pp-v').textContent = secret(over ? '−' + money(-a.persoLeft) : money(a.persoLeft));
+    $('pp-sub').textContent = hideAmounts ? '' : `${data.personal.length} dépense${data.personal.length > 1 ? 's' : ''} perso · ${money(a.persoSpent)} DA`;
+    $('pp-ecart').textContent = secret(signed(a.ecart));
+    $('pp-spent').textContent = '−' + sda(a.persoSpent);
+    $('pp-left').textContent = secret(signed(a.persoLeft));
+    $('pp-left').className = 'num ' + (hideAmounts ? '' : over ? 'neg' : 'pos');
+    vis('pp-pending', a.pending > 0.5 && !hideAmounts);
+    $('pp-pending').textContent = `Dont ${da(a.pending)} d'écart pas encore encaissé (commandes non payées).`;
+    vis('pp-warn', over);
+    $('pp-warn').textContent = over ? `Vous dépassez l'écart de ${sda(-a.persoLeft)} : ce montant entame le budget de l'entreprise.` : '';
+    $('pp-count').textContent = data.personal.length ? `Dépenses perso (${data.personal.length})` : 'Dépenses perso';
+    fill($('pp-list'), [...data.personal].reverse().map(persoRow), 'Aucune dépense perso pour l\'instant');
+  }
+  (() => {
+    const wallet = $('wallet');
+    wallet.addEventListener('click', (e) => {
+      const card = e.target.closest('.acc.back');
+      if (card) { e.stopPropagation(); setHomeAcc(card.dataset.acc, true); }
+    }, true);
+    let x0 = null, y0 = null;
+    wallet.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    wallet.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) setHomeAcc(homeAcc === 'biz' ? 'perso' : 'biz', true);
+    });
+    $$('#acc-dots button, #h-acc button').forEach((x) => x.addEventListener('click', () => setHomeAcc(x.dataset.acc, true)));
+    setHomeAcc(homeAcc);
+  })();
+
   // ─── écart vs devis ────────────────────────────────────
   // Same as the sheet's « Écart vs devis »: Total profits (column D) minus Total prix devis (column B).
   const ecartTotals = () => {
@@ -1546,10 +1841,8 @@
     $('ec-v').textContent = secret(signed(ecart));
     $('ec-v').className = 'v num ' + (hideAmounts ? '' : ecart >= 0 ? 'pos' : 'neg');
     $('ec-pct').textContent = quoted > 0 && !hideAmounts
-      ? `${ecart >= 0 ? 'Facturé' : 'Remis'} ${Math.round((Math.abs(ecart) / quoted) * 100)} % ${ecart >= 0 ? 'au-dessus' : 'en dessous'} du calcul des devis`
-      : '';
-    $('ec-billed').textContent = sda(billed);
-    $('ec-quoted').textContent = sda(quoted);
+      ? `${ecart >= 0 ? '+' : '−'}${Math.round((Math.abs(ecart) / quoted) * 100)} % vs devis · C'est quoi ?`
+      : "C'est quoi ?";
   }
   function renderEcartSheet() {
     const { billed, quoted, ecart } = ecartTotals();
@@ -1989,6 +2282,26 @@
     $('e-name').placeholder = k === 'perte' ? 'ex : encre vernis' : k === 'ajuster' ? 'Rechercher une commande' : 'Rechercher un client';
     $('e-help').textContent = kinds[k].help;
     $('e-paid-wrap').hidden = k !== 'profit';
+    vis('e-acc-wrap', k === 'perte');
+    if (k === 'perte') setAcc(entryAcc);
+  }
+  function setAcc(a) {
+    entryAcc = a === 'perso' ? 'perso' : 'entreprise';
+    $$('#e-acc button').forEach((b) => b.classList.toggle('on', b.dataset.acc === entryAcc));
+    const perso = entryAcc === 'perso';
+    const left = acct().persoLeft;
+    $('e-acc-hint').textContent = perso
+      ? `Payée avec l'écart vs devis, pas avec le budget de l'entreprise. Reste perso : ${hideAmounts ? DOTS : signed(left)}`
+      : 'Dépense de la société (encre, vernis, matériau…), prise sur le budget de l\'entreprise.';
+    $('e-title').textContent = perso ? 'Dépense perso' : kinds[entryKind].title;
+    $('e-name').placeholder = perso ? 'ex : resto, essence, téléphone' : entryKind === 'perte' ? 'ex : encre vernis' : $('e-name').placeholder;
+    $('e-help').textContent = perso ? 'Moha perso · pris sur l\'écart' : kinds[entryKind].help;
+  }
+  $$('#e-acc button').forEach((b) => b.addEventListener('click', () => { tick(); setAcc(b.dataset.acc); }));
+  function openEntry(k) {
+    if (k === 'perso' || k === 'perte') entryAcc = k === 'perso' ? 'perso' : 'entreprise';
+    setKind(k === 'perso' ? 'perte' : k);
+    go('entry');
   }
   $$('#e-seg button').forEach((b) => b.addEventListener('click', () => { tick(); setKind(b.dataset.kind); }));
   function renderAmount() {
@@ -2010,13 +2323,15 @@
     const value = amount.replace(',', '.');
     if (!name) return toast(kinds[entryKind].name + ' requis', false);
     if (!(num(value) > 0)) return toast('Entrez un montant', false);
+    const perso = entryKind === 'perte' && entryAcc === 'perso';
+    const action = perso ? 'depensePerso' : entryKind;
     const payload = entryKind === 'perte' ? { description: name, amount: value }
       : entryKind === 'ajuster' ? { client: name, amount: value }
       : { client: name, amount: value, paid: $('e-paid').checked };
     busy(e.currentTarget, async () => {
       try {
-        await api(entryKind, payload);
-        toast(kinds[entryKind].ok + ' · ' + da(value));
+        await api(action, payload);
+        toast((perso ? 'Dépense perso ajoutée' : kinds[entryKind].ok) + ' · ' + da(value));
         amount = ''; renderAmount(); $('e-name').value = '';
         await load();
         back();
@@ -2158,6 +2473,14 @@
   const first = tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.first_name;
   if (first) $('me-name').textContent = first;
   $('refresh').addEventListener('click', () => { tick(); load(); });
+  vis('fs-opt', canFullscreen);
+  $('fs-opt').addEventListener('click', () => {
+    openSheet(false);
+    const on = !tg.isFullscreen;
+    try { localStorage.setItem('fullscreen', on ? '1' : '0'); } catch {}
+    try { on ? tg.requestFullscreen() : tg.exitFullscreen(); } catch {}
+    setTimeout(syncFullscreen, 400);
+  });
   setKind('profit');
   renderMsgForm();
   load();

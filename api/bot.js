@@ -63,6 +63,10 @@ const helpText =
   '  Ex: /profit imed 4000\n\n' +
   '/depense <description> <montant>\n' +
   '  Ex: /depense "encre vernis" 13400\n\n' +
+  '/perso <description> <montant>\n' +
+  '  Dépense perso de Moha, payée avec l\'écart\n' +
+  '  Ex: /perso "resto" 2500\n' +
+  '/perso - Voir le budget perso\n\n' +
   '/ajuster <client> <montant>\n' +
   '  Ajuster le paiement recu\n' +
   '  Ex: /ajuster sami 1580\n\n' +
@@ -82,6 +86,21 @@ bot.action('help', async (ctx) => {
 
 // ─── Balance / Solde ─────────────────────────────────────
 
+const signedDA = (n) => `${n < 0 ? '−' : ''}${sheets.fmtDA(Math.abs(n))}`;
+
+// The two accounts: the business keeps the quoted prices, Moha's personal budget is the écart.
+function accountsText(b) {
+  let t =
+    `Comptes\n` +
+    `${'─'.repeat(22)}\n` +
+    `Entreprise : ${signedDA(b.business)}\n` +
+    `  (prix devis ${sheets.fmtDA(b.quoted)} − dépenses ${sheets.fmtDA(b.losses)})\n` +
+    `Moha perso : ${signedDA(b.persoLeft)}\n` +
+    `  (écart ${signedDA(b.ecart)} − perso ${sheets.fmtDA(b.persoSpent)})`;
+  if (b.persoLeft < 0) t += `\n⚠️ Le perso dépasse l'écart de ${sheets.fmtDA(-b.persoLeft)} : ça entame le budget de l'entreprise.`;
+  return t;
+}
+
 async function sendBalance(ctx, edit) {
   if (!isOwner(ctx)) return ctx.reply('Non autorise.');
   try {
@@ -93,7 +112,8 @@ async function sendBalance(ctx, edit) {
       `Dépenses : ${sheets.fmtDA(b.losses)}\n` +
       `${'─'.repeat(22)}\n` +
       `Net :      ${sheets.fmtDA(b.net)}\n` +
-      `Credit clients : ${sheets.fmtDA(b.credit)}`;
+      `Credit clients : ${sheets.fmtDA(b.credit)}\n\n` +
+      accountsText(b);
     return edit ? ctx.editMessageText(text, back) : ctx.reply(text);
   } catch (err) {
     fail(ctx, 'balance', err);
@@ -238,6 +258,43 @@ bot.command(['depense', 'perte'], async (ctx) => {
   }
 });
 
+// ─── Moha perso ──────────────────────────────────────────
+
+bot.command('perso', async (ctx) => {
+  if (!isOwner(ctx)) return ctx.reply('Non autorise.');
+  const text = ctx.message.text.replace(/^\/\S+\s*/, '').trim();
+  try {
+    if (!text) {
+      const [b, details] = await Promise.all([sheets.getBalance(), sheets.getPLDetails()]);
+      let out = accountsText(b);
+      if (details.personal.length) {
+        out += `\n\nDernières dépenses perso\n` + '─'.repeat(22) + '\n';
+        for (const p of details.personal.slice(-10)) out += `${p.date} ${p.description || '—'} : ${sheets.fmtDA(p.amount)}\n`;
+      }
+      return ctx.reply(out);
+    }
+    let description, amountStr;
+    if (text.startsWith('"')) {
+      const end = text.indexOf('"', 1);
+      if (end === -1) return ctx.reply('Fermez les guillemets.');
+      description = text.slice(1, end);
+      amountStr = text.slice(end + 1).trim();
+    } else {
+      const parts = text.split(/\s+/);
+      if (parts.length < 2) return ctx.reply('Usage : /perso <description> <montant>\nEx: /perso "resto" 2500');
+      amountStr = parts.pop();
+      description = parts.join(' ');
+    }
+    const amount = parseFloat(String(amountStr).replace(',', '.'));
+    if (!description || isNaN(amount) || amount <= 0) return ctx.reply('Montant invalide.');
+    const r = await sheets.addPersonal(description, Math.round(amount * 100) / 100);
+    const b = await sheets.getBalance();
+    return ctx.reply(`Dépense perso ajoutée\n\n${r.description} : -${sheets.fmtDA(r.amount)}\n\n${accountsText(b)}`);
+  } catch (err) {
+    fail(ctx, 'perso', err);
+  }
+});
+
 bot.command('loss', (ctx) => {
   const newText = ctx.message.text.replace(/^\/loss/, '/depense');
   ctx.message.text = newText;
@@ -315,7 +372,8 @@ async function sendPL(ctx, edit) {
       `Net :      ${sheets.fmtDA(b.net)}\n` +
       `Écart vs devis : ${b.ecart >= 0 ? '+' : '−'}${sheets.fmtDA(Math.abs(b.ecart))}\n` +
       `(facturé ${sheets.fmtDA(b.profits)} − calcul des devis ${sheets.fmtDA(b.quoted)})\n` +
-      `${'═'.repeat(24)}\n\n`;
+      `${'═'.repeat(24)}\n\n` +
+      `${accountsText(b)}\n\n`;
 
     if (details.profitRows.length) {
       text += `Profits (${details.profitRows.length})\n` + '─'.repeat(22) + '\n';
@@ -332,6 +390,11 @@ async function sendPL(ctx, edit) {
       for (const r of details.lossRows) {
         text += `${r.description || '—'} : ${r.amount} DA\n`;
       }
+    }
+
+    if (details.personal.length) {
+      text += `\nMoha perso (${details.personal.length})\n` + '─'.repeat(22) + '\n';
+      for (const p of details.personal.slice(-8)) text += `${p.description || '—'} : ${sheets.fmtDA(p.amount)}\n`;
     }
 
     return edit ? ctx.editMessageText(text, back) : ctx.reply(text);

@@ -57,7 +57,7 @@ const actions = {
       sheets.getMaterials(),
       sheets.getLaserSettings(),
     ]);
-    return { balance, orders: pl.profitRows, losses: pl.lossRows, tariffs, materials, laser: laser.items };
+    return { balance, orders: pl.profitRows, losses: pl.lossRows, personal: pl.personal, tariffs, materials, laser: laser.items };
   },
 
   async materiau(b) {
@@ -244,6 +244,39 @@ const actions = {
     const amount = num(b.amount);
     if (!description || !(amount > 0)) throw bad('Description et montant requis');
     return sheets.addLoss(description, amount);
+  },
+
+  // Moha's personal expenses: paid with the écart vs devis, kept out of the business budget.
+  async depensePerso(b) {
+    const description = str(b.description);
+    const amount = num(b.amount);
+    if (!description || !(amount > 0)) throw bad('Description et montant requis');
+    return sheets.addPersonal(description, Math.round(amount * 100) / 100);
+  },
+
+  async modifierDepensePerso(b) {
+    const description = str(b.description);
+    const amount = num(b.amount);
+    if (!description || !(amount > 0)) throw bad('Description et montant requis');
+    const r = await sheets.updatePersonal(b.row, description, Math.round(amount * 100) / 100);
+    if (!r) throw bad('Dépense introuvable');
+    return r;
+  },
+
+  async supprimerDepensePerso(b) {
+    const r = await sheets.deletePersonal(b.row);
+    if (!r) throw bad('Dépense introuvable');
+    return r;
+  },
+
+  // Moves one expense between the business list and the personal tab.
+  async deplacerDepense(b) {
+    const from = str(b.from);
+    const to = from === 'perso' ? 'entreprise' : 'perso';
+    if (from !== 'perso' && from !== 'entreprise') throw bad('Compte inconnu');
+    const r = await sheets.moveExpense(from, b.row, to);
+    if (!r) throw bad('Dépense introuvable');
+    return r;
   },
 
   async ajuster(b) {

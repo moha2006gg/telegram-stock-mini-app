@@ -573,10 +573,11 @@ async function clearPayments(plRow, payments) {
 }
 
 async function getBalance() {
-  const [profitRes, lossRes, payments] = await Promise.all([
+  const [profitRes, lossRes, payments, personal] = await Promise.all([
     callScript('get', { sheet: PL_SHEET, range: 'B5:E' }),
     callScript('get', { sheet: PL_SHEET, range: 'G5:G' }),
     readPayments(),
+    readPersonal(),
   ]);
 
   const paid = paidByRow(payments);
@@ -586,19 +587,110 @@ async function getBalance() {
   const quoted = profitRows.reduce((sum, r) => sum + parseNum(r[0]), 0);
   let credit = 0;
   let versed = 0;
+  // Part of the écart that is not cashed yet: on an unpaid order, the share not yet covered by payments.
+  let ecartPending = 0;
   profitRows.forEach((r, i) => {
     if (!isUnpaid(r[3])) return;
+    const total = parseNum(r[2]);
     const v = paid.get(PL_FIRST_ROW + i) || 0;
-    credit += resteOf(parseNum(r[2]), v, true);
+    credit += resteOf(total, v, true);
     versed += v;
+    const gap = total - parseNum(r[0]);
+    if (gap > 0 && total > 0) ecartPending += gap * Math.max(0, 1 - v / total);
   });
   const losses = (lossRes.values || []).reduce((sum, r) => sum + parseNum(r[0]), 0);
+  const persoSpent = personal.reduce((sum, p) => sum + p.amount, 0);
   const round = (n) => Math.round(n * 100) / 100;
 
   return {
     profits: round(profits), losses: round(losses), net: round(profits - losses), credit: round(credit),
     quoted: round(quoted), ecart: round(profits - quoted), versed: round(versed),
+    // Two accounts: the business keeps the quoted prices minus its expenses; Moha's personal budget is the écart.
+    business: round(quoted - losses),
+    persoSpent: round(persoSpent),
+    persoLeft: round(profits - quoted - persoSpent),
+    ecartPending: round(ecartPending),
+    final: round(profits - losses - persoSpent),
   };
+}
+
+// ─── Moha perso (dépenses personnelles) ───────────────────
+// Tab "Moha perso": one personal expense per row from row 4: A date (text), B description, C amount.
+// They are paid with the écart vs devis (what was billed above the quote calculation),
+// so they never come out of the business budget (prix devis − dépenses entreprise).
+const PERSO_SHEET = 'Moha perso';
+const PERSO_FIRST_ROW = 4;
+const validPersoRow = (row) => {
+  const r = Number(row);
+  return Number.isInteger(r) && r >= PERSO_FIRST_ROW && r < 100000 ? r : null;
+};
+
+async function readPersonal() {
+  const rows = await getOrEmpty(PERSO_SHEET, `A${PERSO_FIRST_ROW}:C`);
+  return rows
+    .map((r, i) => ({
+      row: PERSO_FIRST_ROW + i,
+      date: String(r[0] || '').trim(),
+      description: String(r[1] || '').trim(),
+      amount: parseNum(r[2]),
+    }))
+    .filter((p) => p.description || p.amount);
+}
+
+async function addPersonal(description, amount, date = null) {
+  let row;
+  try {
+    row = Math.max(PERSO_FIRST_ROW, await nextRow(PERSO_SHEET, 'B'));
+  } catch (err) {
+    if (/sheet not found/i.test(err.message)) throw badRequest('Onglet « Moha perso » introuvable dans le Google Sheet');
+    throw err;
+  }
+  const d = date || todayText();
+  await callScript('update', { sheet: PERSO_SHEET, range: `A${row}:C${row}`, values: [[`'${d}`, description, amount]] });
+  return { row, date: d, description, amount };
+}
+
+async function personalAt(r) {
+  return (await readPersonal()).find((p) => p.row === r) || null;
+}
+
+async function updatePersonal(row, description, amount) {
+  const r = validPersoRow(row);
+  const cur = r && (await personalAt(r));
+  if (!cur) return null;
+  await callScript('update', { sheet: PERSO_SHEET, range: `B${r}:C${r}`, values: [[description, amount]] });
+  return { ...cur, description, amount };
+}
+
+async function deletePersonal(row) {
+  const r = validPersoRow(row);
+  const cur = r && (await personalAt(r));
+  if (!cur) return null;
+  await callScript('update', { sheet: PERSO_SHEET, range: `A${r}:C${r}`, values: [['', '', '']] });
+  return cur;
+}
+
+// Moves an expense between the business list (Profits & Pertes F:G) and the personal tab.
+async function moveExpense(from, row, to) {
+  if (from === 'entreprise' && to === 'perso') {
+    const r = validRow(row);
+    if (!r) return null;
+    const line = ((await callScript('get', { sheet: PL_SHEET, range: `F${r}:G${r}` })).values || [])[0] || [];
+    const description = String(line[0] || '').trim();
+    const amount = parseNum(line[1]);
+    if (!description && !amount) return null;
+    const added = await addPersonal(description || 'Dépense', amount);
+    await callScript('update', { sheet: PL_SHEET, range: `F${r}:G${r}`, values: [['', '']] });
+    return { account: 'perso', ...added };
+  }
+  if (from === 'perso' && to === 'entreprise') {
+    const cur = await personalAt(validPersoRow(row));
+    if (!cur) return null;
+    const added = await addLoss(cur.description || 'Dépense', cur.amount);
+    await callScript('update', { sheet: PERSO_SHEET, range: `A${cur.row}:C${cur.row}`, values: [['', '', '']] });
+    return { account: 'entreprise', ...added };
+  }
+  throw badRequest('Déplacement invalide');
 }
 
 const LASER_QUOTES_FIRST_ROW = 4;
@@ -649,11 +741,12 @@ function linkQuotes(orders, quotes) {
 }
 
 async function getPLDetails(withQuotes = false) {
-  const [profitRes, lossRes, quotes, payments] = await Promise.all([
+  const [profitRes, lossRes, quotes, payments, personal] = await Promise.all([
     callScript('get', { sheet: PL_SHEET, range: 'A5:E' }),
     callScript('get', { sheet: PL_SHEET, range: 'F5:G' }),
     withQuotes ? readQuotes() : null,
     readPayments(),
+    readPersonal(),
   ]);
 
   const profitRows = (profitRes.values || [])
@@ -678,7 +771,7 @@ async function getPLDetails(withQuotes = false) {
     .filter((r) => String(r.description).trim() || String(r.amount).trim());
 
   if (quotes) linkQuotes(profitRows, quotes);
-  return { profitRows, lossRows };
+  return { profitRows, lossRows, personal };
 }
 
 module.exports = {
@@ -709,5 +802,10 @@ module.exports = {
   addLaserQuote,
   addPayment,
   deletePayment,
+  readPersonal,
+  addPersonal,
+  updatePersonal,
+  deletePersonal,
+  moveExpense,
   TYPE_ALIASES,
 };
